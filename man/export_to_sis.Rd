@@ -39,19 +39,45 @@ uploading the JSON file to the designated Google Drive folder for SIS administra
 }
 \examples{
 \dontrun{
-stockplotr::plot_recruitment(
+stockplotr::plot_biomass(
   example_data,
-  make_rda = T
+  module = "TIME_SERIES",
+  make_rda = TRUE
   )
 
-stockplotr::table_total_catch(
+stockplotr::plot_fishing_mortality(
   example_data,
-  make_rda = T
+  make_rda = TRUE
   )
   
 stockplotr::extract_sis_data()
 
-# user populates the sis_assmt_template.csv where applicable
+# Populate the sis_assmt_template.csv where necessary:
+## -Fill every row where Optional == "NO" and Value is blank/NA with placeholder test values
+## -Add ASSESSMENT_ID and ENTITY_ID values to ensure output filename is valid for SIS upload
+assmt_path <- file.path("sis_assmt_template.csv")
+sis_assmt <- read.csv(assmt_path, stringsAsFactors = FALSE) |>
+ dplyr::mutate(
+   Value = dplyr::case_when(
+     Variable == "ASSESSMENT_ID" ~ "12345",
+     Variable == "ENTITY_ID" ~ "67890",
+     Optional == "NO" & (is.na(Value) | Value == "") ~ "TEST_VALUE",
+     TRUE ~ as.character(Value)
+   )
+ ) |>
+write.csv(assmt_path, row.names = FALSE)
+
+# Modify the sis_assmt_template.csv as necessary:
+ts_path <- file.path("sis_ts_template.csv")
+sis_ts <- read.csv(ts_path, stringsAsFactors = FALSE) |>
+  dplyr::filter(Year < 2020) |>
+  dplyr::mutate(
+    Unit = dplyr::if_else(
+      Category == "Biomass",
+      "kg",
+      "Apical F")
+    ) |>
+  write.csv(ts_path, row.names = FALSE)
 
 export_to_sis(
   sis_data_dir = getwd()
