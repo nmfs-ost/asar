@@ -52,10 +52,10 @@ export_to_sis <- function(
 ){
   # check if csvs exist in the specified directory
   if (!file.exists(file.path(sis_data_dir, "sis_assmt_template.csv"))) {
-    cli::cli_abort("sis_assmt_template.csv not found in the specified `sis_data_dir` directory: {sis_data_dir}")
+    cli::cli_abort("'sis_assmt_template.csv' not found in the specified `sis_data_dir` directory: {sis_data_dir}")
   }
   if (!file.exists(file.path(sis_data_dir, "sis_ts_template.csv"))) {
-    cli::cli_abort("sis_ts_template.csv not found in the specified `sis_data_dir` directory: {sis_data_dir}")
+    cli::cli_abort("'sis_ts_template.csv' not found in the specified `sis_data_dir` directory: {sis_data_dir}")
   }
   
   # Read in, clean, check, format assessment data
@@ -64,11 +64,11 @@ export_to_sis <- function(
   
   # check data for required fields and character limits
   if (!is.na(sis_assmt_data$Value[sis_assmt_data$Variable == "AS_B_COMMENT"]) && nchar(sis_assmt_data$Value[sis_assmt_data$Variable == "AS_B_COMMENT"]) > 1000){
-    stop("AS_B_COMMENT exceeds 1,000 character limit")
+    stop("AS_B_COMMENT exceeds 1,000 character limit in 'sis_assmt_template.csv'")
   }
 
   if (!is.na(sis_assmt_data$Value[sis_assmt_data$Variable == "AS_F_COMMENT"]) && nchar(sis_assmt_data$Value[sis_assmt_data$Variable == "AS_F_COMMENT"]) > 1000){
-    stop("AS_F_COMMENT exceeds 1,000 character limit")
+    stop("AS_F_COMMENT exceeds 1,000 character limit in 'sis_assmt_template.csv'")
   }
 
   required_missing <- sis_assmt_data |>
@@ -78,10 +78,10 @@ export_to_sis <- function(
   missing_vars <- length(required_missing$Variable)
   if (missing_vars > 0){
     cli::cli_bullets(c(
-      "x" = "Missing {missing_vars} required field{?s}:",
+      "x" = "Missing {missing_vars} required field{?s} in 'sis_assmt_template.csv':",
       stats::setNames(as.character(required_missing$Variable), rep("*", missing_vars))
     ))
-    stop("Please provide values for the missing required fields in sis_data.csv, then rerun the function.")
+    stop("Please provide missing values for the required fields in 'sis_assmt_template.csv', then rerun the function.")
   }
   
   # add empty fields for SIS to fill in
@@ -121,7 +121,7 @@ export_to_sis <- function(
   sis_ts_data <- read.csv(file.path(sis_data_dir, "sis_ts_template.csv"), stringsAsFactors = FALSE)
   
   if ("Year" %in% colnames(sis_ts_data) == FALSE){
-    cli::cli_abort("sis_ts_template.csv is missing the 'Year' column. This column is mandatory.")
+    cli::cli_abort("'sis_ts_template.csv' is missing the mandatory 'Year' column.")
   }
   
   # Identify each distinct time series and assign a unique ID
@@ -132,7 +132,7 @@ export_to_sis <- function(
   # Abort if two series share the same Category, Description, and Year
   if (any(duplicated(sis_ts_data[, c("Category", "Description", "Year")]))) {
     cli::cli_abort(
-      "Duplicate time series detected with identical 'Category', 'Description', and 'Year'. Give each time series within a category a unique 'Description'."
+      "Duplicate time series detected with identical 'Category', 'Description', and 'Year' in 'sis_ts_template.csv'. Give each time series within a category a unique 'Description'."
     )
   }
   
@@ -149,26 +149,26 @@ export_to_sis <- function(
   
   if (length(primary_type) == 0) {
     cli::cli_abort(
-      "Zero categories are marked as 'Y' in the 'Primary' column. At least one primary time series must be designated from: 'Fmort', 'Recruitment', 'Catch', and either 'Spawners' or 'Biomass'."
+      "Zero categories are marked as 'Y' in the 'Primary' column of 'sis_ts_template.csv'. At least one primary time series must be designated from: 'Fmort', 'Recruitment', 'Catch', and either 'Spawners' or 'Biomass'."
     )
   } else if (any(primary_type %notin% valid_primary_cats)) {
     invalid <- unique(primary_type[primary_type %notin% valid_primary_cats])
     cli::cli_abort(
-      "Invalid Primary category detected ({.val {invalid}}). Only 'Fmort', 'Recruitment', 'Catch', and either 'Spawners' or 'Biomass' can be marked as 'Y' ('Index' must always be 'N')."
+      "Invalid Primary category detected ({.val {invalid}}) in 'sis_ts_template.csv'. Only 'Fmort', 'Recruitment', 'Catch', and either 'Spawners' or 'Biomass' can be marked as 'Y' ('Index' must always be 'N')."
     )
   } else if (any(table(primary_type) > 1)) {
     dups <- names(which(table(primary_type) > 1))
     cli::cli_abort(
-      "Multiple time series are marked as 'Y' within the same category ({.val {dups}}). Only one time series per category can be designated as Primary."
+      "Multiple time series are marked as 'Y' within the same category ({.val {dups}}) in 'sis_ts_template.csv'. Only one time series per category can be designated as Primary."
     )
   } else if (sum(primary_type %in% sb_cats) > 1) {
     cli::cli_abort(
-      "Both 'Spawners' and 'Biomass' are marked as 'Y' in the 'Primary' column. Only one time series combined across 'Spawners' and 'Biomass' can be designated as Primary."
+      "Both 'Spawners' and 'Biomass' are marked as 'Y' in the 'Primary' column in 'sis_ts_template.csv'. Only one time series combined across 'Spawners' and 'Biomass' can be designated as Primary."
     )
   } else if (!all(present_required %in% primary_type)) {
     missing_prim <- setdiff(present_required, primary_type)
     cli::cli_abort(
-      "Missing Primary = 'Y' designation for required categor{?y/ies}: {.val {missing_prim}}."
+      "Missing Primary = 'Y' designation for required categor{?y/ies} in 'sis_ts_template.csv': {.val {missing_prim}}."
     )
   }
 
@@ -205,7 +205,7 @@ export_to_sis <- function(
   
   # validate units across all distinct series
   if (anyNA(sis_ts_data$Unit) || any(trimws(sis_ts_data$Unit) == "")) {
-    cli::cli_abort("At least one time series does not have units. Please check the sis_ts_template.csv file for inconsistencies.")
+    cli::cli_abort("At least one time series does not have units. Please check the 'sis_ts_template.csv' file for inconsistencies.")
   }
   
   # create data matrix keyed by series_id so multiple series per category stay separate
