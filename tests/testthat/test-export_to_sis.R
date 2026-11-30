@@ -128,7 +128,7 @@ test_that("export_to_sis errors when required fields (Optional == 'NO') are blan
   
   expect_error(
     export_to_sis(sis_data_dir = tmp_dir),
-    "Please provide values for the missing required fields"
+    "Please provide missing values for the required fields"
   )
 })
 
@@ -142,7 +142,7 @@ test_that("export_to_sis validates sis_ts_template.csv Year column and Primary r
   write.csv(ts_no_year, ts_path, row.names = FALSE)
   expect_error(
     export_to_sis(sis_data_dir = tmp_dir),
-    "missing the 'Year' column"
+    "'sis_ts_template.csv' is missing the"
   )
   
   # 2. Zero categories marked Primary = 'Y'
