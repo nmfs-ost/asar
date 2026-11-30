@@ -9,20 +9,20 @@
 #' Default: The working directory.
 #'  
 #' @details This function requires `sis_assmt_template.csv` and `sis_ts_template.csv` to be
-#' present in `sis_data_dir`. You can generate these templates using either:
+#' present and completed in `sis_data_dir`. You can generate these templates using either:
 #' * `asar::create_blank_sis()` for blank templates, or
 #' * `stockplotr::extract_sis_data()` for partially populated templates (see the
 #'   [Automating data extraction for SIS](https://nmfs-ost.github.io/stockplotr/articles/extract-sis-data.html)
 #'   vignette for details).
 #'
-#' After you populate the templates according to the requirements in their metadata,
+#' After you populate the templates according to the requirements in [their metadata](https://nmfs-ost.github.io/stockplotr/articles/extract-sis-data.html#sis_assmt_template-csv),
 #' `export_to_sis()` performs the following steps:
 #' 1. Reads in the CSV files and validates required fields, character limits, and
-#'    `Primary` time series designations.
+#'    "Primary" time series designations.
 #' 2. Formats and exports the combined data as a JSON file named using the
 #'    assessment ID, entity ID, and optional model identifier.
-#' 3. Prompts you to confirm before uploading the JSON file to the designated
-#'    Google Drive folder for SIS administrators.
+#' 3. Prompts you to log in with valid NOAA credentials and confirm before 
+#' uploading the JSON file to the designated Google Drive folder for SIS administrators.
 #'     
 #' @export
 #'
@@ -37,6 +37,10 @@
 #'   example_data,
 #'   make_rda = T
 #'   )
+#'   
+#' stockplotr::extract_sis_data()
+#' 
+#' # user populates the sis_assmt_template.csv where applicable
 #' 
 #' export_to_sis(
 #'   sis_data_dir = getwd()
@@ -46,6 +50,14 @@
 export_to_sis <- function(
     sis_data_dir = getwd()
 ){
+  # check if csvs exist in the specified directory
+  if (!file.exists(file.path(sis_data_dir, "sis_assmt_template.csv"))) {
+    cli::cli_abort("sis_assmt_template.csv not found in the specified `sis_data_dir` directory: {sis_data_dir}")
+  }
+  if (!file.exists(file.path(sis_data_dir, "sis_ts_template.csv"))) {
+    cli::cli_abort("sis_ts_template.csv not found in the specified `sis_data_dir` directory: {sis_data_dir}")
+  }
+  
   # Read in, clean, check, format assessment data
   sis_assmt_data <- read.csv(file.path(sis_data_dir, "sis_assmt_template.csv"), stringsAsFactors = FALSE) |>
     dplyr::select(-Explanation, -Default)

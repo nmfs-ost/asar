@@ -18,7 +18,7 @@ via a Google Drive folder.
 }
 \details{
 This function requires \code{sis_assmt_template.csv} and \code{sis_ts_template.csv} to be
-present in \code{sis_data_dir}. You can generate these templates using either:
+present and completed in \code{sis_data_dir}. You can generate these templates using either:
 \itemize{
 \item \code{asar::create_blank_sis()} for blank templates, or
 \item \code{stockplotr::extract_sis_data()} for partially populated templates (see the
@@ -26,15 +26,15 @@ present in \code{sis_data_dir}. You can generate these templates using either:
 vignette for details).
 }
 
-After you populate the templates according to the requirements in their metadata,
+After you populate the templates according to the requirements in \href{https://nmfs-ost.github.io/stockplotr/articles/extract-sis-data.html#sis_assmt_template-csv}{their metadata},
 \code{export_to_sis()} performs the following steps:
 \enumerate{
 \item Reads in the CSV files and validates required fields, character limits, and
-\code{Primary} time series designations.
+"Primary" time series designations.
 \item Formats and exports the combined data as a JSON file named using the
 assessment ID, entity ID, and optional model identifier.
-\item Prompts you to confirm before uploading the JSON file to the designated
-Google Drive folder for SIS administrators.
+\item Prompts you to log in with valid NOAA credentials and confirm before
+uploading the JSON file to the designated Google Drive folder for SIS administrators.
 }
 }
 \examples{
@@ -48,6 +48,10 @@ stockplotr::table_total_catch(
   example_data,
   make_rda = T
   )
+  
+stockplotr::extract_sis_data()
+
+# user populates the sis_assmt_template.csv where applicable
 
 export_to_sis(
   sis_data_dir = getwd()

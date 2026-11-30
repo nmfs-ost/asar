@@ -6,6 +6,8 @@
 #' Default: the working directory (getwd())
 #'
 #' @export
+#' 
+#' @return "sis_assmt_template.csv" and "sis_ts_template.csv" files.
 #'
 #' @examples
 #' \dontrun{
