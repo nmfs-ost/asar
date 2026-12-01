@@ -35,6 +35,9 @@
 - [`affiliation_info`](nmfs-ost.github.io/asar/reference/affiliation_info.md)
   : Author affiliations
 
+- [`create_blank_sis()`](nmfs-ost.github.io/asar/reference/create_blank_sis.md)
+  : Create blank templates for SIS data transfer
+
 - [`create_citation()`](nmfs-ost.github.io/asar/reference/create_citation.md)
   : Generate Citation for Stock Assessment Report
 
@@ -64,6 +67,9 @@
 
 - [`export_split_tbls()`](nmfs-ost.github.io/asar/reference/export_split_tbls.md)
   : Split extra-wide tables into smaller tables and export
+
+- [`export_to_sis()`](nmfs-ost.github.io/asar/reference/export_to_sis.md)
+  : Export key quantities to SIS via Google Drive
 
 - [`format_quarto()`](nmfs-ost.github.io/asar/reference/format_quarto.md)
   : Add Formatting Arguments for YAML Header
