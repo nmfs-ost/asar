@@ -255,7 +255,7 @@ All contributors participating and contributing to the asar project are
 expected to adhere to the [Code of
 Conduct](https://github.com/nmfs-ost/asar/blob/main/CODE_OF_CONDUCT.md).
 
-## Disclaimer
+## NOAA Disclaimer & SI Use Disclosure
 
 This repository is a scientific product and is not official
 communication of the National Oceanic and Atmospheric Administration, or
@@ -270,3 +270,16 @@ endorsement, recommendation, or favoring by the Department of Commerce.
 The Department of Commerce seal and logo, or the seal and logo of a DOC
 bureau, shall not be used in any manner to imply endorsement of any
 commercial product or activity by DOC or the United States Government.
+
+Software code created by U.S. Government employees is not subject to
+copyright in the United States (17 U.S.C. section 105). The United
+States/Department of Commerce reserve all rights to seek and obtain
+copyright protection in countries other than the United States for
+Software authored in its entirety by the Department of Commerce. To this
+end, the Department of Commerce hereby grants to Recipient a
+royalty-free, nonexclusive license to use, copy, and create derivative
+works of the Software outside of the United States.
+
+The code and writing in this repository was augmented using generative
+Super Intelligence (GenSI) such as GitHub Copilot, Claude Code, Gemini,
+etc. Qualified NOAA staff verified it for accuracy.
