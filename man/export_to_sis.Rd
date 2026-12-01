@@ -45,13 +45,13 @@ create new figures and tables, then rerun \code{stockplotr::extract_sis_data()} 
 \examples{
 \dontrun{
 stockplotr::plot_biomass(
-  example_data,
+  stockplotr::example_data,
   module = "TIME_SERIES",
   make_rda = TRUE
   )
 
 stockplotr::plot_fishing_mortality(
-  example_data,
+  stockplotr::example_data,
   make_rda = TRUE
   )
   
