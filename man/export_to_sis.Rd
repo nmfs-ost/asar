@@ -26,7 +26,7 @@ present and completed in \code{sis_data_dir}. You can generate these templates u
 vignette for details).
 }
 
-After you populate the templates according to the requirements in \href{https://nmfs-ost.github.io/stockplotr/articles/extract-sis-data.html#sis_assmt_template-csv}{their metadata},
+After you populate the templates according to the requirements in \href{https://nmfs-ost.github.io/stockplotr/articles/extract-sis-data.html#sis_assmt_template-csv}{their metadata} and the \href{https://docs.google.com/document/d/1ic9A1aMJKvqKGgq_5h8IcFB7tFLeGChXW3tLT7kOAX0/edit?tab=t.0}{OST Species Information System (SIS) User Guide},
 \code{export_to_sis()} performs the following steps:
 \enumerate{
 \item Reads in the CSV files and validates required fields, character limits, and

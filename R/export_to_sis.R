@@ -15,7 +15,7 @@
 #'   [Automating data extraction for SIS](https://nmfs-ost.github.io/stockplotr/articles/extract-sis-data.html)
 #'   vignette for details).
 #'
-#' After you populate the templates according to the requirements in [their metadata](https://nmfs-ost.github.io/stockplotr/articles/extract-sis-data.html#sis_assmt_template-csv),
+#' After you populate the templates according to the requirements in [their metadata](https://nmfs-ost.github.io/stockplotr/articles/extract-sis-data.html#sis_assmt_template-csv) and the [OST Species Information System (SIS) User Guide](https://docs.google.com/document/d/1ic9A1aMJKvqKGgq_5h8IcFB7tFLeGChXW3tLT7kOAX0/edit?tab=t.0),
 #' `export_to_sis()` performs the following steps:
 #' 1. Reads in the CSV files and validates required fields, character limits, and
 #'    "Primary" time series designations.
