@@ -23,7 +23,12 @@
 #'    assessment ID, entity ID, and optional model identifier.
 #' 3. Prompts you to log in with valid NOAA credentials and confirm before 
 #' uploading the JSON file to the designated Google Drive folder for SIS administrators.
-#'     
+#'
+#' Note that if you have created figures and tables using a subset of data, and your rda and
+#' key_quantities.csv files represent that subsetted data, the data extracted with this 
+#' function will also be subsetted. To extract data from the full dataset, 
+#' create new figures and tables, then rerun `stockplotr::extract_sis_data()` and/or this function as needed.
+#'
 #' @export
 #'
 #' @examples
