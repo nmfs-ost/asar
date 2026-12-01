@@ -544,6 +544,8 @@ create_template <- function(
       }
       # copy csl file
       file.copy(system.file("resources", "cjfas.csl", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
+      # copy SIS template
+      create_blank_sis(dir = file.path(subdir))
       # show message and make README stating model_results info
       if (!is.null(model_results)) {
         mod_time <- as.character(file.info(fs::path(model_results), extra_cols = FALSE)$ctime)
