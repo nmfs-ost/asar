@@ -23,6 +23,7 @@ test_that("Can trace template files from package", {
 })
 
 test_that("create_template() uses journals bibliographies by default", {
+  on.exit(unlink(fs::path(output_dir, "report"), recursive = TRUE), add = TRUE)
   # Current journals bib files
   # journals_bibs_path <- file.path(getwd(), "journals_bibs")
   # dir.create(journals_bibs_path)
@@ -65,27 +66,28 @@ test_that("create_template() uses journals bibliographies by default", {
   skip_on_ci()
   expect_equal(bib_files, journals_bibs)
   expect_true(file.exists(file.path(report_dir, "journals-bibnames.sty")))
-
-  unlink(fs::path(output_dir, "report"), recursive = T)
 })  
   
 test_that("create_template() excludes journals bibliographies when false", {
   output_dir <- getwd()
+  if (exists(fs::path(output_dir, "report"))) {
+    unlink(fs::path(output_dir, "report"), recursive = T)
+  }
   
   create_template(bib_file = FALSE) |>
     suppressWarnings() |>
     suppressMessages()
   
   report_dir <- file.path(output_dir, "report")
-  bibliography_dir <- file.path(report_dir, "bibliography_files")
-  bib_files <- list.files(bibliography_dir, pattern = "\\.bib$")
+  bib_dir <- file.path(report_dir, "bibliography_files")
+  bib_file <- list.files(bib_dir, pattern = "\\.bib$")
   
-  expect_true(dir.exists(bibliography_dir))
-  expect_equal(bib_files, "asar_citation.bib")
+  expect_true(dir.exists(bib_dir))
+  expect_equal(bib_file, "asar_citation.bib")
   
   skeleton <- readLines(file.path(report_dir, "sar_species_skeleton.qmd"))
-  expected_lines <- paste0("- bibliography_files/", bib_files)
-  expect_true(all(expected_lines %in% trimws(skeleton)))
+  expected_line <- paste0("- bibliography_files/", bib_file)
+  expect_true(expected_line %in% trimws(skeleton))
   
   unlink(fs::path(output_dir, "report"), recursive = T)
 })
