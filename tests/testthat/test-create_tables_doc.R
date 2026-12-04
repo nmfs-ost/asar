@@ -13,16 +13,16 @@ test_that("Creates expected start of nearly empty tables doc", {
   # remove line numbers and collapse
   tc_pasted_head <- paste(head_table_content, collapse = "")
   tc_pasted_tail <- paste(tail_table_content, collapse = "")
-  
+
   expected_head_table_content <- "# Tables {#sec-tables}"
   expected_tail_table_content <- "Please refer to the `stockplotr` package downloaded from remotes::install_github('nmfs-ost/stockplotr') to add premade tables."
-  
+
   # test expectation of start of tables doc
   testthat::expect_equal(
     tc_pasted_head,
     expected_head_table_content
   )
-  
+
   # test expectation of end of tables doc
   testthat::expect_equal(
     tc_pasted_tail,
