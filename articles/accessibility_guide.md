@@ -225,12 +225,25 @@ task.*
 
 - Describe where most points fall (in the four quadrants).
 
+#### How to view your rda files’ alt text and captions
+
+Use
+[`stockplotr::gather_rda_text()`](https://rdrr.io/pkg/stockplotr/man/gather_rda_text.html)
+to view the captions and alt text for all of the figures and tables you
+have exported from `stockplotr` as rda files.
+
 #### How to edit your report’s alt text and captions
 
 Ensure you have Quarto v1.9 or higher installed on your machine before
 moving forward with these options.
 
 You can check your Quarto version by running the following code:
+
+``` r
+
+pak::pak("quarto")
+quarto::quarto_version()
+```
 
 To edit your rda’s alt text, follow these steps:
 
@@ -261,9 +274,7 @@ add_alt_text <- "This is my new alt text."
 recruitment_alt_text <- paste0(recruitment_alt_text, add_alt_text)
 ```
 
-or
-
-##### Replace alternative Text
+##### Replace alternative text
 
 1.  Open your report’s 08_figures.qmd file.
 2.  Find the code chunk executing the figure you’re interested (e.g.,

@@ -74,7 +74,7 @@
 
 
 
-      <small class="dont-index">Source: <a href="https://github.com/nmfs-ost/asar/blob/v2.9.0/vignettes/articles/accessibility_guide.qmd" class="external-link"><code>vignettes/articles/accessibility_guide.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/nmfs-ost/asar/blob/main/vignettes/articles/accessibility_guide.qmd" class="external-link"><code>vignettes/articles/accessibility_guide.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -210,10 +210,18 @@
 </h5>
 <ul>
 <li>Describe where most points fall (in the four quadrants).</li>
-</ul></section></section><section class="level3"><h4 class="anchored" id="how-to-edit-your-reports-alt-text-and-captions">How to edit your report’s alt text and captions<a class="anchor" aria-label="anchor" href="#how-to-edit-your-reports-alt-text-and-captions"></a>
+</ul></section></section><section class="level3"><h4 class="anchored" id="how-to-view-your-rda-files-alt-text-and-captions">How to view your rda files’ alt text and captions<a class="anchor" aria-label="anchor" href="#how-to-view-your-rda-files-alt-text-and-captions"></a>
+</h4>
+<p>Use <code><a href="https://rdrr.io/pkg/stockplotr/man/gather_rda_text.html" class="external-link">stockplotr::gather_rda_text()</a></code> to view the captions and alt text for all of the figures and tables you have exported from <code>stockplotr</code> as rda files.</p>
+</section><section class="level3"><h4 class="anchored" id="how-to-edit-your-reports-alt-text-and-captions">How to edit your report’s alt text and captions<a class="anchor" aria-label="anchor" href="#how-to-edit-your-reports-alt-text-and-captions"></a>
 </h4>
 <p>Ensure you have Quarto v1.9 or higher installed on your machine before moving forward with these options.</p>
 <p>You can check your Quarto version by running the following code:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"quarto"</span><span class="op">)</span></span>
+<span><span class="fu">quarto</span><span class="fu">::</span><span class="fu"><a href="https://quarto-dev.github.io/quarto-r/reference/quarto_version.html" class="external-link">quarto_version</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+</div>
 <p>To edit your rda’s alt text, follow these steps:</p>
 <section class="level4"><h5 class="anchored" id="add-to-alternative-text">Add to alternative text<a class="anchor" aria-label="anchor" href="#add-to-alternative-text"></a>
 </h5>
@@ -224,7 +232,7 @@
 <strong>Add to the alt text by</strong> pasting the existing alt text with a new string <em>within the chunk</em>. To do this, find your existing alt text object, which is an object named with the figure’s topic and “alt_text” (e.g., <code>recruitment_alt_text</code>). Then, make an object (a string) containing your additional text (e.g., <code>new_alt_text</code>). Then, paste together the existing alt text object and your new text object. For example:</li>
 </ol>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># the original alt text for the recruitment figure</span></span>
 <span><span class="va">recruitment_alt_text</span></span>
 <span></span>
@@ -234,8 +242,7 @@
 <span><span class="co"># add the new text to the old text</span></span>
 <span><span class="va">recruitment_alt_text</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">recruitment_alt_text</span>, <span class="va">add_alt_text</span><span class="op">)</span></span></code></pre></div>
 </div>
-<p>or</p>
-</section><section class="level4"><h5 class="anchored" id="replace-alternative-text">Replace alternative Text<a class="anchor" aria-label="anchor" href="#replace-alternative-text"></a>
+</section><section class="level4"><h5 class="anchored" id="replace-alternative-text">Replace alternative text<a class="anchor" aria-label="anchor" href="#replace-alternative-text"></a>
 </h5>
 <ol type="1">
 <li>Open your report’s 08_figures.qmd file.</li>
