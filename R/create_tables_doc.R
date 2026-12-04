@@ -113,7 +113,7 @@ create_tables_doc <- function(subdir = getwd(),
   )
 
   # add chunk that creates object as the directory of all rdas
-  if (!(any(grepl(
+  if (length(rda_tab_list) > 0 && !(any(grepl(
     "#| label: 'set-rda-dir-tbls'",
     table_content,
     fixed = TRUE
@@ -589,15 +589,22 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
     )
   }
 
-  # combine tables_doc setup with table chunks
-  tables_doc <- paste0(
-    tables_doc_header,
-    tables_doc_setup,
-    ifelse(exists("rda_tables_doc"),
-      rda_tables_doc,
-      ""
+  # combine tables_doc setup with table chunks (or preserve empty_doc_text)
+  if (length(rda_tab_list) == 0 && length(file.path(subdir, list.files(subdir, pattern = "tables.qmd"))) != 1) {
+    tables_doc <- paste0(
+      tables_doc_header,
+      empty_doc_text
     )
-  )
+  } else {
+    tables_doc <- paste0(
+      tables_doc_header,
+      tables_doc_setup,
+      ifelse(exists("rda_tables_doc"),
+             rda_tables_doc,
+             ""
+      )
+    )
+  }
 
   # add exec summary tables to ES qmd
   if (file.exists(fs::path(subdir, "01_executive_summary.qmd")) & !is.null(selected_exec_sum_tab_list)) {

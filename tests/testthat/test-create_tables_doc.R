@@ -9,18 +9,24 @@ test_that("Creates expected start of nearly empty tables doc", {
   table_content <- readLines("09_tables.qmd")
   # extract first line
   head_table_content <- table_content[1]
+  tail_table_content <- table_content[3]
   # remove line numbers and collapse
-  tc_pasted <- paste(head_table_content, collapse = "")
-
-  # expected tables doc head
+  tc_pasted_head <- paste(head_table_content, collapse = "")
+  tc_pasted_tail <- paste(tail_table_content, collapse = "")
+  
   expected_head_table_content <- "# Tables {#sec-tables}"
-
-  # expected_head_table_content <- "## Tables {#sec-tables} ```{r} #| label: 'set-rda-dir-tbls'#| echo: false #| warning: false #| eval: true #| include: false"
-
+  expected_tail_table_content <- "Please refer to the `stockplotr` package downloaded from remotes::install_github('nmfs-ost/stockplotr') to add premade tables."
+  
   # test expectation of start of tables doc
   testthat::expect_equal(
-    tc_pasted,
+    tc_pasted_head,
     expected_head_table_content
+  )
+  
+  # test expectation of end of tables doc
+  testthat::expect_equal(
+    tc_pasted_tail,
+    expected_tail_table_content
   )
 
   # erase temporary testing files
