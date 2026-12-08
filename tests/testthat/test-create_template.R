@@ -58,37 +58,37 @@ test_that("create_template() uses journals bibliographies by default", {
 
   expect_true(dir.exists(bibliography_dir))
   expect_false(file.exists(file.path(report_dir, "asar_references.bib")))
-  
+
   expected_lines <- paste0("- bibliography_files/", bib_files)
-  expect_true(all(expected_lines %in% trimws(skeleton)))  
-  
+  expect_true(all(expected_lines %in% trimws(skeleton)))
+
   # don't run on GitHub because files don't reliably download on GitHub Actions, so this test will fail
   skip_on_ci()
   expect_equal(bib_files, journals_bibs)
   expect_true(file.exists(file.path(report_dir, "journals-bibnames.sty")))
-})  
-  
+})
+
 test_that("create_template() excludes journals bibliographies when false", {
   output_dir <- getwd()
   if (exists(fs::path(output_dir, "report"))) {
     unlink(fs::path(output_dir, "report"), recursive = T)
   }
-  
+
   create_template(bib_file = FALSE) |>
     suppressWarnings() |>
     suppressMessages()
-  
+
   report_dir <- file.path(output_dir, "report")
   bib_dir <- file.path(report_dir, "bibliography_files")
   bib_file <- list.files(bib_dir, pattern = "\\.bib$")
-  
+
   expect_true(dir.exists(bib_dir))
   expect_equal(bib_file, "asar_citation.bib")
-  
+
   skeleton <- readLines(file.path(report_dir, "sar_species_skeleton.qmd"))
   expected_line <- paste0("- bibliography_files/", bib_file)
   expect_true(expected_line %in% trimws(skeleton))
-  
+
   unlink(fs::path(output_dir, "report"), recursive = T)
 })
 
@@ -132,7 +132,7 @@ test_that("create_template() creates correct files", {
     # "asar_references.bib",
     "bibliography_files",
     "support_files",
-    "sis_assmt_template.csv", 
+    "sis_assmt_template.csv",
     "sis_ts_template.csv"
   )
 
@@ -208,7 +208,7 @@ test_that("create_template() creates correct files", {
     # "journals-bibnames.sty",
     "bibliography_files",
     "support_files",
-    "sis_assmt_template.csv", 
+    "sis_assmt_template.csv",
     "sis_ts_template.csv"
   )
   # Define expected support files for Dover sole
@@ -267,7 +267,7 @@ test_that("create_template() creates correct files", {
     # "journals-bibnames.sty",
     "bibliography_files",
     "support_files",
-    "sis_assmt_template.csv", 
+    "sis_assmt_template.csv",
     "sis_ts_template.csv"
   )
   # Define expected support files for Rex sole
@@ -407,7 +407,7 @@ test_that("model_results metadata file created", {
     # "journals-bibnames.sty",
     "bibliography_files",
     "support_files",
-    "sis_assmt_template.csv", 
+    "sis_assmt_template.csv",
     "sis_ts_template.csv"
   )
 

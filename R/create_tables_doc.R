@@ -600,8 +600,8 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
       tables_doc_header,
       tables_doc_setup,
       ifelse(exists("rda_tables_doc"),
-             rda_tables_doc,
-             ""
+        rda_tables_doc,
+        ""
       )
     )
   }
