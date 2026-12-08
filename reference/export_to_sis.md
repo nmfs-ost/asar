@@ -64,13 +64,13 @@ stockplotr::plot_biomass(
   stockplotr::example_data,
   module = "TIME_SERIES",
   make_rda = TRUE
-  )
+)
 
 stockplotr::plot_fishing_mortality(
   stockplotr::example_data,
   make_rda = TRUE
-  )
-  
+)
+
 stockplotr::extract_sis_data()
 
 # Populate the sis_assmt_template.csv where necessary:
@@ -78,15 +78,15 @@ stockplotr::extract_sis_data()
 ## -Add ASSESSMENT_ID and ENTITY_ID values to ensure output filename is valid for SIS upload
 assmt_path <- file.path("sis_assmt_template.csv")
 sis_assmt <- read.csv(assmt_path, stringsAsFactors = FALSE) |>
- dplyr::mutate(
-   Value = dplyr::case_when(
-     Variable == "ASSESSMENT_ID" ~ "12345",
-     Variable == "ENTITY_ID" ~ "67890",
-     Optional == "NO" & (is.na(Value) | Value == "") ~ "TEST_VALUE",
-     TRUE ~ as.character(Value)
-   )
- ) |>
-write.csv(assmt_path, row.names = FALSE)
+  dplyr::mutate(
+    Value = dplyr::case_when(
+      Variable == "ASSESSMENT_ID" ~ "12345",
+      Variable == "ENTITY_ID" ~ "67890",
+      Optional == "NO" & (is.na(Value) | Value == "") ~ "TEST_VALUE",
+      TRUE ~ as.character(Value)
+    )
+  ) |>
+  write.csv(assmt_path, row.names = FALSE)
 
 # Modify the sis_assmt_template.csv as necessary:
 ts_path <- file.path("sis_ts_template.csv")
@@ -96,8 +96,9 @@ sis_ts <- read.csv(ts_path, stringsAsFactors = FALSE) |>
     Unit = dplyr::if_else(
       Category == "Biomass",
       "kg",
-      "Apical F")
-    ) |>
+      "Apical F"
+    )
+  ) |>
   write.csv(ts_path, row.names = FALSE)
 
 export_to_sis(
