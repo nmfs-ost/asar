@@ -15,12 +15,15 @@ create_title(
 )
 }
 \arguments{
-\item{type}{String. Report type used to construct the title. Defaults to
-\code{"skeleton"}.}
+\item{type}{String. Report type used to construct the title.
+
+Default: \code{"skeleton"}}
 
 \item{office}{String. Regional Fisheries Science Center producing the report
-(\code{"AFSC"}, \code{"NEFSC"}, \code{"NWFSC"}, \code{"PIFSC"},
-\code{"SEFSC"}, or \code{"SWFSC"}). Defaults to \code{""}.}
+
+Default: \code{""}
+
+Options: \code{"AFSC"}, \code{"NEFSC"}, \code{"NWFSC"}, \code{"PIFSC"}, \code{"SEFSC"}, \code{"SWFSC"}}
 
 \item{species}{String. Common name of target species. Split multi-word names
 with space and capitalize first letter(s). Example: "Dover sole".
@@ -41,8 +44,10 @@ Default: NULL}
 
 Default: the year in which the report is rendered.}
 
-\item{complex}{Logical or \code{NULL}. Whether the species is a species complex.
-Defaults to \code{NULL}.}
+\item{complex}{Logical or \code{NULL}. TRUE/FALSE; indicate whether the species is
+a species complex.
+
+Default: \code{NULL}}
 }
 \value{
 A character string containing the report title.

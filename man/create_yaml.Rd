@@ -58,14 +58,19 @@ If empty, searches \code{asar} resources for a matching species name.
 
 Default: NULL}
 
-\item{year}{Number or \code{NULL}. Year of the assessment. Defaults to
-\code{NULL}.}
+\item{year}{Number or \code{NULL}. Year of the assessment.
+
+Default: \code{NULL}}
 
 \item{bib_name}{String or \code{NULL}. Name of the bibliography file to add to
-the YAML (for example, \code{"asar.bib"}). Defaults to \code{NULL}.}
+the YAML (for example, \code{"asar.bib"}).
+
+Default: \code{NULL}}
 
 \item{author_list}{Character vector or \code{NULL}. Preformatted author names
-and affiliations for the YAML. Defaults to \code{NULL}.}
+and affiliations for the YAML.
+
+Default: \code{NULL}}
 
 \item{title}{String. Custom report title superceding the default composed in
 \code{asar::create_title()}. Example: "Management Track Assessments Spring
@@ -73,19 +78,25 @@ and affiliations for the YAML. Defaults to \code{NULL}.}
 
 Default: \verb{[TITLE]}. If species and region are provided, a title will be generated based on the report type, species, and region.}
 
-\item{rerender_skeleton}{Logical. Whether to update the existing skeleton
+\item{rerender_skeleton}{Logical. TRUE/FALSE; indicate whether to update the existing skeleton
 YAML and structure (R parameters, preamble, and sectioning). Other files,
-such as \code{.qmd} child documents, remain unchanged. Defaults to \code{FALSE}.}
+such as \code{.qmd} child documents, remain unchanged.
+
+Default: \code{FALSE}}
 
 \item{prev_skeleton}{Character vector or \code{NULL}. Lines from the existing
 skeleton file, typically read with \code{\link[base:readLines]{readLines()}}.
-Defaults to \code{NULL}.}
+
+Default: \code{NULL}}
 
 \item{prev_format}{String or \code{NULL}. Format used by the existing skeleton.
-Defaults to \code{NULL}.}
 
-\item{parameters}{Logical. Whether to include parameters in the YAML.
-Defaults to \code{TRUE}.}
+Default: \code{NULL}}
+
+\item{parameters}{Logical. TRUE/FALSE; indicate whether to include parameters
+in the YAML.
+
+Default: \code{TRUE}}
 
 \item{custom_params}{List. Character vector of additional custom parameter
 names and values to include in the skeleton YAML. For example, a
@@ -96,7 +107,9 @@ function, above).
 
 Default: NULL}
 
-\item{type}{String. Report template type. Defaults to \code{"SAR"}.}
+\item{type}{String. Report template type.
+
+Default: \code{"SAR"}}
 }
 \value{
 A character string containing the YAML header.

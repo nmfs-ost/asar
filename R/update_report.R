@@ -4,20 +4,27 @@
 #' @inheritParams create_figures_dir
 #' @inheritParams create_tables_dir
 #' @param file_dir Path. Directory where the new report folder and files
-#' should be located. Defaults to the working directory (`getwd()`).
+#' should be located.
+#'
+#' Default: the working directory (`getwd()`)
 #'
 #' @param previous_file_dir Path. Directory containing the previous report.
 #'   Required.
-#' @param reset_tables_and_figures Logical. Whether to reset the tables and
-#'   figures Quarto documents. Defaults to `FALSE`.
+#' @param reset_tables_and_figures Logical. TRUE/FALSE; indicate whether to
+#'   reset the tables and figures Quarto documents.
 #'
-#' @param reset_authors Logical. Whether to reset report authorship; only
-#'   applies when `authors` is also supplied. Defaults to `FALSE`.
+#' Default: `FALSE`
 #'
-#' @param custom_sections Logical. Whether to retain the previous report's
+#' @param reset_authors Logical. TRUE/FALSE; indicate whether to reset report
+#'   authorship; only applies when `authors` is also supplied.
+#'
+#' Default: `FALSE`
+#'
+#' @param custom_sections Logical. TRUE/FALSE; indicate whether to retain the previous report's
 #'   customized sectioning. If `TRUE`, the outline follows the previous report;
 #'   if `FALSE`, it uses the standard outline and carries over custom sections.
-#'   Defaults to `TRUE`.
+#'
+#' Default: `TRUE`
 #'
 #' @returns The result of the final file operation when report documents are
 #'   reset; otherwise, `NULL`. The main effect is creating and updating report

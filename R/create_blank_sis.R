@@ -1,7 +1,8 @@
 #' Create blank templates for SIS data transfer
 #'
-#' @param dir Path. Directory in which to save the SIS templates. Defaults to
-#'   the working directory (`getwd()`).
+#' @param dir Path. Directory in which to save the SIS templates.
+#'
+#' Default: the working directory (`getwd()`)
 #'
 #' @returns Download status values for any templates created, or `NULL` if both
 #'   files already exist. Creates the templates in `dir` when needed.

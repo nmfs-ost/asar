@@ -92,14 +92,14 @@
 #' @param bib_file Path or logical. A character string of the path to a custom `.bib` file, or a logical (TRUE/FALSE).
 #'   If a path is provided, the custom file is used and journal templates are skipped.
 #'   If `TRUE`, default journal `.bib` templates are downloaded.
-#'   If `FALSE` or `NULL` (default), a minimal `.bib` file containing only the `asar` package citation is created.
+#'   If `FALSE` or `NULL`, a minimal `.bib` file containing only the `asar` package citation is created.
 #'
-#' Default: TRUE
+#' Default: `TRUE`
 #'
-#' @param new_template Logical. TRUE/FALSE; Create a new template? If true,
+#' @param new_template Logical. TRUE/FALSE; indicate whether to create a new template. If `TRUE`,
 #' will pull the last saved stock assessment report skeleton.
 #'
-#' Default: TRUE
+#' Default: `TRUE`
 #'
 #' @param custom_sections List of existing sections to include in a custom
 #' template (rather than the default for stock assessments in your region).

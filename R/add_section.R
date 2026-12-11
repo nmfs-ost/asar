@@ -2,7 +2,9 @@
 #'
 #' @inheritParams create_template
 #' @param subdir Path or `NULL`. Directory where the new section files are
-#'   saved. Defaults to `NULL`.
+#'   saved.
+#'
+#' Default: `NULL`
 #'
 #' @returns The updated section list when `custom_sections` is supplied;
 #'   otherwise, `NULL`.

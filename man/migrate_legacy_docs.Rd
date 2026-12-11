@@ -13,9 +13,9 @@ migrate_legacy_docs(subdir, doc_type, rerender_skeleton = FALSE)
 
 Options: "figures", "tables"}
 
-\item{rerender_skeleton}{Logical. TRUE/FALSE; Indicate if rerendering is active.
+\item{rerender_skeleton}{Logical. TRUE/FALSE; indicate whether rerendering is active.
 
-Default: FALSE}
+Default: \code{FALSE}}
 }
 \value{
 A list containing \code{using_legacy} (logical), \code{legacy_name}, \code{current_name},

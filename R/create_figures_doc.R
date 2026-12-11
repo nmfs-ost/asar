@@ -1,9 +1,12 @@
 #' Create a Quarto document of figures
 #'
 #' @param subdir Path. Directory containing the assessment report template.
-#'   Defaults to the working directory (`getwd()`).
+#'
+#' Default: the working directory (`getwd()`)
+#'
 #' @param figures_dir Path. Directory containing the `figures` folder.
-#'   Defaults to the working directory (`getwd()`).
+#'
+#' Default: the working directory (`getwd()`)
 #'
 #' @returns `NULL`. Writes or updates the Figures Quarto document in `subdir`.
 #'

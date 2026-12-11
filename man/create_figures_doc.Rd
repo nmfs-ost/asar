@@ -8,10 +8,12 @@ create_figures_doc(subdir = getwd(), figures_dir = getwd())
 }
 \arguments{
 \item{subdir}{Path. Directory containing the assessment report template.
-Defaults to the working directory (\code{getwd()}).}
+
+Default: the working directory (\code{getwd()})}
 
 \item{figures_dir}{Path. Directory containing the \code{figures} folder.
-Defaults to the working directory (\code{getwd()}).}
+
+Default: the working directory (\code{getwd()})}
 }
 \value{
 \code{NULL}. Writes or updates the Figures Quarto document in \code{subdir}.

@@ -7,8 +7,9 @@
 create_blank_sis(dir = getwd())
 }
 \arguments{
-\item{dir}{Path. Directory in which to save the SIS templates. Defaults to
-the working directory (\code{getwd()}).}
+\item{dir}{Path. Directory in which to save the SIS templates.
+
+Default: the working directory (\code{getwd()})}
 }
 \value{
 Download status values for any templates created, or \code{NULL} if both

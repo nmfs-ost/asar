@@ -12,24 +12,23 @@ add_tagging(
 )
 }
 \arguments{
-\item{x}{Path. Name of the \code{.tex} file to modify. Defaults to the
-\code{skeleton.tex} file in the working directory.
+\item{x}{Path. Name of the \code{.tex} file to modify.
 
-Default: "...skeleton.tex"}
+Default: the \code{skeleton.tex} file in the working directory}
 
 \item{dir}{Path. The directory containing the \code{.tex} file.
 
 Default: the working directory (\code{getwd()}).}
 
-\item{compile}{Logical. Whether to render the modified \code{.tex} file to PDF.
+\item{compile}{Logical. TRUE/FALSE; indicate whether to render the modified
+\code{.tex} file to PDF.
 
-Default: TRUE}
+Default: \code{TRUE}}
 
 \item{rename}{String or \code{NULL}. Optional new name for the modified
-\code{.tex} file, without the extension. Defaults to \code{NULL}, which
-overwrites the original file.
+\code{.tex} file, without the extension. If \code{NULL}, the original file is overwritten.
 
-Default: NULL}
+Default: \code{NULL}}
 }
 \value{
 The PDF compilation result when \code{compile} is \code{TRUE}; otherwise,

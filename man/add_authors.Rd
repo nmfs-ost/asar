@@ -21,11 +21,11 @@ Default: NULL
 
 Options: See \code{asar::affiliation_info}.}
 
-\item{rerender_skeleton}{TRUE/FALSE; Update the skeleton YAML and structure
+\item{rerender_skeleton}{Logical. TRUE/FALSE; indicate whether to update the skeleton YAML and structure
 (R parameters, preamble, and skeleton sectioning) if relevant or indicated.
 All files in your folder, such as the \code{.qmd} child docs, will remain as is.
 
-Default: FALSE}
+Default: \code{FALSE}}
 
 \item{prev_skeleton}{A character vector of the previous skeleton file read in through \code{readLines()}}
 }

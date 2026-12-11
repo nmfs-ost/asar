@@ -13,7 +13,9 @@ add_section(
 }
 \arguments{
 \item{subdir}{Path or \code{NULL}. Directory where the new section files are
-saved. Defaults to \code{NULL}.}
+saved.
+
+Default: \code{NULL}}
 
 \item{custom_sections}{List of existing sections to include in a custom
 template (rather than the default for stock assessments in your region).

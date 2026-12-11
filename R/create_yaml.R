@@ -1,22 +1,43 @@
 #' Create a YAML header for a Quarto document
 #'
 #' @inheritParams create_template
-#' @param rerender_skeleton Logical. Whether to update the existing skeleton
+#' @param rerender_skeleton Logical. TRUE/FALSE; indicate whether to update the existing skeleton
 #'   YAML and structure (R parameters, preamble, and sectioning). Other files,
-#'   such as `.qmd` child documents, remain unchanged. Defaults to `FALSE`.
+#'   such as `.qmd` child documents, remain unchanged.
 #'
-#' @param parameters Logical. Whether to include parameters in the YAML.
-#'   Defaults to `TRUE`.
+#' Default: `FALSE`
+#'
+#' @param parameters Logical. TRUE/FALSE; indicate whether to include parameters
+#'   in the YAML.
+#'
+#' Default: `TRUE`
+#'
 #' @param author_list Character vector or `NULL`. Preformatted author names and
-#'   affiliations for the YAML. Defaults to `NULL`.
-#' @param year Number or `NULL`. Year of the assessment. Defaults to `NULL`.
+#'   affiliations for the YAML.
+#'
+#' Default: `NULL`
+#'
+#' @param year Number or `NULL`. Year of the assessment.
+#'
+#' Default: `NULL`
+#'
 #' @param bib_name String or `NULL`. Name of the bibliography file to add to the
-#'   YAML (for example, `"asar.bib"`). Defaults to `NULL`.
+#'   YAML (for example, `"asar.bib"`).
+#'
+#' Default: `NULL`
+#'
 #' @param prev_skeleton Character vector or `NULL`. Lines from the existing
-#'   skeleton file, typically read with [readLines()]. Defaults to `NULL`.
+#'   skeleton file, typically read with [readLines()].
+#'
+#' Default: `NULL`
+#'
 #' @param prev_format String or `NULL`. Format used by the existing skeleton.
-#'   Defaults to `NULL`.
-#' @param type String. Report template type. Defaults to `"SAR"`.
+#'
+#' Default: `NULL`
+#'
+#' @param type String. Report template type.
+#'
+#' Default: `"SAR"`
 #'
 #' @returns A character string containing the YAML header.
 #'

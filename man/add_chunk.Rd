@@ -16,15 +16,23 @@ add_chunk(
 \item{x}{String. Content to be written within the R chunk. Wrap in quotation marks ("").}
 
 \item{label}{String or \code{NULL}. Name of the chunk in the \code{label:} section.
-Use snake case; defaults to \code{NULL}.}
+Use snake case.
 
-\item{add_option}{Logical. Whether to add chunk options. Defaults to \code{TRUE}.}
+Default: \code{NULL}}
+
+\item{add_option}{Logical. TRUE/FALSE; indicate whether to add chunk options.
+
+Default: \code{TRUE}}
 
 \item{chunk_option}{Character vector. Chunk options to add when \code{add_option}
-is \code{TRUE}. Defaults to \code{c("warnings: false", "eval: true")}.}
+is \code{TRUE}.
+
+Default: \code{c("warnings: false", "eval: true")}}
 
 \item{rmark_option}{Character vector or \code{NULL}. Additional options to add to
-the R chunk header. Defaults to \code{NULL}.}
+the R chunk header.
+
+Default: \code{NULL}}
 }
 \value{
 A character string containing an R code chunk with the code supplied

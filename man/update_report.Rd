@@ -23,7 +23,9 @@ update_report(
 }
 \arguments{
 \item{file_dir}{Path. Directory where the new report folder and files
-should be located. Defaults to the working directory (\code{getwd()}).}
+should be located.
+
+Default: the working directory (\code{getwd()})}
 
 \item{previous_file_dir}{Path. Directory containing the previous report.
 Required.}
@@ -65,10 +67,11 @@ Example: "US West Coast".
 
 Default: NULL}
 
-\item{custom_sections}{Logical. Whether to retain the previous report's
+\item{custom_sections}{Logical. TRUE/FALSE; indicate whether to retain the previous report's
 customized sectioning. If \code{TRUE}, the outline follows the previous report;
 if \code{FALSE}, it uses the standard outline and carries over custom sections.
-Defaults to \code{TRUE}.}
+
+Default: \code{TRUE}}
 
 \item{new_section}{String. Names of section(s) (e.g., "Special Section") or
 subsection(s) (e.g., a section within the introduction) that will be
@@ -97,11 +100,15 @@ files
 
 Default: the working directory}
 
-\item{reset_tables_and_figures}{Logical. Whether to reset the tables and
-figures Quarto documents. Defaults to \code{FALSE}.}
+\item{reset_tables_and_figures}{Logical. TRUE/FALSE; indicate whether to
+reset the tables and figures Quarto documents.
 
-\item{reset_authors}{Logical. Whether to reset report authorship; only
-applies when \code{authors} is also supplied. Defaults to \code{FALSE}.}
+Default: \code{FALSE}}
+
+\item{reset_authors}{Logical. TRUE/FALSE; indicate whether to reset report
+authorship; only applies when \code{authors} is also supplied.
+
+Default: \code{FALSE}}
 }
 \value{
 The result of the final file operation when report documents are

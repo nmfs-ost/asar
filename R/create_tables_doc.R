@@ -16,7 +16,8 @@
 #'
 #' @inheritParams create_figures_doc
 #' @param tables_dir Path. Directory containing the `tables` folder.
-#'   Defaults to the working directory (`getwd()`).
+#'
+#' Default: the working directory (`getwd()`)
 #'
 #' @returns `NULL`. Writes or updates the Tables Quarto document in `subdir`.
 #'

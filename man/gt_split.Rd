@@ -16,27 +16,33 @@ This is the \strong{gt} table object that is commonly created through use of the
 
 \item{row_every_n}{\emph{Split at every n rows}
 
-\verb{scalar<numeric|integer>} // \emph{default:} \code{NULL} (\code{optional})
+\verb{scalar<numeric|integer>} (\code{optional})
 
 A directive to split at every \emph{n} number of rows. This argument expects a
-single numerical value.}
+single numerical value.
+
+Default: \code{NULL}}
 
 \item{row_slice_i}{\emph{Row-slicing indices}
 
-\verb{vector<numeric|integer>} // \emph{default:} \code{NULL} (\code{optional})
+\verb{vector<numeric|integer>} (\code{optional})
 
 An argument for splitting at specific row indices. Here, we expect either a
-vector of index values or a function that evaluates to a numeric vector.}
+vector of index values or a function that evaluates to a numeric vector.
+
+Default: \code{NULL}}
 
 \item{col_slice_at}{\emph{Column-slicing locations}
 
-\verb{<column-targeting expression>} // \emph{default:} \code{NULL} (\code{optional})
+\verb{<column-targeting expression>} (\code{optional})
 
 Any columns where vertical splitting across should occur. The splits occur
 to the right of the resolved column names. Can either be a series of column
 names provided in \code{c()}, a vector of column indices, or a select helper
 function (e.g. \link[gt]{starts_with}, \link[gt]{ends_with}, \link[gt]{contains}, \link[gt]{matches},
-\link[gt]{num_range}, and \link[gt]{everything}).}
+\link[gt]{num_range}, and \link[gt]{everything}).
+
+Default: \code{NULL}}
 }
 \value{
 An object of class \code{gt_group}.

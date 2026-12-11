@@ -2,12 +2,23 @@
 #'
 #' @param x String. Content to be written within the R chunk. Wrap in quotation marks ("").
 #' @param label String or `NULL`. Name of the chunk in the `label:` section.
-#'   Use snake case; defaults to `NULL`.
-#' @param add_option Logical. Whether to add chunk options. Defaults to `TRUE`.
+#'   Use snake case.
+#'
+#' Default: `NULL`
+#'
+#' @param add_option Logical. TRUE/FALSE; indicate whether to add chunk options.
+#'
+#' Default: `TRUE`
+#'
 #' @param chunk_option Character vector. Chunk options to add when `add_option`
-#'   is `TRUE`. Defaults to `c("warnings: false", "eval: true")`.
+#'   is `TRUE`.
+#'
+#' Default: `c("warnings: false", "eval: true")`
+#'
 #' @param rmark_option Character vector or `NULL`. Additional options to add to
-#'   the R chunk header. Defaults to `NULL`.
+#'   the R chunk header.
+#'
+#' Default: `NULL`
 #'
 #' @returns A character string containing an R code chunk with the code supplied
 #'   in `x`.

@@ -52,27 +52,33 @@ get_ncol <- function(file, skip = 0) {
 #'
 #' @param row_every_n *Split at every n rows*
 #'
-#'   `scalar<numeric|integer>` // *default:* `NULL` (`optional`)
+#'   `scalar<numeric|integer>` (`optional`)
 #'
 #'   A directive to split at every *n* number of rows. This argument expects a
 #'   single numerical value.
 #'
+#' Default: `NULL`
+#'
 #' @param row_slice_i *Row-slicing indices*
 #'
-#'   `vector<numeric|integer>` // *default:* `NULL` (`optional`)
+#'   `vector<numeric|integer>` (`optional`)
 #'
 #'   An argument for splitting at specific row indices. Here, we expect either a
 #'   vector of index values or a function that evaluates to a numeric vector.
 #'
+#' Default: `NULL`
+#'
 #' @param col_slice_at *Column-slicing locations*
 #'
-#'   `<column-targeting expression>` // *default:* `NULL` (`optional`)
+#'   `<column-targeting expression>` (`optional`)
 #'
 #'   Any columns where vertical splitting across should occur. The splits occur
 #'   to the right of the resolved column names. Can either be a series of column
 #'   names provided in `c()`, a vector of column indices, or a select helper
 #'   function (e.g. \link[gt]{starts_with}, \link[gt]{ends_with}, \link[gt]{contains}, \link[gt]{matches},
 #'   \link[gt]{num_range}, and \link[gt]{everything}).
+#'
+#' Default: `NULL`
 #'
 #' @return An object of class `gt_group`.
 #'
@@ -453,9 +459,9 @@ get_doc_order <- function() {
 #'
 #' Options: "figures", "tables"
 #'
-#' @param rerender_skeleton Logical. TRUE/FALSE; Indicate if rerendering is active.
+#' @param rerender_skeleton Logical. TRUE/FALSE; indicate whether rerendering is active.
 #'
-#' Default: FALSE
+#' Default: `FALSE`
 #'
 #' @return A list containing `using_legacy` (logical), `legacy_name`, `current_name`,
 #'   and `resolved_name`.

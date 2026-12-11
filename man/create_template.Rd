@@ -119,14 +119,14 @@ Default: NULL}
 \item{bib_file}{Path or logical. A character string of the path to a custom \code{.bib} file, or a logical (TRUE/FALSE).
 If a path is provided, the custom file is used and journal templates are skipped.
 If \code{TRUE}, default journal \code{.bib} templates are downloaded.
-If \code{FALSE} or \code{NULL} (default), a minimal \code{.bib} file containing only the \code{asar} package citation is created.
+If \code{FALSE} or \code{NULL}, a minimal \code{.bib} file containing only the \code{asar} package citation is created.
 
-Default: TRUE}
+Default: \code{TRUE}}
 
-\item{new_template}{Logical. TRUE/FALSE; Create a new template? If true,
+\item{new_template}{Logical. TRUE/FALSE; indicate whether to create a new template. If \code{TRUE},
 will pull the last saved stock assessment report skeleton.
 
-Default: TRUE}
+Default: \code{TRUE}}
 
 \item{custom_sections}{List of existing sections to include in a custom
 template (rather than the default for stock assessments in your region).

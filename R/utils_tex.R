@@ -5,9 +5,13 @@
 #' Create a title-page LaTeX document
 #'
 #' @param office String. Primary science center writing the document.
-#'   Defaults to `""`.
+#'
+#' Default: `""`
+#'
 #' @param subdir Path. Directory in which to write the document. Required.
-#' @param species String. Target species for the assessment. Defaults to `""`.
+#' @param species String. Target species for the assessment.
+#'
+#' Default: `""`
 #'
 #' @returns `NULL`. Writes `_titlepage.tex` to `subdir`.
 #'
@@ -59,12 +63,20 @@ create_titlepage_tex <- function(office = "",
 #' Create an in-header LaTeX document
 #'
 #' @param species String or `NULL`. Common species name used in the page
-#'   header. Defaults to `NULL`.
-#' @param year Number or `NULL`. Assessment year. Defaults to `NULL`, in which
-#'   case the current year is used.
+#'   header.
+#'
+#' Default: `NULL`
+#'
+#' @param year Number or `NULL`. Assessment year. If `NULL`, the current year
+#'   is used.
+#'
+#' Default: `NULL`
+#'
 #' @param subdir Path. Directory in which to write the document. Required.
-#' @param bib_file Logical. Whether to include the `journals` bibliography
-#'   package. Defaults to `TRUE`.
+#' @param bib_file Logical. TRUE/FALSE; indicate whether to include the
+#'   `journals` bibliography package.
+#'
+#' Default: `TRUE`
 #'
 #' @returns `NULL`. Writes `in-header.tex` to `subdir`.
 #'

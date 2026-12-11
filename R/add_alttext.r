@@ -7,8 +7,10 @@
 #' incorporating alternative text in code chunks and in-text for documents.
 #'
 #' @inheritParams add_accessibility
-#' @param tagged Logical. Whether the input `.tex` file has the `tagpdf`
-#'   package and tagging structure. Defaults to `TRUE`.
+#' @param tagged Logical. TRUE/FALSE; indicate whether the input `.tex` file
+#'   has the `tagpdf` package and tagging structure.
+#'
+#' Default: `TRUE`
 #'
 #' @returns The PDF compilation result when `compile` is `TRUE`; otherwise,
 #'   `NULL`. Modifies the `.tex` file.

@@ -8,10 +8,12 @@ create_tables_doc(subdir = getwd(), tables_dir = getwd())
 }
 \arguments{
 \item{subdir}{Path. Directory containing the assessment report template.
-Defaults to the working directory (\code{getwd()}).}
+
+Default: the working directory (\code{getwd()})}
 
 \item{tables_dir}{Path. Directory containing the \code{tables} folder.
-Defaults to the working directory (\code{getwd()}).}
+
+Default: the working directory (\code{getwd()})}
 }
 \value{
 \code{NULL}. Writes or updates the Tables Quarto document in \code{subdir}.

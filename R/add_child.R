@@ -5,7 +5,9 @@
 #' additional sections are in the 'skeleton' folder. Appropriate files are .qmd
 #' files and are formatted as such: XX_section.qmd (i.e., not a, b, c... subfiles).
 #' @param label String or `NULL`. Short label for each child document (one or
-#'   two words maximum). Defaults to `NULL`.
+#'   two words maximum).
+#'
+#' Default: `NULL`
 #'
 #' @returns A character string containing an R chunk that includes the child
 #'   document.

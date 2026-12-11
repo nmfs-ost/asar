@@ -4,7 +4,9 @@
 #' @param file_dir Required. Directory where the skeleton file is located. Can
 #' include or leave out the report folder in the path.
 #' @param bib_file Path, logical, or `NULL`. Path to a custom `.bib` file, or
-#'   whether to use the default bibliography. Defaults to `NULL`.
+#'   TRUE/FALSE to indicate whether to use the default bibliography.
+#'
+#' Default: `NULL`
 #'
 #' @returns `NULL`. Updates the skeleton file in `file_dir` while preserving
 #'   existing child documents.

@@ -8,11 +8,14 @@ create_titlepage_tex(office = "", subdir, species = "")
 }
 \arguments{
 \item{office}{String. Primary science center writing the document.
-Defaults to \code{""}.}
+
+Default: \code{""}}
 
 \item{subdir}{Path. Directory in which to write the document. Required.}
 
-\item{species}{String. Target species for the assessment. Defaults to \code{""}.}
+\item{species}{String. Target species for the assessment.
+
+Default: \code{""}}
 }
 \value{
 \code{NULL}. Writes \code{_titlepage.tex} to \code{subdir}.

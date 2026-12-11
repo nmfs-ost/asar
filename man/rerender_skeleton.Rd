@@ -103,7 +103,9 @@ skeleton .qmd file that will be created within the 'report' folder.
 Default: NULL}
 
 \item{bib_file}{Path, logical, or \code{NULL}. Path to a custom \code{.bib}
-file, or whether to use the default bibliography. Defaults to \code{NULL}.}
+file, or TRUE/FALSE to indicate whether to use the default bibliography.
+
+Default: \code{NULL}}
 
 \item{type}{String. Report template type.
 

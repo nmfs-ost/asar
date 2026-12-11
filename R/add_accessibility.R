@@ -11,10 +11,9 @@
 #' automates the process of adding PDF tagging and integrating alternative text
 #' for figures and tables.
 #'
-#' @param x Path. Name of the `.tex` file to modify. Defaults to the
-#'   `skeleton.tex` file in the working directory.
+#' @param x Path. Name of the `.tex` file to modify.
 #'
-#' Default: "...skeleton.tex"
+#' Default: the `skeleton.tex` file in the working directory
 #'
 #' @param dir Path. The directory containing the .tex file.
 #'
@@ -25,16 +24,15 @@
 #'
 #' Default: file.path(getwd(), "captions_alt_text.csv")
 #'
-#' @param compile Logical. Whether to render the modified `.tex` file to PDF.
-#'   Defaults to `TRUE`.
+#' @param compile Logical. TRUE/FALSE; indicate whether to render the modified
+#'   `.tex` file to PDF.
 #'
-#' Default: TRUE
+#' Default: `TRUE`
 #'
 #' @param rename String or `NULL`. Optional new name for the modified `.tex`
-#'   file, without the extension. Defaults to `NULL`, which overwrites the
-#'   original file.
+#'   file, without the extension. If `NULL`, the original file is overwritten.
 #'
-#' Default: NULL
+#' Default: `NULL`
 #'
 #' @details
 #' This function acts as a wrapper for the asar package's accessibility
