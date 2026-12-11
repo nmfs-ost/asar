@@ -19,7 +19,7 @@
 #'
 #' Default: the working directory (`getwd()`)
 #'
-#' @returns `NULL`. Writes or updates the Tables Quarto document in `subdir`.
+#' @returns `NULL`. Writes or updates the Tables Quarto document in `subdir` with chunks that load and display tables created with `stockplotr`.
 #'
 #' @seealso [create_template()], [create_figures_doc()], [export_split_tbls()]
 #' @export

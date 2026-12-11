@@ -8,7 +8,7 @@
 #'
 #' @inheritParams add_accessibility
 #' @param tagged Logical. TRUE/FALSE; indicate whether the input `.tex` file
-#'   has the `tagpdf` package and tagging structure.
+#'   has the tagging structure added with the `tagpdf` package.
 #'
 #' Default: `TRUE`
 #'
@@ -16,7 +16,7 @@
 #'   `NULL`. Modifies the `.tex` file.
 #'
 #' @details Alternative text is read from the RDA files or
-#'   `captions_alt_text.csv` created by `stockplotr::exp_all_figs_tables()`.
+#'   `captions_alt_text.csv` created by exporting `stockplotr` figures/tables.
 #'   Custom CSV files must contain `label` and `alt_text` columns, with `label`
 #'   matching the figure label in the document. When `compile` is `TRUE`, this
 #'   format requires `add_tagging()` unless `tagged` is `FALSE`.

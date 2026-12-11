@@ -31,7 +31,7 @@
 #'
 #' Default: `NULL`
 #'
-#' @param prev_format String or `NULL`. Format used by the existing skeleton.
+#' @param prev_format String or `NULL`. Format used by the existing skeleton. Inherited from [create_template()].
 #'
 #' Default: `NULL`
 #'

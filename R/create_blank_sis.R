@@ -1,6 +1,7 @@
 #' Create blank templates for SIS data transfer
 #'
-#' @param dir Path. Directory in which to save the SIS templates.
+#' @param dir Path. Directory in which to save the blank SIS templates ("sis_assmt_template.csv" and "sis_ts_template.csv") used to
+#' hold data that will be transmitted to SIS.
 #'
 #' Default: the working directory (`getwd()`)
 #'

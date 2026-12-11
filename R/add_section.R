@@ -2,7 +2,7 @@
 #'
 #' @inheritParams create_template
 #' @param subdir Path or `NULL`. Directory where the new section files are
-#'   saved.
+#'   saved. In create_template, this defaults to the location where the template is saved.
 #'
 #' Default: `NULL`
 #'

@@ -1,4 +1,4 @@
-#' Update a previous stock assessment report
+#' Copy and then update a previous stock assessment report
 #'
 #' @inheritParams create_template
 #' @inheritParams create_figures_dir
@@ -28,7 +28,8 @@
 #'
 #' @returns The result of the final file operation when report documents are
 #'   reset; otherwise, `NULL`. The main effect is creating and updating report
-#'   files in `file_dir`.
+#'   files in `file_dir`-- i.e., a new folder of pre-filled assessment report files for the
+#' next assessment cycle.
 #'
 #' @details
 #' This function is designed so a report made from `asar::create_template()` can

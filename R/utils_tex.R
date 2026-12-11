@@ -13,7 +13,8 @@
 #'
 #' Default: `""`
 #'
-#' @returns `NULL`. Writes `_titlepage.tex` to `subdir`.
+#' @returns `NULL`. Writes `_titlepage.tex`, which contains formatting options for
+#'  a cover page, to `subdir`.
 #'
 #' @seealso [create_template()]
 #' @export
