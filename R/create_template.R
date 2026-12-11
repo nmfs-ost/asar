@@ -1,4 +1,4 @@
-#' Create Stock Assessment Report Template
+#' Create a stock assessment report template
 #'
 #' Generates a set of Quarto files (.qmd) that set up a stock assessment report
 #' with supporting files. Function builds a YAML specific to the region and
@@ -178,7 +178,10 @@
 #' For help with editing any of the sections in the skeleton, please see the
 #' cheatsheet, tutorial, and other resources available at \url{https://nmfs-ost.github.io/asar/}.
 #'
-#' @seealso [add_authors()], [add_base_section()], [add_child()], [add_chunk()], [add_base_section()], [add_section()], [create_citation()], [create_figures_doc()], [create_tables_doc()], [create_title()], [create_yaml()], [format_quarto()]
+#' @seealso [add_authors()], [add_base_section()], [add_child()], [add_chunk()],
+#'   [add_section()], [create_citation()], [create_figures_doc()],
+#'   [create_tables_doc()], [create_title()], [create_yaml()],
+#'   [format_quarto()], [rerender_skeleton()], [update_report()]
 #'
 #' @export
 #'

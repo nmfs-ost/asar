@@ -1,12 +1,15 @@
-#' Add tagging structure to latex documents produced from quarto
+#' Add tagging structure to LaTeX documents produced from Quarto
 #'
 #' @inheritParams add_accessibility
 #'
-#' @return This function was made to help add in
-#' latex packages and content associated with PDF
-#' tagging. Quarto does not allow the user to edit anything
-#' before documentclass, so this function alters the rendered .tex file.
-#' Flextable-based tables will not be tagged as flextable is not compatible with tagpdf.
+#' @returns `NULL`. Modifies the rendered `.tex` file and may compile it to PDF.
+#'
+#' @details This function adds the LaTeX packages and content needed for PDF
+#'   tagging. It modifies the rendered `.tex` file because Quarto does not allow
+#'   edits before `documentclass`. Flextable-based tables are not tagged because
+#'   flextable is not compatible with `tagpdf`.
+#'
+#' @seealso [add_accessibility()], [add_alttext()]
 #'
 #' @export
 #'

@@ -1,26 +1,24 @@
-#' Create string for yml header in quarto file
+#' Create a YAML header for a Quarto document
 #'
 #' @inheritParams create_template
-#' @param rerender_skeleton TRUE/FALSE; Update the skeleton YAML and structure
-#' (R parameters, preamble, and skeleton sectioning) if relevant or indicated.
-#' All files in your folder, such as the `.qmd` child docs, will remain as is.
+#' @param rerender_skeleton Logical. Whether to update the existing skeleton
+#'   YAML and structure (R parameters, preamble, and sectioning). Other files,
+#'   such as `.qmd` child documents, remain unchanged. Defaults to `FALSE`.
 #'
-#' Default: FALSE
-#' @param parameters Logical indicating whether to include parameters
-#' in the yaml. Default is TRUE.
-#' @param author_list A vector of strings containing pre-formatted author names
-#' and affiliations that would be found in the format in a yaml of a quarto
-#' file when using base R function `cat()`.
-#' @param bib_name String. Name of a bib file being added into the yaml. For example,
-#' "asar.bib".
-#' @param prev_skeleton List. Vector of strings containing all the lines of the
-#' previous skeleton file. File is read in using the function readLines from
-#' base R.
-#' @param prev_format String. Format that the previous skeleton was directed to
-#' render to. Parameter is inherited from create_template.
+#' @param parameters Logical. Whether to include parameters in the YAML.
+#'   Defaults to `TRUE`.
+#' @param author_list Character vector or `NULL`. Preformatted author names and
+#'   affiliations for the YAML. Defaults to `NULL`.
+#' @param bib_name String or `NULL`. Name of the bibliography file to add to the
+#'   YAML (for example, `"asar.bib"`). Defaults to `NULL`.
+#' @param prev_skeleton Character vector or `NULL`. Lines from the existing
+#'   skeleton file, typically read with [readLines()]. Defaults to `NULL`.
+#' @param prev_format String or `NULL`. Format used by the existing skeleton.
+#'   Defaults to `NULL`.
 #'
-#' @return Create a string indicating the important formatting pieces for a
-#' quarto file for a stock assessment report.
+#' @returns A character string containing the YAML header.
+#'
+#' @seealso [format_quarto()], [create_template()], [rerender_skeleton()]
 #' @export
 #'
 #' @examples

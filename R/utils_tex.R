@@ -2,15 +2,14 @@
 ####    Dynamically Change Formatting    ####
 #############################################
 
-#' Create a title page latex document
+#' Create a title-page LaTeX document
 #'
-#' @param office String. Primary science center writing the document
-#' @param subdir Path. Directory where files are going to be held
-#' @param species String. Target species for assessment
+#' @param office String. Primary science center writing the document.
+#'   Defaults to `""`.
+#' @param subdir Path. Directory in which to write the document. Required.
+#' @param species String. Target species for the assessment. Defaults to `""`.
 #'
-#' @return Create a _titlepage.tex document that contains formatting options for
-#'  a cover page. The only thing that changes currently is the primary author's
-#'  fishery science center.
+#' @returns `NULL`. Writes `_titlepage.tex` to `subdir`.
 #' @export
 create_titlepage_tex <- function(office = "",
                                  subdir,
@@ -55,14 +54,17 @@ create_titlepage_tex <- function(office = "",
 
 #------------------------------------------------------------------------------
 
-#' Create in-header latex document
+#' Create an in-header LaTeX document
 #'
-#' @param species String. Common species name - used for footer
-#' @param year Number. Year assessment is conducted
-#' @param subdir Path. Directory where other files will be copied into
+#' @param species String or `NULL`. Common species name used in the page
+#'   header. Defaults to `NULL`.
+#' @param year Number or `NULL`. Assessment year. Defaults to `NULL`, in which
+#'   case the current year is used.
+#' @param subdir Path. Directory in which to write the document. Required.
+#' @param bib_file Logical. Whether to include the `journals` bibliography
+#'   package. Defaults to `TRUE`.
 #'
-#' @return Create an in-header latex document that dynamically changes based on
-#' the species and year along with other factors.
+#' @returns `NULL`. Writes `in-header.tex` to `subdir`.
 #' @export
 create_inheader_tex <- function(species = NULL, year = NULL, subdir, bib_file = TRUE) {
   if (is.null(year)) {

@@ -1,13 +1,13 @@
 #' Create blank templates for SIS data transfer
 #'
-#' @param dir Location to save blank templates ("sis_assmt_template.csv" and "sis_ts_template.csv") used to
-#' hold data that will be transmitted to SIS.
+#' @param dir Path. Directory in which to save the SIS templates. Defaults to
+#'   the working directory (`getwd()`).
 #'
-#' Default: the working directory (getwd())
+#' @returns `NULL`. Creates `sis_assmt_template.csv` and `sis_ts_template.csv`
+#'   in `dir` if they do not already exist.
 #'
+#' @seealso [export_to_sis()]
 #' @export
-#'
-#' @return "sis_assmt_template.csv" and "sis_ts_template.csv" files.
 #'
 #' @examples
 #' \dontrun{

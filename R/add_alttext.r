@@ -1,4 +1,4 @@
-#' Add alternative text into latex
+#' Add alternative text to a LaTeX document
 #'
 #' @description
 #' `r lifecycle::badge("deprecated")`
@@ -10,20 +10,15 @@
 #' @param tagged Logical. TRUE/FALSE; Indicate if the input tex file from dir has the latex package,
 #' tagpdf, used so that tagging is present.
 #'
-#' @return This function was made to help add in
-#' alternative text to latex documents generated from
-#' quarto. Quarto does not currently contain a way to
-#' add alternative text to PDF documents, so this function
-#' was developed as a work around. The addition of alternative
-#' text needs to be found in either the rda files produced from
-#' stockplotr::exp_all_figs_tables or in the captions_alt_text.csv also produced from
-#' the same function. Users not using this format should create a csv file with
-#' columns containing "label" and "alt_text" where the label column contains the
-#'  exact label name when referencing the image/figure in text. The label is
-#'  very important as it provides a way for the function to match where the
-#'  alternative text gets placed. When compile is set to TRUE, the alternative
-#'  text using this format will not be available and must be used in conjunction
-#'  with `asar::add_tagging()` unless tagged is set to FALSE. Default is TRUE.
+#' @returns `NULL`. Modifies the `.tex` file and may compile it to PDF.
+#'
+#' @details Alternative text is read from the RDA files or
+#'   `captions_alt_text.csv` created by `stockplotr::exp_all_figs_tables()`.
+#'   Custom CSV files must contain `label` and `alt_text` columns, with `label`
+#'   matching the figure label in the document. When `compile` is `TRUE`, this
+#'   format requires `add_tagging()` unless `tagged` is `FALSE`.
+#'
+#' @seealso [add_accessibility()], [add_tagging()]
 #'
 #' @export
 #'

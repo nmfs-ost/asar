@@ -4,13 +4,14 @@
 #' @param label String. The name of the chunk in the 'label:' section of the R code chunk.
 #'  This should be in snakecase (i.e., in which words are written in lowercase and
 #'   connected by underscores).
-#' @param add_option Logical. TRUE/FALSE; Option to add additional chunk options. Default is false.
-#' @param chunk_option List. Chunk options to add. For example: c("output: true", "error: false)
-#' @param rmark_option List. Chunk options to add after indicating the language of the chunk as used in Rmarkdown.
+#' @param add_option Logical. Whether to add chunk options. Defaults to `TRUE`.
+#' @param chunk_option Character vector. Chunk options to add when `add_option`
+#'   is `TRUE`. Defaults to `c("warnings: false", "eval: true")`.
+#' @param rmark_option Character vector or `NULL`. Additional options to add to
+#'   the R chunk header. Defaults to `NULL`.
 #'
-#' @return Write an additional R chunk into the template using this function.
-#'         The code can be written as usual, just remember to put it entirely
-#'         in quotes for the function to render it properly
+#' @returns A character string containing an R code chunk with the code supplied
+#'   in `x`.
 #' @export
 #'
 #' @examples add_chunk("plot(cars$speed, cars$distance)")

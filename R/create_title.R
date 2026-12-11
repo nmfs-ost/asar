@@ -1,11 +1,12 @@
-#' Write Stock Assessment Report Title
+#' Create a stock assessment report title
 #'
 #' @inheritParams create_template
-#' @param complex Logical. TRUE/FALSE; Is this a species complex? Default
-#'  is false.
+#' @param complex Logical or `NULL`. Whether the species is a species complex.
+#'   Defaults to `NULL`.
 #'
-#' @return Return a string containing a title for a NOAA Fisheries stock
-#' assessment report.
+#' @returns A character string containing the report title.
+#'
+#' @seealso [create_template()], [create_citation()]
 #' @export
 #'
 #' @examples create_title(
