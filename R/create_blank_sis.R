@@ -3,8 +3,8 @@
 #' @param dir Path. Directory in which to save the SIS templates. Defaults to
 #'   the working directory (`getwd()`).
 #'
-#' @returns `NULL`. Creates `sis_assmt_template.csv` and `sis_ts_template.csv`
-#'   in `dir` if they do not already exist.
+#' @returns Download status values for any templates created, or `NULL` if both
+#'   files already exist. Creates the templates in `dir` when needed.
 #'
 #' @seealso [export_to_sis()]
 #' @export

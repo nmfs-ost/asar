@@ -2,7 +2,7 @@
 % Please edit documentation in R/create_citation.R
 \name{create_citation}
 \alias{create_citation}
-\title{Generate Citation for Stock Assessment Report}
+\title{Generate a citation for a stock assessment report}
 \usage{
 create_citation(
   authors = NULL,
@@ -36,12 +36,18 @@ Default: \verb{[TITLE]}. If species and region are provided, a title will be gen
 Default: the year in which the report is rendered.}
 }
 \value{
-Generate a citation for use in publications and other
-references associated with the stock assessment report produced
-with \code{asar}.
+A character string containing a citation for the report.
+}
+\details{
+If \code{authors} is \code{NULL} or contains an empty value, the returned
+citation contains placeholders for the author and publication year.
 }
 \description{
-Generate Citation for Stock Assessment Report
+Generate a citation for a stock assessment report
+}
+\seealso{
+\code{\link[=create_template]{create_template()}},
+\code{\link[=create_title]{create_title()}}
 }
 \examples{
 \dontrun{

@@ -2,22 +2,24 @@
 % Please edit documentation in R/utils_tex.R
 \name{create_titlepage_tex}
 \alias{create_titlepage_tex}
-\title{Create a title page latex document}
+\title{Create a title-page LaTeX document}
 \usage{
 create_titlepage_tex(office = "", subdir, species = "")
 }
 \arguments{
-\item{office}{String. Primary science center writing the document}
+\item{office}{String. Primary science center writing the document.
+Defaults to \code{""}.}
 
-\item{subdir}{Path. Directory where files are going to be held}
+\item{subdir}{Path. Directory in which to write the document. Required.}
 
-\item{species}{String. Target species for assessment}
+\item{species}{String. Target species for the assessment. Defaults to \code{""}.}
 }
 \value{
-Create a _titlepage.tex document that contains formatting options for
-a cover page. The only thing that changes currently is the primary author's
-fishery science center.
+\code{NULL}. Writes \code{_titlepage.tex} to \code{subdir}.
 }
 \description{
-Create a title page latex document
+Create a title-page LaTeX document
+}
+\seealso{
+\code{\link[=create_template]{create_template()}}
 }

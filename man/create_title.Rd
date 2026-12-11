@@ -2,7 +2,7 @@
 % Please edit documentation in R/create_title.R
 \name{create_title}
 \alias{create_title}
-\title{Write Stock Assessment Report Title}
+\title{Create a stock assessment report title}
 \usage{
 create_title(
   type = "skeleton",
@@ -15,17 +15,12 @@ create_title(
 )
 }
 \arguments{
-\item{type}{String. Report template type.
+\item{type}{String. Report type used to construct the title. Defaults to
+\code{"skeleton"}.}
 
-Default: "sar" (a NOAA standard "Stock Assessment Report")
-
-Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation)}
-
-\item{office}{String. Regional Fisheries Science Center producing the report.
-
-Default: NULL
-
-Options: "AFSC", "NEFSC", "NWFSC", "PIFSC", "SEFSC", "SWFSC"}
+\item{office}{String. Regional Fisheries Science Center producing the report
+(\code{"AFSC"}, \code{"NEFSC"}, \code{"NWFSC"}, \code{"PIFSC"},
+\code{"SEFSC"}, or \code{"SWFSC"}). Defaults to \code{""}.}
 
 \item{species}{String. Common name of target species. Split multi-word names
 with space and capitalize first letter(s). Example: "Dover sole".
@@ -46,15 +41,18 @@ Default: NULL}
 
 Default: the year in which the report is rendered.}
 
-\item{complex}{Logical. TRUE/FALSE; Is this a species complex? Default
-is false.}
+\item{complex}{Logical or \code{NULL}. Whether the species is a species complex.
+Defaults to \code{NULL}.}
 }
 \value{
-Return a string containing a title for a NOAA Fisheries stock
-assessment report.
+A character string containing the report title.
+}
+\seealso{
+\code{\link[=create_template]{create_template()}},
+\code{\link[=create_citation]{create_citation()}}
 }
 \description{
-Write Stock Assessment Report Title
+Create a stock assessment report title
 }
 \examples{
 create_title(

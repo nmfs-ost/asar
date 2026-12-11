@@ -10,6 +10,8 @@
 #' @param species String. Target species for the assessment. Defaults to `""`.
 #'
 #' @returns `NULL`. Writes `_titlepage.tex` to `subdir`.
+#'
+#' @seealso [create_template()]
 #' @export
 create_titlepage_tex <- function(office = "",
                                  subdir,
@@ -65,6 +67,8 @@ create_titlepage_tex <- function(office = "",
 #'   package. Defaults to `TRUE`.
 #'
 #' @returns `NULL`. Writes `in-header.tex` to `subdir`.
+#'
+#' @seealso [create_template()]
 #' @export
 create_inheader_tex <- function(species = NULL, year = NULL, subdir, bib_file = TRUE) {
   if (is.null(year)) {

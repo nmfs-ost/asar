@@ -2,7 +2,7 @@
 % Please edit documentation in R/create_template.R
 \name{create_template}
 \alias{create_template}
-\title{Create Stock Assessment Report Template}
+\title{Create a stock assessment report template}
 \usage{
 create_template(
   format = "pdf",
@@ -126,7 +126,7 @@ Default: TRUE}
 \item{new_template}{Logical. TRUE/FALSE; Create a new template? If true,
 will pull the last saved stock assessment report skeleton.
 
-Default: FALSE}
+Default: TRUE}
 
 \item{custom_sections}{List of existing sections to include in a custom
 template (rather than the default for stock assessments in your region).
@@ -274,5 +274,17 @@ create_template(
 
 }
 \seealso{
-\code{\link[=add_authors]{add_authors()}}, \code{\link[=add_base_section]{add_base_section()}}, \code{\link[=add_child]{add_child()}}, \code{\link[=add_chunk]{add_chunk()}}, \code{\link[=add_base_section]{add_base_section()}}, \code{\link[=add_section]{add_section()}}, \code{\link[=create_citation]{create_citation()}}, \code{\link[=create_figures_doc]{create_figures_doc()}}, \code{\link[=create_tables_doc]{create_tables_doc()}}, \code{\link[=create_title]{create_title()}}, \code{\link[=create_yaml]{create_yaml()}}, \code{\link[=format_quarto]{format_quarto()}}
+\code{\link[=add_authors]{add_authors()}},
+\code{\link[=add_base_section]{add_base_section()}},
+\code{\link[=add_child]{add_child()}},
+\code{\link[=add_chunk]{add_chunk()}},
+\code{\link[=add_section]{add_section()}},
+\code{\link[=create_citation]{create_citation()}},
+\code{\link[=create_figures_doc]{create_figures_doc()}},
+\code{\link[=create_tables_doc]{create_tables_doc()}},
+\code{\link[=create_title]{create_title()}},
+\code{\link[=create_yaml]{create_yaml()}},
+\code{\link[=format_quarto]{format_quarto()}},
+\code{\link[=rerender_skeleton]{rerender_skeleton()}},
+\code{\link[=update_report]{update_report()}}
 }

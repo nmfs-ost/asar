@@ -1,9 +1,8 @@
-#' Write R chunk to template
+#' Write an R chunk to a template
 #'
 #' @param x String. Content to be written within the R chunk. Wrap in quotation marks ("").
-#' @param label String. The name of the chunk in the 'label:' section of the R code chunk.
-#'  This should be in snakecase (i.e., in which words are written in lowercase and
-#'   connected by underscores).
+#' @param label String or `NULL`. Name of the chunk in the `label:` section.
+#'   Use snake case; defaults to `NULL`.
 #' @param add_option Logical. Whether to add chunk options. Defaults to `TRUE`.
 #' @param chunk_option Character vector. Chunk options to add when `add_option`
 #'   is `TRUE`. Defaults to `c("warnings: false", "eval: true")`.

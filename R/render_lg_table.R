@@ -1,13 +1,17 @@
 #' Split an extra-wide table into multiple tables
 #'
-#' @param report_gt List. The extra-wide gt table.
-#' @param essential_columns List. The columns that will be retained between the split
-#' tables, formatted as a sequence (e.g., 1:2 for columns 1-2, or 1 for a single
-#' column). Example: for the indices table, this could be the year column.
-#' @param plot_name String. Name of the .rda file containing the table
 #' @inheritParams create_tables_doc
+#' @param report_gt `gt_tbl`. The extra-wide table to split.
+#' @param essential_columns Numeric or character vector. Columns to repeat in
+#'   each split table, specified by column position or name. Pass `NULL` to
+#'   repeat no columns. This argument is required.
+#' @param plot_name String. Name of the RDA file containing the table.
+#' @param tables_dir Path. Directory containing the `tables` folder. Required.
 #'
-#' @return A list of the split tables.
+#' @returns An integer giving the number of split tables written to disk.
+#'
+#' @seealso [create_tables_doc()], [export_split_tbls()],
+#'   [ID_tbl_length_class()], [ID_tbl_width_class()]
 #'
 #' @export
 #'

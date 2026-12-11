@@ -2,20 +2,24 @@
 % Please edit documentation in R/create_tables_doc.R
 \name{create_tables_doc}
 \alias{create_tables_doc}
-\title{Create Quarto Document of Tables}
+\title{Create a Quarto document of tables}
 \usage{
 create_tables_doc(subdir = getwd(), tables_dir = getwd())
 }
 \arguments{
-\item{subdir}{Path. Location of subdirectory storing the assessment report template}
+\item{subdir}{Path. Directory containing the assessment report template.
+Defaults to the working directory (\code{getwd()}).}
 
-\item{tables_dir}{Path. Location of the "tables" folder, which contains tables
-files.}
+\item{tables_dir}{Path. Directory containing the \code{tables} folder.
+Defaults to the working directory (\code{getwd()}).}
 }
 \value{
-Create a quarto document as part of a stock assessment outline with
-pre-loaded R chunks that add stock assessment tables from the nmfs-ost/stockplotr
-R package, or other tables in the same rda format.
+\code{NULL}. Writes or updates the Tables Quarto document in \code{subdir}.
+}
+\seealso{
+\code{\link[=create_template]{create_template()}},
+\code{\link[=create_figures_doc]{create_figures_doc()}},
+\code{\link[=export_split_tbls]{export_split_tbls()}}
 }
 \description{
 Only tables in an rda format (e.g., my_table.rda) will be imported. Tables in

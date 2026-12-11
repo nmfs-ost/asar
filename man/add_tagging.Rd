@@ -2,7 +2,7 @@
 % Please edit documentation in R/add_tagging.r
 \name{add_tagging}
 \alias{add_tagging}
-\title{Add tagging structure to latex documents produced from quarto}
+\title{Add tagging structure to LaTeX documents produced from Quarto}
 \usage{
 add_tagging(
   x = list.files(getwd())[grep("skeleton.tex", list.files(getwd()))],
@@ -12,33 +12,41 @@ add_tagging(
 )
 }
 \arguments{
-\item{x}{Path. The name of the .tex file to modify.
+\item{x}{Path. Name of the \code{.tex} file to modify. Defaults to the
+\code{skeleton.tex} file in the working directory.
 
 Default: "...skeleton.tex"}
 
-\item{dir}{Path. The directory containing the .tex file.
+\item{dir}{Path. The directory containing the \code{.tex} file.
 
 Default: the working directory (\code{getwd()}).}
 
-\item{compile}{Logical. TRUE/FALSE; If TRUE, renders the .tex file into a .pdf after
-modifications are complete.
+\item{compile}{Logical. Whether to render the modified \code{.tex} file to PDF.
 
 Default: TRUE}
 
-\item{rename}{String. Optional new name for the modified .tex file (exclude
-the ".tex" extension). If NULL, the original file is overwritten.
+\item{rename}{String or \code{NULL}. Optional new name for the modified
+\code{.tex} file, without the extension. Defaults to \code{NULL}, which
+overwrites the original file.
 
 Default: NULL}
 }
 \value{
-This function was made to help add in
-latex packages and content associated with PDF
-tagging. Quarto does not allow the user to edit anything
-before documentclass, so this function alters the rendered .tex file.
-Flextable-based tables will not be tagged as flextable is not compatible with tagpdf.
+The PDF compilation result when \code{compile} is \code{TRUE}; otherwise,
+\code{NULL}. Modifies the rendered \code{.tex} file.
+}
+\details{
+This function adds the LaTeX packages and content needed for PDF
+tagging. It modifies the rendered \code{.tex} file because Quarto does not allow
+edits before \code{documentclass}. Flextable-based tables are not tagged because
+flextable is not compatible with \code{tagpdf}.
+}
+\seealso{
+\code{\link[=add_accessibility]{add_accessibility()}},
+\code{\link[=add_alttext]{add_alttext()}}
 }
 \description{
-Add tagging structure to latex documents produced from quarto
+Add tagging structure to LaTeX documents produced from Quarto
 }
 \examples{
 \dontrun{

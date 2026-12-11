@@ -2,7 +2,7 @@
 % Please edit documentation in R/add_section.R
 \name{add_section}
 \alias{add_section}
-\title{Add New Section or Subsection to Template}
+\title{Add a new section or subsection to a template}
 \usage{
 add_section(
   subdir = NULL,
@@ -12,9 +12,8 @@ add_section(
 )
 }
 \arguments{
-\item{subdir}{Path. Directory where the new sections will be saved. In the
-create_template function, this defaults to the location where the
-template is saved.}
+\item{subdir}{Path or \code{NULL}. Directory where the new section files are
+saved. Defaults to \code{NULL}.}
 
 \item{custom_sections}{List of existing sections to include in a custom
 template (rather than the default for stock assessments in your region).
@@ -45,15 +44,21 @@ order of (sub)section names listed in the 'new_section' parameter.
 Default: NULL}
 }
 \value{
-Add an additional section or subsection to the report template
-if it is not already present in the default template. This provides
-the option to add it as a section before or after an existing section,
-or within a section as a child document. For developers: this function
-creates a list of sections that will be added to the skeleton file
-made from create_template.
+The updated section list when \code{custom_sections} is supplied;
+otherwise, \code{NULL}.
+}
+\details{
+New sections can be placed before or after an existing section, or
+within a section as a child document. The function creates the files and
+section list used by \code{\link[=create_template]{create_template()}}.
 }
 \description{
-Add New Section or Subsection to Template
+Add a new section or subsection to a template
+}
+\seealso{
+\code{\link[=create_template]{create_template()}},
+\code{\link[=add_base_section]{add_base_section()}},
+\code{\link[=add_child]{add_child()}}
 }
 \examples{
 add_section(

@@ -1,6 +1,11 @@
 #' Create a stock assessment report title
 #'
 #' @inheritParams create_template
+#' @param type String. Report type used to construct the title. Defaults to
+#'   `"skeleton"`.
+#' @param office String. Regional Fisheries Science Center producing the report
+#'   (`"AFSC"`, `"NEFSC"`, `"NWFSC"`, `"PIFSC"`, `"SEFSC"`, or `"SWFSC"`).
+#'   Defaults to `""`.
 #' @param complex Logical or `NULL`. Whether the species is a species complex.
 #'   Defaults to `NULL`.
 #'

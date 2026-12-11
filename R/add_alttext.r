@@ -7,10 +7,11 @@
 #' incorporating alternative text in code chunks and in-text for documents.
 #'
 #' @inheritParams add_accessibility
-#' @param tagged Logical. TRUE/FALSE; Indicate if the input tex file from dir has the latex package,
-#' tagpdf, used so that tagging is present.
+#' @param tagged Logical. Whether the input `.tex` file has the `tagpdf`
+#'   package and tagging structure. Defaults to `TRUE`.
 #'
-#' @returns `NULL`. Modifies the `.tex` file and may compile it to PDF.
+#' @returns The PDF compilation result when `compile` is `TRUE`; otherwise,
+#'   `NULL`. Modifies the `.tex` file.
 #'
 #' @details Alternative text is read from the RDA files or
 #'   `captions_alt_text.csv` created by `stockplotr::exp_all_figs_tables()`.

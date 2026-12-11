@@ -2,21 +2,28 @@
 % Please edit documentation in R/utils_tex.R
 \name{create_inheader_tex}
 \alias{create_inheader_tex}
-\title{Create in-header latex document}
+\title{Create an in-header LaTeX document}
 \usage{
 create_inheader_tex(species = NULL, year = NULL, subdir, bib_file = TRUE)
 }
 \arguments{
-\item{species}{String. Common species name - used for footer}
+\item{species}{String or \code{NULL}. Common species name used in the page
+header. Defaults to \code{NULL}.}
 
-\item{year}{Number. Year assessment is conducted}
+\item{year}{Number or \code{NULL}. Assessment year. Defaults to \code{NULL}, in
+which case the current year is used.}
 
-\item{subdir}{Path. Directory where other files will be copied into}
+\item{subdir}{Path. Directory in which to write the document. Required.}
+
+\item{bib_file}{Logical. Whether to include the \code{journals} bibliography
+package. Defaults to \code{TRUE}.}
 }
 \value{
-Create an in-header latex document that dynamically changes based on
-the species and year along with other factors.
+\code{NULL}. Writes \code{in-header.tex} to \code{subdir}.
 }
 \description{
-Create in-header latex document
+Create an in-header LaTeX document
+}
+\seealso{
+\code{\link[=create_template]{create_template()}}
 }

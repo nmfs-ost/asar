@@ -99,7 +99,7 @@
 #' @param new_template Logical. TRUE/FALSE; Create a new template? If true,
 #' will pull the last saved stock assessment report skeleton.
 #'
-#' Default: FALSE
+#' Default: TRUE
 #'
 #' @param custom_sections List of existing sections to include in a custom
 #' template (rather than the default for stock assessments in your region).

@@ -2,7 +2,7 @@
 % Please edit documentation in R/add_chunk.R
 \name{add_chunk}
 \alias{add_chunk}
-\title{Write R chunk to template}
+\title{Write an R chunk to a template}
 \usage{
 add_chunk(
   x,
@@ -15,23 +15,23 @@ add_chunk(
 \arguments{
 \item{x}{String. Content to be written within the R chunk. Wrap in quotation marks ("").}
 
-\item{label}{String. The name of the chunk in the 'label:' section of the R code chunk.
-This should be in snakecase (i.e., in which words are written in lowercase and
-connected by underscores).}
+\item{label}{String or \code{NULL}. Name of the chunk in the \code{label:} section.
+Use snake case; defaults to \code{NULL}.}
 
-\item{add_option}{Logical. TRUE/FALSE; Option to add additional chunk options. Default is false.}
+\item{add_option}{Logical. Whether to add chunk options. Defaults to \code{TRUE}.}
 
-\item{chunk_option}{List. Chunk options to add. For example: c("output: true", "error: false)}
+\item{chunk_option}{Character vector. Chunk options to add when \code{add_option}
+is \code{TRUE}. Defaults to \code{c("warnings: false", "eval: true")}.}
 
-\item{rmark_option}{List. Chunk options to add after indicating the language of the chunk as used in Rmarkdown.}
+\item{rmark_option}{Character vector or \code{NULL}. Additional options to add to
+the R chunk header. Defaults to \code{NULL}.}
 }
 \value{
-Write an additional R chunk into the template using this function.
-The code can be written as usual, just remember to put it entirely
-in quotes for the function to render it properly
+A character string containing an R code chunk with the code supplied
+in \code{x}.
 }
 \description{
-Write R chunk to template
+Write an R chunk to a template
 }
 \examples{
 add_chunk("plot(cars$speed, cars$distance)")

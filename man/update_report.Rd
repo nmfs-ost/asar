@@ -2,7 +2,7 @@
 % Please edit documentation in R/update_report.R
 \name{update_report}
 \alias{update_report}
-\title{Call previous assessment report and update}
+\title{Update a previous stock assessment report}
 \usage{
 update_report(
   file_dir = getwd(),
@@ -22,13 +22,11 @@ update_report(
 )
 }
 \arguments{
-\item{file_dir}{String of the path where the new report folder and files
-should be located. Required.
+\item{file_dir}{Path. Directory where the new report folder and files
+should be located. Defaults to the working directory (\code{getwd()}).}
 
-Default: The working directory (\code{getwd()})}
-
-\item{previous_file_dir}{String of the path where the previous report files
-are located. Required.}
+\item{previous_file_dir}{Path. Directory containing the previous report.
+Required.}
 
 \item{authors}{String. A character vector of author names and affiliations.
 For example, a Jane Doe at the NWFSC Seattle, Washington office
@@ -67,12 +65,10 @@ Example: "US West Coast".
 
 Default: NULL}
 
-\item{custom_sections}{Logical. Indicate whether the previous report had a
-customized sectioning. If TRUE, the report outline will mimic the previous
-report. If FALSE, the report will include the full standard guidelines outline
-along with any custom sectioning from the previous report.
-
-Default: FALSE}
+\item{custom_sections}{Logical. Whether to retain the previous report's
+customized sectioning. If \code{TRUE}, the outline follows the previous report;
+if \code{FALSE}, it uses the standard outline and carries over custom sections.
+Defaults to \code{TRUE}.}
 
 \item{new_section}{String. Names of section(s) (e.g., "Special Section") or
 subsection(s) (e.g., a section within the introduction) that will be
@@ -101,22 +97,25 @@ files
 
 Default: the working directory}
 
-\item{reset_tables_and_figures}{Logical indicating whether to reset tables
-and figures Quarto documents.
+\item{reset_tables_and_figures}{Logical. Whether to reset the tables and
+figures Quarto documents. Defaults to \code{FALSE}.}
 
-Default: FALSE}
-
-\item{reset_authors}{Logical indicating whether to reset authorship for the
-report. Only will work if authors argument is also used.
-
-Default: FALSE}
+\item{reset_authors}{Logical. Whether to reset report authorship; only
+applies when \code{authors} is also supplied. Defaults to \code{FALSE}.}
 }
 \value{
-Creates a new folder of pre-filled assessment report files for the
-next assessment cycle.
+The result of the final file operation when report documents are
+reset; otherwise, \code{NULL}. The main effect is creating and updating report
+files in \code{file_dir}.
+}
+\seealso{
+\code{\link[=create_template]{create_template()}},
+\code{\link[=rerender_skeleton]{rerender_skeleton()}},
+\code{\link[=create_figures_doc]{create_figures_doc()}},
+\code{\link[=create_tables_doc]{create_tables_doc()}}
 }
 \description{
-Call previous assessment report and update
+Update a previous stock assessment report
 }
 \details{
 This function is designed so a report made from \code{asar::create_template()} can

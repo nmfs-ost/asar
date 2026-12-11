@@ -9,12 +9,14 @@
 #'   Defaults to `TRUE`.
 #' @param author_list Character vector or `NULL`. Preformatted author names and
 #'   affiliations for the YAML. Defaults to `NULL`.
+#' @param year Number or `NULL`. Year of the assessment. Defaults to `NULL`.
 #' @param bib_name String or `NULL`. Name of the bibliography file to add to the
 #'   YAML (for example, `"asar.bib"`). Defaults to `NULL`.
 #' @param prev_skeleton Character vector or `NULL`. Lines from the existing
 #'   skeleton file, typically read with [readLines()]. Defaults to `NULL`.
 #' @param prev_format String or `NULL`. Format used by the existing skeleton.
 #'   Defaults to `NULL`.
+#' @param type String. Report template type. Defaults to `"SAR"`.
 #'
 #' @returns A character string containing the YAML header.
 #'
