@@ -39,6 +39,8 @@ PFMC's
 PIFSC
 Pandoc
 Pomatomus
+POSIXct
+Preformatted
 Quillback
 README
 RStudio
@@ -54,6 +56,7 @@ Rougheye
 SBPR
 SEFSC
 SSC
+Sys
 SWA
 SWFSC
 Strikethrough
@@ -61,6 +64,7 @@ TOC
 TinyTeX
 UA
 Vladlena
+YYYY
 ak
 asis
 assmt

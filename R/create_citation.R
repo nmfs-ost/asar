@@ -1,10 +1,13 @@
-#' Generate Citation for Stock Assessment Report
+#' Generate a citation for a stock assessment report
 #'
 #' @inheritParams create_template
 #'
-#' @return Generate a citation for use in publications and other
-#' references associated with the stock assessment report produced
-#' with `asar`.
+#' @returns A character string containing a citation for the report.
+#'
+#' @details If `authors` is `NULL` or contains an empty value, the returned
+#'   citation contains placeholders for the author and publication year.
+#'
+#' @seealso [create_template()], [create_title()]
 #' @export
 #'
 #' @examples

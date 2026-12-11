@@ -453,9 +453,9 @@ get_doc_order <- function() {
 #'
 #' Options: "figures", "tables"
 #'
-#' @param rerender_skeleton Logical. TRUE/FALSE; Indicate if rerendering is active.
+#' @param rerender_skeleton Logical. TRUE/FALSE; indicate whether rerendering is active.
 #'
-#' Default: FALSE
+#' Default: `r paste(deparse(formals(migrate_legacy_docs)[["rerender_skeleton"]]), collapse = " ")`
 #'
 #' @return A list containing `using_legacy` (logical), `legacy_name`, `current_name`,
 #'   and `resolved_name`.

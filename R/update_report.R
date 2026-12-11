@@ -1,33 +1,34 @@
-#' Call previous assessment report and update
+#' Copy and then update a previous stock assessment report
 #'
 #' @inheritParams create_template
 #' @inheritParams create_figures_dir
 #' @inheritParams create_tables_dir
-#' @param file_dir String of the path where the new report folder and files
-#' should be located. Required.
+#' @param file_dir Path. Directory where the new report folder and files
+#' should be located.
 #'
-#' Default: The working directory (`getwd()`)
+#' Default: `r paste(deparse(formals(update_report)[["file_dir"]]), collapse = " ")`
 #'
-#' @param previous_file_dir String of the path where the previous report files
-#' are located. Required.
-#' @param reset_tables_and_figures Logical indicating whether to reset tables
-#' and figures Quarto documents.
+#' @param previous_file_dir Path. Directory containing the previous report.
+#'   Required.
+#' @param reset_tables_and_figures Logical. TRUE/FALSE; indicate whether to
+#'   reset the tables and figures Quarto documents.
 #'
-#' Default: FALSE
+#' Default: `r paste(deparse(formals(update_report)[["reset_tables_and_figures"]]), collapse = " ")`
 #'
-#' @param reset_authors Logical indicating whether to reset authorship for the
-#' report. Only will work if authors argument is also used.
+#' @param reset_authors Logical. TRUE/FALSE; indicate whether to reset report
+#'   authorship; only applies when `authors` is also supplied.
 #'
-#' Default: FALSE
+#' Default: `r paste(deparse(formals(update_report)[["reset_authors"]]), collapse = " ")`
 #'
-#' @param custom_sections Logical. Indicate whether the previous report had a
-#' customized sectioning. If TRUE, the report outline will mimic the previous
-#' report. If FALSE, the report will include the full standard guidelines outline
-#' along with any custom sectioning from the previous report.
+#' @param custom_sections Logical. TRUE/FALSE; indicate whether to retain the previous report's
+#'   customized sectioning. If `TRUE`, the outline follows the previous report;
+#'   if `FALSE`, it uses the standard outline and carries over custom sections.
 #'
-#' Default: FALSE
+#' Default: `r paste(deparse(formals(update_report)[["custom_sections"]]), collapse = " ")`
 #'
-#' @returns Creates a new folder of pre-filled assessment report files for the
+#' @returns The result of the final file operation when report documents are
+#'   reset; otherwise, `NULL`. The main effect is creating and updating report
+#'   files in `file_dir`-- i.e., a new folder of pre-filled assessment report files for the
 #' next assessment cycle.
 #'
 #' @details
@@ -47,6 +48,9 @@
 #' directory to the new one, (2) updates the skeleton according the the input
 #' arguments using the `rerender_skeleton()` function, and (3) if desired,
 #' resets your figures and tables documents.
+#'
+#' @seealso [create_template()], [rerender_skeleton()], [create_figures_doc()],
+#'   [create_tables_doc()]
 #'
 #' @export
 #'

@@ -1,12 +1,16 @@
-#' Create Quarto Document of Figures
+#' Create a Quarto document of figures
 #'
-#' @param subdir Path. Location of subdirectory storing the assessment report template
-#' @param figures_dir Path. Location of the "figures" folder, which contains
-#' figures files.
+#' @param subdir Path. Directory containing the assessment report template.
 #'
-#' @return A quarto document with pre-loaded R chunk that adds the
-#' stock assessment tables from the nmfs-ost/stockplotr R package. The
-#' quarto document will become part of the stock assessment outline.
+#' Default: `r paste(deparse(formals(create_figures_doc)[["subdir"]]), collapse = " ")`
+#'
+#' @param figures_dir Path. Directory containing the `figures` folder.
+#'
+#' Default: `r paste(deparse(formals(create_figures_doc)[["figures_dir"]]), collapse = " ")`
+#'
+#' @returns `NULL`. Writes or updates the Figures Quarto document in `subdir` with chunks that load and display figures created with `stockplotr`.
+#'
+#' @seealso [create_template()], [create_tables_doc()]
 #' @export
 #'
 #' @examples

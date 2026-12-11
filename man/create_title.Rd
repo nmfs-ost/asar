@@ -2,7 +2,7 @@
 % Please edit documentation in R/create_title.R
 \name{create_title}
 \alias{create_title}
-\title{Write Stock Assessment Report Title}
+\title{Create a stock assessment report title}
 \usage{
 create_title(
   type = "skeleton",
@@ -15,17 +15,15 @@ create_title(
 )
 }
 \arguments{
-\item{type}{String. Report template type.
+\item{type}{String. Report type used to construct the title.
 
-Default: "sar" (a NOAA standard "Stock Assessment Report")
+Default: "skeleton"}
 
-Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation)}
+\item{office}{String. Regional Fisheries Science Center producing the report
 
-\item{office}{String. Regional Fisheries Science Center producing the report.
+Default: ""
 
-Default: NULL
-
-Options: "AFSC", "NEFSC", "NWFSC", "PIFSC", "SEFSC", "SWFSC"}
+Options: \code{"AFSC"}, \code{"NEFSC"}, \code{"NWFSC"}, \code{"PIFSC"}, \code{"SEFSC"}, \code{"SWFSC"}}
 
 \item{species}{String. Common name of target species. Split multi-word names
 with space and capitalize first letter(s). Example: "Dover sole".
@@ -44,17 +42,18 @@ Default: NULL}
 
 \item{year}{Number. Year the assessment is conducted.
 
-Default: the year in which the report is rendered.}
+Default: format(as.POSIXct(Sys.Date(), format = "\%YYYY-\%mm-\%dd"), "\%Y")}
 
-\item{complex}{Logical. TRUE/FALSE; Is this a species complex? Default
-is false.}
+\item{complex}{Logical or \code{NULL}. TRUE/FALSE; indicate whether the species is
+a species complex.
+
+Default: NULL}
 }
 \value{
-Return a string containing a title for a NOAA Fisheries stock
-assessment report.
+A character string containing the report title.
 }
 \description{
-Write Stock Assessment Report Title
+Create a stock assessment report title
 }
 \examples{
 create_title(
@@ -62,4 +61,7 @@ create_title(
   spp_latin = "Lutjanus campechanus", region = "South Atlantic",
   year = 2024
 )
+}
+\seealso{
+\code{\link[=create_template]{create_template()}}, \code{\link[=create_citation]{create_citation()}}
 }

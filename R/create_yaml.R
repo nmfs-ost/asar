@@ -1,26 +1,47 @@
-#' Create string for yml header in quarto file
+#' Create a YAML header for a Quarto document
 #'
 #' @inheritParams create_template
-#' @param rerender_skeleton TRUE/FALSE; Update the skeleton YAML and structure
-#' (R parameters, preamble, and skeleton sectioning) if relevant or indicated.
-#' All files in your folder, such as the `.qmd` child docs, will remain as is.
+#' @param rerender_skeleton Logical. TRUE/FALSE; indicate whether to update the existing skeleton
+#'   YAML and structure (R parameters, preamble, and sectioning). Other files,
+#'   such as `.qmd` child documents, remain unchanged.
 #'
-#' Default: FALSE
-#' @param parameters Logical indicating whether to include parameters
-#' in the yaml. Default is TRUE.
-#' @param author_list A vector of strings containing pre-formatted author names
-#' and affiliations that would be found in the format in a yaml of a quarto
-#' file when using base R function `cat()`.
-#' @param bib_name String. Name of a bib file being added into the yaml. For example,
-#' "asar.bib".
-#' @param prev_skeleton List. Vector of strings containing all the lines of the
-#' previous skeleton file. File is read in using the function readLines from
-#' base R.
-#' @param prev_format String. Format that the previous skeleton was directed to
-#' render to. Parameter is inherited from create_template.
+#' Default: `r paste(deparse(formals(create_yaml)[["rerender_skeleton"]]), collapse = " ")`
 #'
-#' @return Create a string indicating the important formatting pieces for a
-#' quarto file for a stock assessment report.
+#' @param parameters Logical. TRUE/FALSE; indicate whether to include parameters
+#'   in the YAML.
+#'
+#' Default: `r paste(deparse(formals(create_yaml)[["parameters"]]), collapse = " ")`
+#'
+#' @param author_list Character vector or `NULL`. Preformatted author names and
+#'   affiliations for the YAML.
+#'
+#' Default: `r paste(deparse(formals(create_yaml)[["author_list"]]), collapse = " ")`
+#'
+#' @param year Number or `NULL`. Year of the assessment.
+#'
+#' Default: `r paste(deparse(formals(create_yaml)[["year"]]), collapse = " ")`
+#'
+#' @param bib_name String or `NULL`. Name of the bibliography file to add to the
+#'   YAML (for example, `"asar.bib"`).
+#'
+#' Default: `r paste(deparse(formals(create_yaml)[["bib_name"]]), collapse = " ")`
+#'
+#' @param prev_skeleton Character vector or `NULL`. Lines from the existing
+#'   skeleton file, typically read with [readLines()].
+#'
+#' Default: `r paste(deparse(formals(create_yaml)[["prev_skeleton"]]), collapse = " ")`
+#'
+#' @param prev_format String or `NULL`. Format used by the existing skeleton. Inherited from [create_template()].
+#'
+#' Default: `r paste(deparse(formals(create_yaml)[["prev_format"]]), collapse = " ")`
+#'
+#' @param type String. Report template type.
+#'
+#' Default: `r paste(deparse(formals(create_yaml)[["type"]]), collapse = " ")`
+#'
+#' @returns A character string containing the YAML header.
+#'
+#' @seealso [format_quarto()], [create_template()], [rerender_skeleton()]
 #' @export
 #'
 #' @examples

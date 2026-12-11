@@ -2,23 +2,24 @@
 % Please edit documentation in R/create_figures_doc.R
 \name{create_figures_doc}
 \alias{create_figures_doc}
-\title{Create Quarto Document of Figures}
+\title{Create a Quarto document of figures}
 \usage{
 create_figures_doc(subdir = getwd(), figures_dir = getwd())
 }
 \arguments{
-\item{subdir}{Path. Location of subdirectory storing the assessment report template}
+\item{subdir}{Path. Directory containing the assessment report template.
 
-\item{figures_dir}{Path. Location of the "figures" folder, which contains
-figures files.}
+Default: getwd()}
+
+\item{figures_dir}{Path. Directory containing the \code{figures} folder.
+
+Default: getwd()}
 }
 \value{
-A quarto document with pre-loaded R chunk that adds the
-stock assessment tables from the nmfs-ost/stockplotr R package. The
-quarto document will become part of the stock assessment outline.
+\code{NULL}. Writes or updates the Figures Quarto document in \code{subdir} with chunks that load and display figures created with \code{stockplotr}.
 }
 \description{
-Create Quarto Document of Figures
+Create a Quarto document of figures
 }
 \examples{
 \dontrun{
@@ -27,4 +28,7 @@ create_figures_doc(
   figures_dir = here::here()
 )
 }
+}
+\seealso{
+\code{\link[=create_template]{create_template()}}, \code{\link[=create_tables_doc]{create_tables_doc()}}
 }

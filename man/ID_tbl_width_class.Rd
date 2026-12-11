@@ -7,10 +7,9 @@
 ID_tbl_width_class(tables_dir, plot_name, portrait_pg_width)
 }
 \arguments{
-\item{tables_dir}{Path. Location of the "tables" folder, which contains tables
-files.}
+\item{tables_dir}{Path. Directory containing the \code{tables} folder. Required.}
 
-\item{plot_name}{String. Name of the .rda file containing the table}
+\item{plot_name}{String. Name of the RDA file containing the table.}
 
 \item{portrait_pg_width}{Number. The amount of space between the margins of a
 portrait-oriented page, in inches. Represents the threshold for the maximum

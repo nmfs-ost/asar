@@ -2,7 +2,7 @@
 % Please edit documentation in R/create_yaml.R
 \name{create_yaml}
 \alias{create_yaml}
-\title{Create string for yml header in quarto file}
+\title{Create a YAML header for a Quarto document}
 \usage{
 create_yaml(
   format = "pdf",
@@ -58,38 +58,47 @@ If empty, searches \code{asar} resources for a matching species name.
 
 Default: NULL}
 
-\item{year}{Number. Year the assessment is conducted.
+\item{year}{Number or \code{NULL}. Year of the assessment.
 
-Default: the year in which the report is rendered.}
+Default: NULL}
 
-\item{bib_name}{String. Name of a bib file being added into the yaml. For example,
-"asar.bib".}
+\item{bib_name}{String or \code{NULL}. Name of the bibliography file to add to the
+YAML (for example, \code{"asar.bib"}).
 
-\item{author_list}{A vector of strings containing pre-formatted author names
-and affiliations that would be found in the format in a yaml of a quarto
-file when using base R function \code{cat()}.}
+Default: NULL}
+
+\item{author_list}{Character vector or \code{NULL}. Preformatted author names and
+affiliations for the YAML.
+
+Default: NULL}
 
 \item{title}{String. Custom report title superceding the default composed in
 \code{asar::create_title()}. Example: "Management Track Assessments Spring
 2024".
 
-Default: \verb{[TITLE]}. If species and region are provided, a title will be generated based on the report type, species, and region.}
+If species and region are provided, a title will be generated based on the report type, species, and region.
 
-\item{rerender_skeleton}{TRUE/FALSE; Update the skeleton YAML and structure
-(R parameters, preamble, and skeleton sectioning) if relevant or indicated.
-All files in your folder, such as the \code{.qmd} child docs, will remain as is.
+Default: \verb{"[TITLE]"}}
+
+\item{rerender_skeleton}{Logical. TRUE/FALSE; indicate whether to update the existing skeleton
+YAML and structure (R parameters, preamble, and sectioning). Other files,
+such as \code{.qmd} child documents, remain unchanged.
 
 Default: FALSE}
 
-\item{prev_skeleton}{List. Vector of strings containing all the lines of the
-previous skeleton file. File is read in using the function readLines from
-base R.}
+\item{prev_skeleton}{Character vector or \code{NULL}. Lines from the existing
+skeleton file, typically read with \code{\link[=readLines]{readLines()}}.
 
-\item{prev_format}{String. Format that the previous skeleton was directed to
-render to. Parameter is inherited from create_template.}
+Default: NULL}
 
-\item{parameters}{Logical indicating whether to include parameters
-in the yaml. Default is TRUE.}
+\item{prev_format}{String or \code{NULL}. Format used by the existing skeleton. Inherited from \code{\link[=create_template]{create_template()}}.
+
+Default: NULL}
+
+\item{parameters}{Logical. TRUE/FALSE; indicate whether to include parameters
+in the YAML.
+
+Default: TRUE}
 
 \item{custom_params}{List. Character vector of additional custom parameter
 names and values to include in the skeleton YAML. For example, a
@@ -102,16 +111,13 @@ Default: NULL}
 
 \item{type}{String. Report template type.
 
-Default: "sar" (a NOAA standard "Stock Assessment Report")
-
-Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation)}
+Default: "SAR"}
 }
 \value{
-Create a string indicating the important formatting pieces for a
-quarto file for a stock assessment report.
+A character string containing the YAML header.
 }
 \description{
-Create string for yml header in quarto file
+Create a YAML header for a Quarto document
 }
 \examples{
 \dontrun{
@@ -144,4 +150,7 @@ create_yaml(
   year = 2025
 )
 }
+}
+\seealso{
+\code{\link[=format_quarto]{format_quarto()}}, \code{\link[=create_template]{create_template()}}, \code{\link[=rerender_skeleton]{rerender_skeleton()}}
 }

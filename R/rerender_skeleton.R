@@ -1,17 +1,17 @@
-#' Rerender skeleton quarto document
+#' Rerender a skeleton Quarto document
 #'
 #' @inheritParams create_template
 #' @param file_dir Required. Directory where the skeleton file is located. Can
 #' include or leave out the report folder in the path.
-#' @param bib_file A character string of the path to a custom `.bib` file, or a logical.
-#'   If a path is provided, the custom file is added to the skeleton and copied
-#'   into the bibliography files folder.
+#' @param bib_file Path, logical, or `NULL`. Path to a custom `.bib` file, or
+#'   TRUE/FALSE to indicate whether to use the default bibliography.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(rerender_skeleton)[["bib_file"]]), collapse = " ")`
 #'
-#' @returns Update the "skeleton" file produce after running `create_template`.
-#' Prevents the loss of data in child documents and make easy updates without
-#' prior knowledge of quarto.
+#' @returns `NULL`. Updates the skeleton file in `file_dir` while preserving
+#'   existing child documents.
+#'
+#' @seealso [create_template()], [update_report()], [create_yaml()]
 #' @export
 #'
 #' @examples

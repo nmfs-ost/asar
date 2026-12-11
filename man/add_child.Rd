@@ -2,25 +2,31 @@
 % Please edit documentation in R/add_child.R
 \name{add_child}
 \alias{add_child}
-\title{Write R Chunk to Add Child Document}
+\title{Write an R chunk to include a child document}
 \usage{
 add_child(x, label = NULL)
 }
 \arguments{
-\item{x}{Path. An additional section to add into the template. Options for
+\item{x}{Path. One or more \code{.qmd} child-document paths to include in the
+template. Options for
 additional sections are in the 'skeleton' folder. Appropriate files are .qmd
 files and are formatted as such: XX_section.qmd (i.e., not a, b, c... subfiles).}
 
-\item{label}{String. Description of the child document being added. It should be short-
-one or two words, maximum.}
+\item{label}{String or \code{NULL}. Short label for each child document (one or
+two words maximum).
+
+Default: NULL}
 }
 \value{
-Formatting R chunk for child document to add section into the template/skeleton.
-Utilize the cat() function to implement into readable text.
+A character string containing an R chunk that includes the child
+document.
 }
 \description{
-Write R Chunk to Add Child Document
+Write an R chunk to include a child document
 }
 \examples{
 add_child("test_quarto.qmd", label = "test_doc")
+}
+\seealso{
+\code{\link[=add_section]{add_section()}}, \code{\link[=add_chunk]{add_chunk()}}
 }

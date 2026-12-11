@@ -1,4 +1,4 @@
-#' Create Stock Assessment Report Template
+#' Create a stock assessment report template
 #'
 #' Generates a set of Quarto files (.qmd) that set up a stock assessment report
 #' with supporting files. Function builds a YAML specific to the region and
@@ -8,19 +8,19 @@
 #' @param format String. Report rendering format. Note: "docx" is currently unsupported
 #' and will default to "pdf".
 #'
-#' Default: "pdf"
+#' Default: `r paste(deparse(formals(create_template)[["format"]]), collapse = " ")`
 #'
 #' Options: "pdf", "html"
 #'
 #' @param type String. Report template type.
 #'
-#' Default: "sar" (a NOAA standard "Stock Assessment Report")
+#' Default: `r paste(deparse(formals(create_template)[["type"]]), collapse = " ")`
 #'
 #' Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation)
 #'
 #' @param office String. Regional Fisheries Science Center producing the report.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(create_template)[["office"]]), collapse = " ")`
 #'
 #' Options: "AFSC", "NEFSC", "NWFSC", "PIFSC", "SEFSC", "SWFSC"
 #'
@@ -28,20 +28,20 @@
 #' If the region is not specified for your center or species, leave default.
 #' Example: "US West Coast".
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(create_template)[["region"]]), collapse = " ")`
 #'
 #' @param species String. Common name of target species. Split multi-word names
 #' with space and capitalize first letter(s). Example: "Dover sole".
 #'
-#' Default: "species"
+#' Default: `r paste(deparse(formals(create_template)[["species"]]), collapse = " ")`
 #'
 #' @param spp_latin String. Latin name of target species. Example: "Pomatomus saltatrix".
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(create_template)[["spp_latin"]]), collapse = " ")`
 #'
 #' @param year Number. Year the assessment is conducted.
 #'
-#' Default: the year in which the report is rendered.
+#' Default: `r paste(deparse(formals(create_template)[["year"]]), collapse = " ")`
 #'
 #' @param authors String. A character vector of author names and affiliations.
 #' For example, a Jane Doe at the NWFSC Seattle, Washington office
@@ -53,59 +53,61 @@
 #' Panama City), the first initial of each word is used in the key
 #' (ex. Panama City, Florida = PCFL).
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(create_template)[["authors"]]), collapse = " ")`
 #'
 #' Options: See \code{asar::affiliation_info}.
 #'
 #' @param file_dir Path. Directory where report files will be created.
 #'
-#' Default: the working directory (`getwd()`).
+#' Default: `r paste(deparse(formals(create_template)[["file_dir"]]), collapse = " ")`
 #'
 #' @param title String. Custom report title superceding the default composed in
 #' \code{asar::create_title()}. Example: "Management Track Assessments Spring
 #' 2024".
 #'
-#' Default: \verb{[TITLE]}. If species and region are provided, a title will be generated based on the report type, species, and region.
+#' If species and region are provided, a title will be generated based on the report type, species, and region.
+#'
+#' Default: \verb{`r paste(deparse(formals(create_template)[["title"]]), collapse = " ")`}
 #'
 #' @param model_results Path. Filepath to the standardized, converted model output
 #' .rda file generated with `stockplotr::convert_output()`, relative to the
 #' skeleton .qmd file that will be created within the 'report' folder.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(create_template)[["model_results"]]), collapse = " ")`
 #'
 #' @param tables_dir Path. The location of the "tables" folder, which contains tables
 #' files
 #'
-#' Default: the working directory
+#' Default: `r paste(deparse(formals(create_template)[["tables_dir"]]), collapse = " ")`
 #'
 #' @param figures_dir Path. The location of the "figures" folder, which contains
 #' figures files
 #'
-#' Default: the working directory
+#' Default: `r paste(deparse(formals(create_template)[["figures_dir"]]), collapse = " ")`
 #'
 #' @param spp_image Path. Filepath to a custom species image to be used on the
 #' report cover. Supported file extension is .png.
 #' If empty, searches `asar` resources for a matching species name.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(create_template)[["spp_image"]]), collapse = " ")`
 #'
 #' @param bib_file Path or logical. A character string of the path to a custom `.bib` file, or a logical (TRUE/FALSE).
 #'   If a path is provided, the custom file is used and journal templates are skipped.
 #'   If `TRUE`, default journal `.bib` templates are downloaded.
-#'   If `FALSE` or `NULL` (default), a minimal `.bib` file containing only the `asar` package citation is created.
+#'   If `FALSE` or `NULL`, a minimal `.bib` file containing only the `asar` package citation is created.
 #'
-#' Default: TRUE
+#' Default: `r paste(deparse(formals(create_template)[["bib_file"]]), collapse = " ")`
 #'
-#' @param new_template Logical. TRUE/FALSE; Create a new template? If true,
+#' @param new_template Logical. TRUE/FALSE; indicate whether to create a new template. If `TRUE`,
 #' will pull the last saved stock assessment report skeleton.
 #'
-#' Default: FALSE
+#' Default: `r paste(deparse(formals(create_template)[["new_template"]]), collapse = " ")`
 #'
 #' @param custom_sections List of existing sections to include in a custom
 #' template (rather than the default for stock assessments in your region).
 #' If adding a new section, also use arguments 'new_section' and 'section_location'.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(create_template)[["custom_sections"]]), collapse = " ")`
 #'
 #' Options: sections within
 #' \code{list.files(system.file("templates", "skeleton", package = "asar"))}.
@@ -118,7 +120,7 @@
 #' will be added. The template will be created as a quarto document, added
 #' into the skeleton, and saved for reference.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(create_template)[["new_section"]]), collapse = " ")`
 #'
 #' @param section_location String. Where new section(s)/subsection(s) will be added to
 #' the skeleton template. Please use the notation of 'placement-section'.
@@ -127,7 +129,7 @@
 #' To add >1 (sub)section, make the location a list corresponding to the
 #' order of (sub)section names listed in the 'new_section' parameter.
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(create_template)[["section_location"]]), collapse = " ")`
 #'
 #' @param custom_params List. Character vector of additional custom parameter
 #' names and values to include in the skeleton YAML. For example, a
@@ -136,7 +138,7 @@
 #' species (each of which are listed as individual parameters for this
 #' function, above).
 #'
-#' Default: NULL
+#' Default: `r paste(deparse(formals(create_template)[["custom_params"]]), collapse = " ")`
 #'
 #' @param rerender_skeleton `r lifecycle::badge('deprecated')` This argument was
 #'  deprecated in favor of a separate function `rerender_skeleton()` in order to
@@ -178,7 +180,10 @@
 #' For help with editing any of the sections in the skeleton, please see the
 #' cheatsheet, tutorial, and other resources available at \url{https://nmfs-ost.github.io/asar/}.
 #'
-#' @seealso [add_authors()], [add_base_section()], [add_child()], [add_chunk()], [add_base_section()], [add_section()], [create_citation()], [create_figures_doc()], [create_tables_doc()], [create_title()], [create_yaml()], [format_quarto()]
+#' @seealso [add_authors()], [add_base_section()], [add_child()], [add_chunk()],
+#'   [add_section()], [create_citation()], [create_figures_doc()],
+#'   [create_tables_doc()], [create_title()], [create_yaml()],
+#'   [format_quarto()], [rerender_skeleton()], [update_report()]
 #'
 #' @export
 #'

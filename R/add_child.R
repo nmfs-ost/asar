@@ -1,13 +1,18 @@
-#' Write R Chunk to Add Child Document
+#' Write an R chunk to include a child document
 #'
-#' @param x Path. An additional section to add into the template. Options for
+#' @param x Path. One or more `.qmd` child-document paths to include in the
+#'   template. Options for
 #' additional sections are in the 'skeleton' folder. Appropriate files are .qmd
 #' files and are formatted as such: XX_section.qmd (i.e., not a, b, c... subfiles).
-#' @param label String. Description of the child document being added. It should be short-
-#' one or two words, maximum.
+#' @param label String or `NULL`. Short label for each child document (one or
+#'   two words maximum).
 #'
-#' @return Formatting R chunk for child document to add section into the template/skeleton.
-#'         Utilize the cat() function to implement into readable text.
+#' Default: `r paste(deparse(formals(add_child)[["label"]]), collapse = " ")`
+#'
+#' @returns A character string containing an R chunk that includes the child
+#'   document.
+#'
+#' @seealso [add_section()], [add_chunk()]
 #' @export
 #'
 #' @examples add_child("test_quarto.qmd", label = "test_doc")

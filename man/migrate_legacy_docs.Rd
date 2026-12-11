@@ -13,7 +13,7 @@ migrate_legacy_docs(subdir, doc_type, rerender_skeleton = FALSE)
 
 Options: "figures", "tables"}
 
-\item{rerender_skeleton}{Logical. TRUE/FALSE; Indicate if rerendering is active.
+\item{rerender_skeleton}{Logical. TRUE/FALSE; indicate whether rerendering is active.
 
 Default: FALSE}
 }

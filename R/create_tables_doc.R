@@ -1,4 +1,4 @@
-#' Create Quarto Document of Tables
+#' Create a Quarto document of tables
 #'
 #' Only tables in an rda format (e.g., my_table.rda) will be imported. Tables in
 #' other formats (e.g., .jpg, .png) are not supported; they lack text recognition.
@@ -15,12 +15,13 @@
 #' asar::export_split_tbls with your preferred essential_columns value.
 #'
 #' @inheritParams create_figures_doc
-#' @param tables_dir Path. Location of the "tables" folder, which contains tables
-#' files.
+#' @param tables_dir Path. Directory containing the `tables` folder.
 #'
-#' @return Create a quarto document as part of a stock assessment outline with
-#' pre-loaded R chunks that add stock assessment tables from the nmfs-ost/stockplotr
-#' R package, or other tables in the same rda format.
+#' Default: `r paste(deparse(formals(create_tables_doc)[["tables_dir"]]), collapse = " ")`
+#'
+#' @returns `NULL`. Writes or updates the Tables Quarto document in `subdir` with chunks that load and display tables created with `stockplotr`.
+#'
+#' @seealso [create_template()], [create_figures_doc()], [export_split_tbls()]
 #' @export
 #'
 #' @examples
