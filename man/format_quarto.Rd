@@ -16,16 +16,12 @@ Options: "pdf", "html"}
 
 \item{type}{String. Report template type.
 
-Default: "sar" (a NOAA standard "Stock Assessment Report")
+Default: "sar"
 
 Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation)}
 }
 \value{
 A character string containing YAML formatting options.
-}
-\seealso{
-\code{\link[=create_yaml]{create_yaml()}},
-\code{\link[=create_template]{create_template()}}
 }
 \description{
 Add formatting arguments to a Quarto YAML header
@@ -34,4 +30,7 @@ Add formatting arguments to a Quarto YAML header
 \dontrun{
 format_quarto(format = "pdf")
 }
+}
+\seealso{
+\code{\link[=create_yaml]{create_yaml()}}, \code{\link[=create_template]{create_template()}}
 }

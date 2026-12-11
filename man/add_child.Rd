@@ -8,25 +8,25 @@ add_child(x, label = NULL)
 }
 \arguments{
 \item{x}{Path. One or more \code{.qmd} child-document paths to include in the
-template. Options for additional sections are in the 'skeleton' folder.
-Appropriate files are .qmd files and are formatted as such: XX_section.qmd
-(i.e., not a, b, c... subfiles).}
+template. Options for
+additional sections are in the 'skeleton' folder. Appropriate files are .qmd
+files and are formatted as such: XX_section.qmd (i.e., not a, b, c... subfiles).}
 
 \item{label}{String or \code{NULL}. Short label for each child document (one or
 two words maximum).
 
-Default: \code{NULL}}
+Default: NULL}
 }
 \value{
-A character string containing an R chunk that includes the child document.
-}
-\seealso{
-\code{\link[=add_section]{add_section()}},
-\code{\link[=add_chunk]{add_chunk()}}
+A character string containing an R chunk that includes the child
+document.
 }
 \description{
-Write R Chunk to Add Child Document
+Write an R chunk to include a child document
 }
 \examples{
 add_child("test_quarto.qmd", label = "test_doc")
+}
+\seealso{
+\code{\link[=add_section]{add_section()}}, \code{\link[=add_chunk]{add_chunk()}}
 }

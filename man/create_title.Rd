@@ -17,11 +17,11 @@ create_title(
 \arguments{
 \item{type}{String. Report type used to construct the title.
 
-Default: \code{"skeleton"}}
+Default: "skeleton"}
 
 \item{office}{String. Regional Fisheries Science Center producing the report
 
-Default: \code{""}
+Default: ""
 
 Options: \code{"AFSC"}, \code{"NEFSC"}, \code{"NWFSC"}, \code{"PIFSC"}, \code{"SEFSC"}, \code{"SWFSC"}}
 
@@ -42,19 +42,15 @@ Default: NULL}
 
 \item{year}{Number. Year the assessment is conducted.
 
-Default: the year in which the report is rendered.}
+Default: format(as.POSIXct(Sys.Date(), format = "\%YYYY-\%mm-\%dd"), "\%Y")}
 
 \item{complex}{Logical or \code{NULL}. TRUE/FALSE; indicate whether the species is
 a species complex.
 
-Default: \code{NULL}}
+Default: NULL}
 }
 \value{
 A character string containing the report title.
-}
-\seealso{
-\code{\link[=create_template]{create_template()}},
-\code{\link[=create_citation]{create_citation()}}
 }
 \description{
 Create a stock assessment report title
@@ -65,4 +61,7 @@ create_title(
   spp_latin = "Lutjanus campechanus", region = "South Atlantic",
   year = 2024
 )
+}
+\seealso{
+\code{\link[=create_template]{create_template()}}, \code{\link[=create_citation]{create_citation()}}
 }

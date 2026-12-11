@@ -10,7 +10,7 @@
 #' @param tagged Logical. TRUE/FALSE; indicate whether the input `.tex` file
 #'   has the tagging structure added with the `tagpdf` package.
 #'
-#' Default: `TRUE`
+#' Default: `r paste(deparse(formals(add_alttext)[["tagged"]]), collapse = " ")`
 #'
 #' @returns The PDF compilation result when `compile` is `TRUE`; otherwise,
 #'   `NULL`. Modifies the `.tex` file.

@@ -5,7 +5,7 @@
 #' (R parameters, preamble, and skeleton sectioning) if relevant or indicated.
 #' All files in your folder, such as the `.qmd` child docs, will remain as is.
 #'
-#' Default: `FALSE`
+#' Default: `r paste(deparse(formals(add_authors)[["rerender_skeleton"]]), collapse = " ")`
 #' @param prev_skeleton A character vector of the previous skeleton file read in through \code{readLines()}
 #'
 #' @returns A list of authors formatted for a yaml in quarto. Viewable by running the

@@ -29,25 +29,23 @@ Options: See \code{asar::affiliation_info}.}
 \code{asar::create_title()}. Example: "Management Track Assessments Spring
 2024".
 
-Default: \verb{[TITLE]}. If species and region are provided, a title will be generated based on the report type, species, and region.}
+If species and region are provided, a title will be generated based on the report type, species, and region.
+
+Default: \verb{"[TITLE]"}}
 
 \item{year}{Number. Year the assessment is conducted.
 
-Default: the year in which the report is rendered.}
+Default: format(as.POSIXct(Sys.Date(), format = "\%YYYY-\%mm-\%dd"), "\%Y")}
 }
 \value{
 A character string containing a citation for the report.
 }
-\details{
-If \code{authors} is \code{NULL} or contains an empty value, the returned
-citation contains placeholders for the author and publication year.
-}
 \description{
 Generate a citation for a stock assessment report
 }
-\seealso{
-\code{\link[=create_template]{create_template()}},
-\code{\link[=create_title]{create_title()}}
+\details{
+If \code{authors} is \code{NULL} or contains an empty value, the returned
+citation contains placeholders for the author and publication year.
 }
 \examples{
 \dontrun{
@@ -58,4 +56,7 @@ create_citation(
 )
 }
 
+}
+\seealso{
+\code{\link[=create_template]{create_template()}}, \code{\link[=create_title]{create_title()}}
 }

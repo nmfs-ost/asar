@@ -1,6 +1,5 @@
 #' Split an extra-wide table into multiple tables
 #'
-#' @inheritParams create_tables_doc
 #' @param report_gt `gt_tbl`. The extra-wide table to split.
 #' @param essential_columns Numeric or character vector. Columns to repeat in
 #'   each split table, specified by column position or name. Pass `NULL` to

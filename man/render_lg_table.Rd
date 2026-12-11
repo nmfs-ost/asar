@@ -11,14 +11,15 @@ render_lg_table(report_gt, essential_columns, tables_dir, plot_name)
 
 \item{essential_columns}{Numeric or character vector. Columns to repeat in
 each split table, specified by column position or name. Pass \code{NULL} to
-repeat no columns. This argument is required.}
+repeat no columns. Columns formatted as a sequence (e.g., 1:2 for columns 1-2, or 1 for a single
+column). Example: for the indices table, this could be the year column. This argument is required.}
 
 \item{tables_dir}{Path. Directory containing the \code{tables} folder. Required.}
 
 \item{plot_name}{String. Name of the RDA file containing the table.}
 }
 \value{
-An integer giving the number of split tables written to disk.
+An integer giving the number of split tables.
 }
 \description{
 Split an extra-wide table into multiple tables
@@ -41,8 +42,6 @@ render_lg_table(
 }
 }
 \seealso{
-\code{\link[=create_tables_doc]{create_tables_doc()}},
-\code{\link[=export_split_tbls]{export_split_tbls()}},
-\code{\link[=ID_tbl_length_class]{ID_tbl_length_class()}},
-\code{\link[=ID_tbl_width_class]{ID_tbl_width_class()}}
+\code{\link[=create_tables_doc]{create_tables_doc()}}, \code{\link[=export_split_tbls]{export_split_tbls()}},
+\code{\link[=ID_tbl_length_class]{ID_tbl_length_class()}}, \code{\link[=ID_tbl_width_class]{ID_tbl_width_class()}}
 }

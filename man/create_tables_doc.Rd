@@ -9,19 +9,14 @@ create_tables_doc(subdir = getwd(), tables_dir = getwd())
 \arguments{
 \item{subdir}{Path. Directory containing the assessment report template.
 
-Default: the working directory (\code{getwd()})}
+Default: getwd()}
 
 \item{tables_dir}{Path. Directory containing the \code{tables} folder.
 
-Default: the working directory (\code{getwd()})}
+Default: getwd()}
 }
 \value{
-\code{NULL}. Writes or updates the Tables Quarto document in \code{subdir}.
-}
-\seealso{
-\code{\link[=create_template]{create_template()}},
-\code{\link[=create_figures_doc]{create_figures_doc()}},
-\code{\link[=export_split_tbls]{export_split_tbls()}}
+\code{NULL}. Writes or updates the Tables Quarto document in \code{subdir} with chunks that load and display tables created with \code{stockplotr}.
 }
 \description{
 Only tables in an rda format (e.g., my_table.rda) will be imported. Tables in
@@ -46,4 +41,7 @@ create_tables_doc(
   tables_dir = here::here()
 )
 }
+}
+\seealso{
+\code{\link[=create_template]{create_template()}}, \code{\link[=create_figures_doc]{create_figures_doc()}}, \code{\link[=export_split_tbls]{export_split_tbls()}}
 }

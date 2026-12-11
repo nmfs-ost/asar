@@ -6,25 +6,25 @@
 #' @param file_dir Path. Directory where the new report folder and files
 #' should be located.
 #'
-#' Default: the working directory (`getwd()`)
+#' Default: `r paste(deparse(formals(update_report)[["file_dir"]]), collapse = " ")`
 #'
 #' @param previous_file_dir Path. Directory containing the previous report.
 #'   Required.
 #' @param reset_tables_and_figures Logical. TRUE/FALSE; indicate whether to
 #'   reset the tables and figures Quarto documents.
 #'
-#' Default: `FALSE`
+#' Default: `r paste(deparse(formals(update_report)[["reset_tables_and_figures"]]), collapse = " ")`
 #'
 #' @param reset_authors Logical. TRUE/FALSE; indicate whether to reset report
 #'   authorship; only applies when `authors` is also supplied.
 #'
-#' Default: `FALSE`
+#' Default: `r paste(deparse(formals(update_report)[["reset_authors"]]), collapse = " ")`
 #'
 #' @param custom_sections Logical. TRUE/FALSE; indicate whether to retain the previous report's
 #'   customized sectioning. If `TRUE`, the outline follows the previous report;
 #'   if `FALSE`, it uses the standard outline and carries over custom sections.
 #'
-#' Default: `TRUE`
+#' Default: `r paste(deparse(formals(update_report)[["custom_sections"]]), collapse = " ")`
 #'
 #' @returns The result of the final file operation when report documents are
 #'   reset; otherwise, `NULL`. The main effect is creating and updating report

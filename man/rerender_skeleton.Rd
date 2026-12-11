@@ -51,7 +51,7 @@ Default: NULL}
 
 \item{year}{Number. Year the assessment is conducted.
 
-Default: the year in which the report is rendered.}
+Default: format(as.POSIXct(Sys.Date(), format = "\%YYYY-\%mm-\%dd"), "\%Y")}
 
 \item{custom_sections}{List of existing sections to include in a custom
 template (rather than the default for stock assessments in your region).
@@ -94,7 +94,9 @@ Default: NULL}
 \code{asar::create_title()}. Example: "Management Track Assessments Spring
 2024".
 
-Default: \verb{[TITLE]}. If species and region are provided, a title will be generated based on the report type, species, and region.}
+If species and region are provided, a title will be generated based on the report type, species, and region.
+
+Default: \verb{"[TITLE]"}}
 
 \item{model_results}{Path. Filepath to the standardized, converted model output
 .rda file generated with \code{stockplotr::convert_output()}, relative to the
@@ -102,14 +104,14 @@ skeleton .qmd file that will be created within the 'report' folder.
 
 Default: NULL}
 
-\item{bib_file}{Path, logical, or \code{NULL}. Path to a custom \code{.bib}
-file, or TRUE/FALSE to indicate whether to use the default bibliography.
+\item{bib_file}{Path, logical, or \code{NULL}. Path to a custom \code{.bib} file, or
+TRUE/FALSE to indicate whether to use the default bibliography.
 
-Default: \code{NULL}}
+Default: NULL}
 
 \item{type}{String. Report template type.
 
-Default: "sar" (a NOAA standard "Stock Assessment Report")
+Default: "sar"
 
 Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation)}
 
@@ -144,11 +146,6 @@ Options: See \code{asar::affiliation_info}.}
 \code{NULL}. Updates the skeleton file in \code{file_dir} while preserving
 existing child documents.
 }
-\seealso{
-\code{\link[=create_template]{create_template()}},
-\code{\link[=update_report]{update_report()}},
-\code{\link[=create_yaml]{create_yaml()}}
-}
 \description{
 Rerender a skeleton Quarto document
 }
@@ -163,4 +160,7 @@ rerender_skeleton(
   authors = c("Jane Doe" = "SEFSC")
 )
 }
+}
+\seealso{
+\code{\link[=create_template]{create_template()}}, \code{\link[=update_report]{update_report()}}, \code{\link[=create_yaml]{create_yaml()}}
 }

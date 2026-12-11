@@ -4,21 +4,21 @@
 #' @param label String or `NULL`. Name of the chunk in the `label:` section.
 #'   Use snake case.
 #'
-#' Default: `NULL`
+#' Default: `r paste(deparse(formals(add_chunk)[["label"]]), collapse = " ")`
 #'
 #' @param add_option Logical. TRUE/FALSE; indicate whether to add chunk options.
 #'
-#' Default: `TRUE`
+#' Default: `r paste(deparse(formals(add_chunk)[["add_option"]]), collapse = " ")`
 #'
 #' @param chunk_option Character vector. Chunk options to add when `add_option`
 #'   is `TRUE`.
 #'
-#' Default: `c("warnings: false", "eval: true")`
+#' Default: `r paste(deparse(formals(add_chunk)[["chunk_option"]]), collapse = " ")`
 #'
 #' @param rmark_option Character vector or `NULL`. Additional options to add to
 #'   the R chunk header.
 #'
-#' Default: `NULL`
+#' Default: `r paste(deparse(formals(add_chunk)[["rmark_option"]]), collapse = " ")`
 #'
 #' @returns A character string containing an R code chunk with the code supplied
 #'   in `x`.

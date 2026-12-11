@@ -9,21 +9,17 @@ create_figures_doc(subdir = getwd(), figures_dir = getwd())
 \arguments{
 \item{subdir}{Path. Directory containing the assessment report template.
 
-Default: the working directory (\code{getwd()})}
+Default: getwd()}
 
 \item{figures_dir}{Path. Directory containing the \code{figures} folder.
 
-Default: the working directory (\code{getwd()})}
+Default: getwd()}
 }
 \value{
-\code{NULL}. Writes or updates the Figures Quarto document in \code{subdir}.
+\code{NULL}. Writes or updates the Figures Quarto document in \code{subdir} with chunks that load and display figures created with \code{stockplotr}.
 }
 \description{
 Create a Quarto document of figures
-}
-\seealso{
-\code{\link[=create_template]{create_template()}},
-\code{\link[=create_tables_doc]{create_tables_doc()}}
 }
 \examples{
 \dontrun{
@@ -32,4 +28,7 @@ create_figures_doc(
   figures_dir = here::here()
 )
 }
+}
+\seealso{
+\code{\link[=create_template]{create_template()}}, \code{\link[=create_tables_doc]{create_tables_doc()}}
 }

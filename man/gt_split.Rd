@@ -12,37 +12,31 @@ gt_split(data, row_every_n = NULL, row_slice_i = NULL, col_slice_at = NULL)
 \verb{obj:<gt_tbl>} // \strong{required}
 
 This is the \strong{gt} table object that is commonly created through use of the
-\code{\link[gt:gt]{gt()}} function.}
+\code{\link[=gt]{gt()}} function.}
 
 \item{row_every_n}{\emph{Split at every n rows}
 
-\verb{scalar<numeric|integer>} (\code{optional})
+\verb{scalar<numeric|integer>} // \emph{default:} \code{NULL} (\code{optional})
 
 A directive to split at every \emph{n} number of rows. This argument expects a
-single numerical value.
-
-Default: \code{NULL}}
+single numerical value.}
 
 \item{row_slice_i}{\emph{Row-slicing indices}
 
-\verb{vector<numeric|integer>} (\code{optional})
+\verb{vector<numeric|integer>} // \emph{default:} \code{NULL} (\code{optional})
 
 An argument for splitting at specific row indices. Here, we expect either a
-vector of index values or a function that evaluates to a numeric vector.
-
-Default: \code{NULL}}
+vector of index values or a function that evaluates to a numeric vector.}
 
 \item{col_slice_at}{\emph{Column-slicing locations}
 
-\verb{<column-targeting expression>} (\code{optional})
+\verb{<column-targeting expression>} // \emph{default:} \code{NULL} (\code{optional})
 
 Any columns where vertical splitting across should occur. The splits occur
 to the right of the resolved column names. Can either be a series of column
 names provided in \code{c()}, a vector of column indices, or a select helper
 function (e.g. \link[gt]{starts_with}, \link[gt]{ends_with}, \link[gt]{contains}, \link[gt]{matches},
-\link[gt]{num_range}, and \link[gt]{everything}).
-
-Default: \code{NULL}}
+\link[gt]{num_range}, and \link[gt]{everything}).}
 }
 \value{
 An object of class \code{gt_group}.
@@ -65,7 +59,7 @@ version of this function.
 \section{Examples}{
 
 
-Use a subset of the \code{\link[gt:gtcars]{gtcars}} dataset to create a \strong{gt} table. Format the
+Use a subset of the \code{\link{gtcars}} dataset to create a \strong{gt} table. Format the
 \code{msrp} column to display numbers as currency values, set column widths with
 \link[gt]{cols_width}, and split the table at every five rows with \code{gt_split()}.
 This creates a \code{gt_group} object containing two tables. Printing this object
@@ -83,9 +77,9 @@ yields two tables separated by a line break.
   gt_split(row_every_n = 5)
 }\if{html}{\out{</div>}}
 
-Use a smaller subset of the \code{\link[gt:gtcars]{gtcars}} dataset to create a \strong{gt} table.
+Use a smaller subset of the \code{\link{gtcars}} dataset to create a \strong{gt} table.
 Format the \code{msrp} column to display numbers as currency values, set the table
-width with \code{\link[gt:tab_options]{tab_options()}} and split the table at the \code{model} column This
+width with \code{\link[=tab_options]{tab_options()}} and split the table at the \code{model} column This
 creates a \code{gt_group} object again containing two tables but this time we get
 a vertical split. Printing this object yields two tables of the same width.
 

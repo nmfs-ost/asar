@@ -10,22 +10,22 @@ create_inheader_tex(species = NULL, year = NULL, subdir, bib_file = TRUE)
 \item{species}{String or \code{NULL}. Common species name used in the page
 header.
 
-Default: \code{NULL}}
+Default: NULL}
 
 \item{year}{Number or \code{NULL}. Assessment year. If \code{NULL}, the current year
 is used.
 
-Default: \code{NULL}}
+Default: NULL}
 
 \item{subdir}{Path. Directory in which to write the document. Required.}
 
 \item{bib_file}{Logical. TRUE/FALSE; indicate whether to include the
 \code{journals} bibliography package.
 
-Default: \code{TRUE}}
+Default: TRUE}
 }
 \value{
-\code{NULL}. Writes \code{in-header.tex} to \code{subdir}.
+\code{NULL}. Writes \verb{in-header.tex} to \code{subdir}.
 }
 \description{
 Create an in-header LaTeX document

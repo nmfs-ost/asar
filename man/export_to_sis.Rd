@@ -10,18 +10,11 @@ export_to_sis(sis_data_dir = getwd())
 \item{sis_data_dir}{Location of the sis_assmt_template.csv and sis_ts_template.csv files,
 both of which are required.
 
-Default: The working directory.}
-}
-\value{
-\code{NULL}. Uploads a JSON file to the designated SIS Google Drive folder
-after validation and confirmation.
+Default: getwd()}
 }
 \description{
 Submit completed stock assessment data to the Species Information System (SIS)
 via a Google Drive folder.
-}
-\seealso{
-\code{\link[=create_blank_sis]{create_blank_sis()}}
 }
 \details{
 This function requires \code{sis_assmt_template.csv} and \code{sis_ts_template.csv} to be

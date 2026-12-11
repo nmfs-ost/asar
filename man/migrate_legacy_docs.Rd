@@ -15,7 +15,7 @@ Options: "figures", "tables"}
 
 \item{rerender_skeleton}{Logical. TRUE/FALSE; indicate whether rerendering is active.
 
-Default: \code{FALSE}}
+Default: FALSE}
 }
 \value{
 A list containing \code{using_legacy} (logical), \code{legacy_name}, \code{current_name},

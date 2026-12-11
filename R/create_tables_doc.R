@@ -17,7 +17,7 @@
 #' @inheritParams create_figures_doc
 #' @param tables_dir Path. Directory containing the `tables` folder.
 #'
-#' Default: the working directory (`getwd()`)
+#' Default: `r paste(deparse(formals(create_tables_doc)[["tables_dir"]]), collapse = " ")`
 #'
 #' @returns `NULL`. Writes or updates the Tables Quarto document in `subdir` with chunks that load and display tables created with `stockplotr`.
 #'

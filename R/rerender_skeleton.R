@@ -6,7 +6,7 @@
 #' @param bib_file Path, logical, or `NULL`. Path to a custom `.bib` file, or
 #'   TRUE/FALSE to indicate whether to use the default bibliography.
 #'
-#' Default: `NULL`
+#' Default: `r paste(deparse(formals(rerender_skeleton)[["bib_file"]]), collapse = " ")`
 #'
 #' @returns `NULL`. Updates the skeleton file in `file_dir` while preserving
 #'   existing child documents.

@@ -60,43 +60,45 @@ Default: NULL}
 
 \item{year}{Number or \code{NULL}. Year of the assessment.
 
-Default: \code{NULL}}
+Default: NULL}
 
-\item{bib_name}{String or \code{NULL}. Name of the bibliography file to add to
-the YAML (for example, \code{"asar.bib"}).
+\item{bib_name}{String or \code{NULL}. Name of the bibliography file to add to the
+YAML (for example, \code{"asar.bib"}).
 
-Default: \code{NULL}}
+Default: NULL}
 
-\item{author_list}{Character vector or \code{NULL}. Preformatted author names
-and affiliations for the YAML.
+\item{author_list}{Character vector or \code{NULL}. Preformatted author names and
+affiliations for the YAML.
 
-Default: \code{NULL}}
+Default: NULL}
 
 \item{title}{String. Custom report title superceding the default composed in
 \code{asar::create_title()}. Example: "Management Track Assessments Spring
 2024".
 
-Default: \verb{[TITLE]}. If species and region are provided, a title will be generated based on the report type, species, and region.}
+If species and region are provided, a title will be generated based on the report type, species, and region.
+
+Default: \verb{"[TITLE]"}}
 
 \item{rerender_skeleton}{Logical. TRUE/FALSE; indicate whether to update the existing skeleton
 YAML and structure (R parameters, preamble, and sectioning). Other files,
 such as \code{.qmd} child documents, remain unchanged.
 
-Default: \code{FALSE}}
+Default: FALSE}
 
 \item{prev_skeleton}{Character vector or \code{NULL}. Lines from the existing
-skeleton file, typically read with \code{\link[base:readLines]{readLines()}}.
+skeleton file, typically read with \code{\link[=readLines]{readLines()}}.
 
-Default: \code{NULL}}
+Default: NULL}
 
-\item{prev_format}{String or \code{NULL}. Format used by the existing skeleton.
+\item{prev_format}{String or \code{NULL}. Format used by the existing skeleton. Inherited from \code{\link[=create_template]{create_template()}}.
 
-Default: \code{NULL}}
+Default: NULL}
 
 \item{parameters}{Logical. TRUE/FALSE; indicate whether to include parameters
 in the YAML.
 
-Default: \code{TRUE}}
+Default: TRUE}
 
 \item{custom_params}{List. Character vector of additional custom parameter
 names and values to include in the skeleton YAML. For example, a
@@ -109,15 +111,10 @@ Default: NULL}
 
 \item{type}{String. Report template type.
 
-Default: \code{"SAR"}}
+Default: "SAR"}
 }
 \value{
 A character string containing the YAML header.
-}
-\seealso{
-\code{\link[=format_quarto]{format_quarto()}},
-\code{\link[=create_template]{create_template()}},
-\code{\link[=rerender_skeleton]{rerender_skeleton()}}
 }
 \description{
 Create a YAML header for a Quarto document
@@ -153,4 +150,7 @@ create_yaml(
   year = 2025
 )
 }
+}
+\seealso{
+\code{\link[=format_quarto]{format_quarto()}}, \code{\link[=create_template]{create_template()}}, \code{\link[=rerender_skeleton]{rerender_skeleton()}}
 }

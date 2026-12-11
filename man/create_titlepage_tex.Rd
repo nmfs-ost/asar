@@ -9,16 +9,17 @@ create_titlepage_tex(office = "", subdir, species = "")
 \arguments{
 \item{office}{String. Primary science center writing the document.
 
-Default: \code{""}}
+Default: ""}
 
 \item{subdir}{Path. Directory in which to write the document. Required.}
 
 \item{species}{String. Target species for the assessment.
 
-Default: \code{""}}
+Default: ""}
 }
 \value{
-\code{NULL}. Writes \code{_titlepage.tex} to \code{subdir}.
+\code{NULL}. Writes \verb{_titlepage.tex}, which contains formatting options for
+a cover page, to \code{subdir}.
 }
 \description{
 Create a title-page LaTeX document

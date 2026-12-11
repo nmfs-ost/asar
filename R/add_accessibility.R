@@ -13,25 +13,25 @@
 #'
 #' @param x Path. Name of the `.tex` file to modify.
 #'
-#' Default: the `skeleton.tex` file
+#' Default: \verb{`r paste(deparse(formals(add_accessibility)[["x"]]), collapse = " ")`}
 #'
 #' @param dir Path. The directory containing the .tex file.
 #'
-#' Default: the working directory (`getwd()`).
+#' Default: `r paste(deparse(formals(add_accessibility)[["dir"]]), collapse = " ")`
 #'
 #' @param alttext_csv Path. CSV file containing alternative text and captions
 #'
-#' Default: file.path(getwd(), "captions_alt_text.csv")
+#' Default: `r paste(deparse(formals(add_accessibility)[["alttext_csv"]]), collapse = " ")`
 #'
 #' @param compile Logical. TRUE/FALSE; indicate whether to render the modified
 #'   `.tex` file to PDF.
 #'
-#' Default: `TRUE`
+#' Default: `r paste(deparse(formals(add_accessibility)[["compile"]]), collapse = " ")`
 #'
 #' @param rename String or `NULL`. Optional new name for the modified `.tex`
 #'   file, without the extension. If `NULL`, the original file is overwritten.
 #'
-#' Default: `NULL`
+#' Default: `r paste(deparse(formals(add_accessibility)[["rename"]]), collapse = " ")`
 #'
 #' @details
 #' This function acts as a wrapper for the asar package's accessibility

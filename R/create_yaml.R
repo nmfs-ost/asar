@@ -5,39 +5,39 @@
 #'   YAML and structure (R parameters, preamble, and sectioning). Other files,
 #'   such as `.qmd` child documents, remain unchanged.
 #'
-#' Default: `FALSE`
+#' Default: `r paste(deparse(formals(create_yaml)[["rerender_skeleton"]]), collapse = " ")`
 #'
 #' @param parameters Logical. TRUE/FALSE; indicate whether to include parameters
 #'   in the YAML.
 #'
-#' Default: `TRUE`
+#' Default: `r paste(deparse(formals(create_yaml)[["parameters"]]), collapse = " ")`
 #'
 #' @param author_list Character vector or `NULL`. Preformatted author names and
 #'   affiliations for the YAML.
 #'
-#' Default: `NULL`
+#' Default: `r paste(deparse(formals(create_yaml)[["author_list"]]), collapse = " ")`
 #'
 #' @param year Number or `NULL`. Year of the assessment.
 #'
-#' Default: `NULL`
+#' Default: `r paste(deparse(formals(create_yaml)[["year"]]), collapse = " ")`
 #'
 #' @param bib_name String or `NULL`. Name of the bibliography file to add to the
 #'   YAML (for example, `"asar.bib"`).
 #'
-#' Default: `NULL`
+#' Default: `r paste(deparse(formals(create_yaml)[["bib_name"]]), collapse = " ")`
 #'
 #' @param prev_skeleton Character vector or `NULL`. Lines from the existing
 #'   skeleton file, typically read with [readLines()].
 #'
-#' Default: `NULL`
+#' Default: `r paste(deparse(formals(create_yaml)[["prev_skeleton"]]), collapse = " ")`
 #'
 #' @param prev_format String or `NULL`. Format used by the existing skeleton. Inherited from [create_template()].
 #'
-#' Default: `NULL`
+#' Default: `r paste(deparse(formals(create_yaml)[["prev_format"]]), collapse = " ")`
 #'
 #' @param type String. Report template type.
 #'
-#' Default: `"SAR"`
+#' Default: `r paste(deparse(formals(create_yaml)[["type"]]), collapse = " ")`
 #'
 #' @returns A character string containing the YAML header.
 #'

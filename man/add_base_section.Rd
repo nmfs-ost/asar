@@ -22,13 +22,12 @@ The name of the section, rather than the name of the file, can be used
 A list of filenames for the selected sections in the package
 templates.
 }
-\seealso{
-\code{\link[=add_section]{add_section()}},
-\code{\link[=create_template]{create_template()}}
-}
 \description{
-Add selected sections to outline
+Add selected sections to an outline
 }
 \examples{
 add_base_section(c("executive summary", "assessment", "results"))
+}
+\seealso{
+\code{\link[=add_section]{add_section()}}, \code{\link[=create_template]{create_template()}}
 }

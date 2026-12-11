@@ -2,11 +2,11 @@
 #'
 #' @param subdir Path. Directory containing the assessment report template.
 #'
-#' Default: the working directory (`getwd()`)
+#' Default: `r paste(deparse(formals(create_figures_doc)[["subdir"]]), collapse = " ")`
 #'
 #' @param figures_dir Path. Directory containing the `figures` folder.
 #'
-#' Default: the working directory (`getwd()`)
+#' Default: `r paste(deparse(formals(create_figures_doc)[["figures_dir"]]), collapse = " ")`
 #'
 #' @returns `NULL`. Writes or updates the Figures Quarto document in `subdir` with chunks that load and display figures created with `stockplotr`.
 #'

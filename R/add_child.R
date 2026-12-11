@@ -7,7 +7,7 @@
 #' @param label String or `NULL`. Short label for each child document (one or
 #'   two words maximum).
 #'
-#' Default: `NULL`
+#' Default: `r paste(deparse(formals(add_child)[["label"]]), collapse = " ")`
 #'
 #' @returns A character string containing an R chunk that includes the child
 #'   document.

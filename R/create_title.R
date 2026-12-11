@@ -3,18 +3,18 @@
 #' @inheritParams create_template
 #' @param type String. Report type used to construct the title.
 #'
-#' Default: `"skeleton"`
+#' Default: `r paste(deparse(formals(create_title)[["type"]]), collapse = " ")`
 #'
 #' @param office String. Regional Fisheries Science Center producing the report
 #'
-#' Default: `""`
+#' Default: `r paste(deparse(formals(create_title)[["office"]]), collapse = " ")`
 #'
 #' Options: `"AFSC"`, `"NEFSC"`, `"NWFSC"`, `"PIFSC"`, `"SEFSC"`, `"SWFSC"`
 #'
 #' @param complex Logical or `NULL`. TRUE/FALSE; indicate whether the species is
 #'   a species complex.
 #'
-#' Default: `NULL`
+#' Default: `r paste(deparse(formals(create_title)[["complex"]]), collapse = " ")`
 #'
 #' @returns A character string containing the report title.
 #'

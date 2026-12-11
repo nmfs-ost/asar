@@ -7,16 +7,14 @@
 create_blank_sis(dir = getwd())
 }
 \arguments{
-\item{dir}{Path. Directory in which to save the SIS templates.
+\item{dir}{Path. Directory in which to save the blank SIS templates ("sis_assmt_template.csv" and "sis_ts_template.csv") used to
+hold data that will be transmitted to SIS.
 
-Default: the working directory (\code{getwd()})}
+Default: getwd()}
 }
 \value{
 Download status values for any templates created, or \code{NULL} if both
 files already exist. Creates the templates in \code{dir} when needed.
-}
-\seealso{
-\code{\link[=export_to_sis]{export_to_sis()}}
 }
 \description{
 Create blank templates for SIS data transfer
@@ -26,4 +24,7 @@ Create blank templates for SIS data transfer
 create_blank_sis(getwd())
 }
 
+}
+\seealso{
+\code{\link[=export_to_sis]{export_to_sis()}}
 }

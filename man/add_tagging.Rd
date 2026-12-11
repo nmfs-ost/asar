@@ -14,38 +14,34 @@ add_tagging(
 \arguments{
 \item{x}{Path. Name of the \code{.tex} file to modify.
 
-Default: the \code{skeleton.tex} file in the working directory}
+Default: \verb{list.files(getwd())[grep("skeleton.tex", list.files(getwd()))]}}
 
-\item{dir}{Path. The directory containing the \code{.tex} file.
+\item{dir}{Path. The directory containing the .tex file.
 
-Default: the working directory (\code{getwd()}).}
+Default: getwd()}
 
 \item{compile}{Logical. TRUE/FALSE; indicate whether to render the modified
 \code{.tex} file to PDF.
 
-Default: \code{TRUE}}
+Default: TRUE}
 
-\item{rename}{String or \code{NULL}. Optional new name for the modified
-\code{.tex} file, without the extension. If \code{NULL}, the original file is overwritten.
+\item{rename}{String or \code{NULL}. Optional new name for the modified \code{.tex}
+file, without the extension. If \code{NULL}, the original file is overwritten.
 
-Default: \code{NULL}}
+Default: NULL}
 }
 \value{
 The PDF compilation result when \code{compile} is \code{TRUE}; otherwise,
 \code{NULL}. Modifies the rendered \code{.tex} file.
+}
+\description{
+Add tagging structure to LaTeX documents produced from Quarto
 }
 \details{
 This function adds the LaTeX packages and content needed for PDF
 tagging. It modifies the rendered \code{.tex} file because Quarto does not allow
 edits before \code{documentclass}. Flextable-based tables are not tagged because
 flextable is not compatible with \code{tagpdf}.
-}
-\seealso{
-\code{\link[=add_accessibility]{add_accessibility()}},
-\code{\link[=add_alttext]{add_alttext()}}
-}
-\description{
-Add tagging structure to LaTeX documents produced from Quarto
 }
 \examples{
 \dontrun{
@@ -72,4 +68,7 @@ add_tagging(
 )
 }
 
+}
+\seealso{
+\code{\link[=add_accessibility]{add_accessibility()}}, \code{\link[=add_alttext]{add_alttext()}}
 }

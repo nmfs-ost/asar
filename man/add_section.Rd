@@ -13,9 +13,9 @@ add_section(
 }
 \arguments{
 \item{subdir}{Path or \code{NULL}. Directory where the new section files are
-saved.
+saved. In create_template, this defaults to the location where the template is saved.
 
-Default: \code{NULL}}
+Default: NULL}
 
 \item{custom_sections}{List of existing sections to include in a custom
 template (rather than the default for stock assessments in your region).
@@ -49,18 +49,13 @@ Default: NULL}
 The updated section list when \code{custom_sections} is supplied;
 otherwise, \code{NULL}.
 }
+\description{
+Add a new section or subsection to a template
+}
 \details{
 New sections can be placed before or after an existing section, or
 within a section as a child document. The function creates the files and
 section list used by \code{\link[=create_template]{create_template()}}.
-}
-\description{
-Add a new section or subsection to a template
-}
-\seealso{
-\code{\link[=create_template]{create_template()}},
-\code{\link[=add_base_section]{add_base_section()}},
-\code{\link[=add_child]{add_child()}}
 }
 \examples{
 add_section(
@@ -68,4 +63,7 @@ add_section(
   custom_sections = c("introduction.qmd", "model.qmd", "results.qmd", "discussion.qmd"),
   subdir = tempdir()
 )
+}
+\seealso{
+\code{\link[=create_template]{create_template()}}, \code{\link[=add_base_section]{add_base_section()}}, \code{\link[=add_child]{add_child()}}
 }

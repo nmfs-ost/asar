@@ -4,7 +4,7 @@
 #' @param subdir Path or `NULL`. Directory where the new section files are
 #'   saved. In create_template, this defaults to the location where the template is saved.
 #'
-#' Default: `NULL`
+#' Default: `r paste(deparse(formals(add_section)[["subdir"]]), collapse = " ")`
 #'
 #' @returns The updated section list when `custom_sections` is supplied;
 #'   otherwise, `NULL`.

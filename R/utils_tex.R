@@ -6,12 +6,12 @@
 #'
 #' @param office String. Primary science center writing the document.
 #'
-#' Default: `""`
+#' Default: `r paste(deparse(formals(create_titlepage_tex)[["office"]]), collapse = " ")`
 #'
 #' @param subdir Path. Directory in which to write the document. Required.
 #' @param species String. Target species for the assessment.
 #'
-#' Default: `""`
+#' Default: `r paste(deparse(formals(create_titlepage_tex)[["species"]]), collapse = " ")`
 #'
 #' @returns `NULL`. Writes `_titlepage.tex`, which contains formatting options for
 #'  a cover page, to `subdir`.
@@ -66,18 +66,18 @@ create_titlepage_tex <- function(office = "",
 #' @param species String or `NULL`. Common species name used in the page
 #'   header.
 #'
-#' Default: `NULL`
+#' Default: `r paste(deparse(formals(create_inheader_tex)[["species"]]), collapse = " ")`
 #'
 #' @param year Number or `NULL`. Assessment year. If `NULL`, the current year
 #'   is used.
 #'
-#' Default: `NULL`
+#' Default: `r paste(deparse(formals(create_inheader_tex)[["year"]]), collapse = " ")`
 #'
 #' @param subdir Path. Directory in which to write the document. Required.
 #' @param bib_file Logical. TRUE/FALSE; indicate whether to include the
 #'   `journals` bibliography package.
 #'
-#' Default: `TRUE`
+#' Default: `r paste(deparse(formals(create_inheader_tex)[["bib_file"]]), collapse = " ")`
 #'
 #' @returns `NULL`. Writes `in-header.tex` to `subdir`.
 #'

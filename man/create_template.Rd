@@ -41,7 +41,7 @@ Options: "pdf", "html"}
 
 \item{type}{String. Report template type.
 
-Default: "sar" (a NOAA standard "Stock Assessment Report")
+Default: "sar"
 
 Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation)}
 
@@ -68,7 +68,7 @@ Default: NULL}
 
 \item{year}{Number. Year the assessment is conducted.
 
-Default: the year in which the report is rendered.}
+Default: format(as.POSIXct(Sys.Date(), format = "\%YYYY-\%mm-\%dd"), "\%Y")}
 
 \item{authors}{String. A character vector of author names and affiliations.
 For example, a Jane Doe at the NWFSC Seattle, Washington office
@@ -86,13 +86,15 @@ Options: See \code{asar::affiliation_info}.}
 
 \item{file_dir}{Path. Directory where report files will be created.
 
-Default: the working directory (\code{getwd()}).}
+Default: getwd()}
 
 \item{title}{String. Custom report title superceding the default composed in
 \code{asar::create_title()}. Example: "Management Track Assessments Spring
 2024".
 
-Default: \verb{[TITLE]}. If species and region are provided, a title will be generated based on the report type, species, and region.}
+If species and region are provided, a title will be generated based on the report type, species, and region.
+
+Default: \verb{"[TITLE]"}}
 
 \item{model_results}{Path. Filepath to the standardized, converted model output
 .rda file generated with \code{stockplotr::convert_output()}, relative to the
@@ -103,12 +105,12 @@ Default: NULL}
 \item{tables_dir}{Path. The location of the "tables" folder, which contains tables
 files
 
-Default: the working directory}
+Default: getwd()}
 
 \item{figures_dir}{Path. The location of the "figures" folder, which contains
 figures files
 
-Default: the working directory}
+Default: getwd()}
 
 \item{spp_image}{Path. Filepath to a custom species image to be used on the
 report cover. Supported file extension is .png.
@@ -121,12 +123,12 @@ If a path is provided, the custom file is used and journal templates are skipped
 If \code{TRUE}, default journal \code{.bib} templates are downloaded.
 If \code{FALSE} or \code{NULL}, a minimal \code{.bib} file containing only the \code{asar} package citation is created.
 
-Default: \code{TRUE}}
+Default: TRUE}
 
 \item{new_template}{Logical. TRUE/FALSE; indicate whether to create a new template. If \code{TRUE},
 will pull the last saved stock assessment report skeleton.
 
-Default: \code{TRUE}}
+Default: TRUE}
 
 \item{custom_sections}{List of existing sections to include in a custom
 template (rather than the default for stock assessments in your region).
@@ -274,17 +276,8 @@ create_template(
 
 }
 \seealso{
-\code{\link[=add_authors]{add_authors()}},
-\code{\link[=add_base_section]{add_base_section()}},
-\code{\link[=add_child]{add_child()}},
-\code{\link[=add_chunk]{add_chunk()}},
-\code{\link[=add_section]{add_section()}},
-\code{\link[=create_citation]{create_citation()}},
-\code{\link[=create_figures_doc]{create_figures_doc()}},
-\code{\link[=create_tables_doc]{create_tables_doc()}},
-\code{\link[=create_title]{create_title()}},
-\code{\link[=create_yaml]{create_yaml()}},
-\code{\link[=format_quarto]{format_quarto()}},
-\code{\link[=rerender_skeleton]{rerender_skeleton()}},
-\code{\link[=update_report]{update_report()}}
+\code{\link[=add_authors]{add_authors()}}, \code{\link[=add_base_section]{add_base_section()}}, \code{\link[=add_child]{add_child()}}, \code{\link[=add_chunk]{add_chunk()}},
+\code{\link[=add_section]{add_section()}}, \code{\link[=create_citation]{create_citation()}}, \code{\link[=create_figures_doc]{create_figures_doc()}},
+\code{\link[=create_tables_doc]{create_tables_doc()}}, \code{\link[=create_title]{create_title()}}, \code{\link[=create_yaml]{create_yaml()}},
+\code{\link[=format_quarto]{format_quarto()}}, \code{\link[=rerender_skeleton]{rerender_skeleton()}}, \code{\link[=update_report]{update_report()}}
 }
