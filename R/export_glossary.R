@@ -684,11 +684,14 @@ export_glossary <- function() {
     dplyr::ungroup() |>
     dplyr::select(-c(Acronym, word_count)) |>
     dplyr::rename(Acronym = ac_short) |>
-    dplyr::filter(Acronym != "Hawaiian Islands Cetacean and Ecosystem Assessment Survey (HICEAS)",
-                  Meaning != "SWFSC - Hawaiian Islands Cetacean and Ecosystem Assessment Survey (HICEAS)") |>
+    dplyr::filter(
+      Acronym != "Hawaiian Islands Cetacean and Ecosystem Assessment Survey (HICEAS)",
+      Meaning != "SWFSC - Hawaiian Islands Cetacean and Ecosystem Assessment Survey (HICEAS)"
+    ) |>
     dplyr::mutate(Acronym = ifelse(Acronym == "SHICAEASH",
-                                   "HICEAS",
-                                   Acronym))
+      "HICEAS",
+      Acronym
+    ))
 
   unique_all_cleaning3 <- unique_all_cleaning2 |>
     dplyr::mutate(Meaning = ifelse(Label %in% rows_to_lower,
