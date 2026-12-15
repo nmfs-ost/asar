@@ -68,7 +68,7 @@ YAML (for example, \code{"asar.bib"}).
 Default: NULL}
 
 \item{author_list}{Character vector or \code{NULL}. Preformatted author names and
-affiliations for the YAML.
+affiliations for the YAML made with \code{add_authors()}.
 
 Default: NULL}
 
@@ -152,5 +152,5 @@ create_yaml(
 }
 }
 \seealso{
-\code{\link[=format_quarto]{format_quarto()}}, \code{\link[=create_template]{create_template()}}, \code{\link[=rerender_skeleton]{rerender_skeleton()}}
+\code{\link[=add_authors]{add_authors()}}, \code{\link[=format_quarto]{format_quarto()}}, \code{\link[=create_template]{create_template()}}, \code{\link[=rerender_skeleton]{rerender_skeleton()}}
 }

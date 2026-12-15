@@ -21,6 +21,13 @@ Default: getwd()}
 \description{
 Create a Quarto document of figures
 }
+\details{
+In the case that the figures document has already been created, a set of figures
+has already been added, and then more figures were added to the figures folder:
+rerunning \code{create_figures_doc()} will append the new figures to the figures
+document (and will not overwrite it). If a figure already exists in the figures
+document, it will be skipped and a message will be printed to the console.
+}
 \examples{
 \dontrun{
 create_figures_doc(

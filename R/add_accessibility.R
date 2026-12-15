@@ -38,7 +38,7 @@
 #' workflow. It first applies document tagging via \link[asar]{add_tagging} and then
 #' injects alternative text using \link[asar]{add_alttext}.
 #'
-#' @return No return value. Modifies files on disk and optionally renders a .pdf.
+#' @returns No return value. Modifies files on disk and optionally renders a .pdf.
 #'
 #' @seealso [add_alttext()], [add_tagging()]
 #'

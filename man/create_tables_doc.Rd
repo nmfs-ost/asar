@@ -33,6 +33,12 @@ indices.abundance_table.rda will generate a new indices.abundance_table_split.rd
 file), and column 1 will be repeated across split tables. These tables will
 share the same caption. To specify a different repeated column(s), use
 asar::export_split_tbls with your preferred essential_columns value.
+
+In the case that the tables document has already been created, a set of tables
+has already been added, and then more tables were added to the tables folder:
+rerunning \code{create_tables_doc()} will append the new tables to the tables
+document (and will not overwrite it). If a table already exists in the tables
+document, it will be skipped and a message will be printed to the console.
 }
 \examples{
 \dontrun{

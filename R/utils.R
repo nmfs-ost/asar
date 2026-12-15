@@ -74,7 +74,7 @@ get_ncol <- function(file, skip = 0) {
 #'   function (e.g. \link[gt]{starts_with}, \link[gt]{ends_with}, \link[gt]{contains}, \link[gt]{matches},
 #'   \link[gt]{num_range}, and \link[gt]{everything}).
 #'
-#' @return An object of class `gt_group`.
+#' @returns An object of class `gt_group`.
 #'
 #' @note
 #' This function is a temporary export of asar, but all development and rights
@@ -356,7 +356,7 @@ fix_duplicate_chunks <- function(doc_path,
 #' @param author_names String. A character vector containing one author name per
 #'   element.
 #'
-#' @return A single character string containing the formatted author names,
+#' @returns A single character string containing the formatted author names,
 #'   separated according to standard citation conventions.
 #' @keywords internal
 #' @noRd
@@ -433,7 +433,7 @@ format_citation_authors <- function(author_names) {
 
 #' Map legacy document names to current document names
 #'
-#' @return A list containing vector mappings for legacy and current
+#' @returns A list containing vector mappings for legacy and current
 #'   tables and figures files.
 get_doc_order <- function() {
   list(
@@ -457,7 +457,7 @@ get_doc_order <- function() {
 #'
 #' Default: `r paste(deparse(formals(migrate_legacy_docs)[["rerender_skeleton"]]), collapse = " ")`
 #'
-#' @return A list containing `using_legacy` (logical), `legacy_name`, `current_name`,
+#' @returns A list containing `using_legacy` (logical), `legacy_name`, `current_name`,
 #'   and `resolved_name`.
 migrate_legacy_docs <- function(subdir,
                                 doc_type,

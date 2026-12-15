@@ -18,6 +18,12 @@
 #' @param tables_dir Path. Directory containing the `tables` folder.
 #'
 #' Default: `r paste(deparse(formals(create_tables_doc)[["tables_dir"]]), collapse = " ")`
+#' @details
+#' In the case that the tables document has already been created, a set of tables
+#' has already been added, and then more tables were added to the tables folder:
+#' rerunning `create_tables_doc()` will append the new tables to the tables
+#' document (and will not overwrite it). If a table already exists in the tables
+#' document, it will be skipped and a message will be printed to the console. 
 #'
 #' @returns `NULL`. Writes or updates the Tables Quarto document in `subdir` with chunks that load and display tables created with `stockplotr`.
 #'

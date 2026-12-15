@@ -32,7 +32,7 @@ Default: NULL}
 }
 \value{
 The PDF compilation result when \code{compile} is \code{TRUE}; otherwise,
-\code{NULL}. Modifies the rendered \code{.tex} file.
+\code{NULL}. Modifies the \code{.tex} file.
 }
 \description{
 Add tagging structure to LaTeX documents produced from Quarto

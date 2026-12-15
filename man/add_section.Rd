@@ -53,8 +53,8 @@ otherwise, \code{NULL}.
 Add a new section or subsection to a template
 }
 \details{
-New sections can be placed before or after an existing section, or
-within a section as a child document. The function creates the files and
+New sections can be placed before ("before-") or after ("after-") an existing section, or
+within ("in-") a section as a child document. The function creates the files and
 section list used by \code{\link[=create_template]{create_template()}}.
 }
 \examples{

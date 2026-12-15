@@ -13,7 +13,7 @@
 #' Default: `r paste(deparse(formals(create_yaml)[["parameters"]]), collapse = " ")`
 #'
 #' @param author_list Character vector or `NULL`. Preformatted author names and
-#'   affiliations for the YAML.
+#'   affiliations for the YAML made with `add_authors()`.
 #'
 #' Default: `r paste(deparse(formals(create_yaml)[["author_list"]]), collapse = " ")`
 #'
@@ -41,7 +41,7 @@
 #'
 #' @returns A character string containing the YAML header.
 #'
-#' @seealso [format_quarto()], [create_template()], [rerender_skeleton()]
+#' @seealso [add_authors()], [format_quarto()], [create_template()], [rerender_skeleton()]
 #' @export
 #'
 #' @examples

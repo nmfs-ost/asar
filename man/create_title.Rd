@@ -15,15 +15,17 @@ create_title(
 )
 }
 \arguments{
-\item{type}{String. Report type used to construct the title.
+\item{type}{String. Report template type.
 
-Default: "skeleton"}
+Default: "sar"
 
-\item{office}{String. Regional Fisheries Science Center producing the report
+Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation)}
 
-Default: ""
+\item{office}{String. Regional Fisheries Science Center producing the report.
 
-Options: \code{"AFSC"}, \code{"NEFSC"}, \code{"NWFSC"}, \code{"PIFSC"}, \code{"SEFSC"}, \code{"SWFSC"}}
+Default: NULL
+
+Options: "AFSC", "NEFSC", "NWFSC", "PIFSC", "SEFSC", "SWFSC"}
 
 \item{species}{String. Common name of target species. Split multi-word names
 with space and capitalize first letter(s). Example: "Dover sole".

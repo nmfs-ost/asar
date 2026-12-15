@@ -37,7 +37,7 @@ file, without the extension. If \code{NULL}, the original file is overwritten.
 Default: NULL}
 
 \item{tagged}{Logical. TRUE/FALSE; indicate whether the input \code{.tex} file
-has the tagging structure added with the \code{tagpdf} package.
+has text added via the \code{tagpdf} package to yield tagging in the compiled PDF.
 
 Default: TRUE}
 }

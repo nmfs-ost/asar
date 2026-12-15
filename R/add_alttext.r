@@ -8,7 +8,7 @@
 #'
 #' @inheritParams add_accessibility
 #' @param tagged Logical. TRUE/FALSE; indicate whether the input `.tex` file
-#'   has the tagging structure added with the `tagpdf` package.
+#'   has text added via the `tagpdf` package to yield tagging in the compiled PDF.
 #'
 #' Default: `r paste(deparse(formals(add_alttext)[["tagged"]]), collapse = " ")`
 #'
