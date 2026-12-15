@@ -6,6 +6,10 @@
 #' latex packages and content associated with PDF
 #' tagging. Quarto does not allow the user to edit anything
 #' before documentclass, so this function alters the rendered .tex file.
+#' If the .tex file already contains a `\DocumentMetadata{}` block (written
+#' by Quarto 1.8 and later when `pdf-standard` is set in the YAML), the block is
+#' kept and only the additional `\tagpdfsetup{}` options are inserted after it,
+#' since LaTeX does not allow two `\DocumentMetadata` declarations.
 #' Flextable-based tables will not be tagged as flextable is not compatible with tagpdf.
 #'
 #' @export
@@ -53,10 +57,44 @@ add_tagging <- function(
 
   # Identify line where the new accessibility content should be added after
   line_after <- grep("\\PassOptionsToPackage\\{dvipsnames\\,svgnames\\,x11names\\}\\{xcolor\\}", tex_file)
+  
+  # Quarto v1.8+ writes its own \DocumentMetadata{} block when
+  # `pdf-standard` is in the YAML. LaTeX aborts on a second declaration,
+  # so detect it and only add \tagpdfsetup{} options after that block instead.
+  
+  # Find the first DocumentMetadata block, written by Quarto when pdf-standard is
+  # set or provided elsewhere in the TeX file
+  start <- grep("^\\s*\\\\DocumentMetadata\\s*\\{", tex_file)
+  if (length(start) == 0) {
+    metadata_end <- 0L
+  } else {
+    start <- start[1]
+    depth <- 0L
+
+    # Count braces because DocumentMetadata may span more than one line.
+    metadata_end <- 0L
+    for (i in seq(start, length(tex_file))) {
+      opens <- lengths(regmatches(tex_file[i], gregexpr("\\{", tex_file[i])))
+      closes <- lengths(regmatches(tex_file[i], gregexpr("\\}", tex_file[i])))
+      depth <- depth + opens - closes
+
+      if (depth <= 0L) {
+        metadata_end <- i
+        break
+      }
+    }
+
+    if (metadata_end == 0L) {
+      cli::cli_abort(
+        "Unbalanced braces in existing {.code \\DocumentMetadata} block."
+      )
+    }
+  }  
+  has_metadata <- metadata_end > 0
   # Acessibility additions before /documentclass
   line_to_add <- "\\input{accessibility.tex}"
-  # Add line into file
-  tex_file <- append(line_to_add, tex_file, after = line_after)
+ # Add line into file (top of file unless a metadata block already exists)
+  tex_file <- append(tex_file, line_to_add, after = metadata_end)
   # Add in . from default quarto issue
   # \hypersetup{linkcolor=}
   issue_color <- grep("\\hypersetup\\{linkcolor=\\}", tex_file)
@@ -83,27 +121,32 @@ add_tagging <- function(
   write(tex_file, file = file.path(dir, ifelse(!is.null(rename), glue::glue("{rename}.tex"), x)))
 
   # Add accessibility.tex to directory
-  accessibility <- paste0(
-    "\\DocumentMetadata{%", "\n",
-    "  ", "lang = en-us,", "\n",
-    # "  ", "testphase={phase-III,math,table,title},", "\n",
-    "  ", "pdfversion = 2.0,", "\n",
-    "  ", "pdfstandard = ua-2,", "\n",
-    "  ", "tagging = on,", "\n",
-    "  ", "tagging-setup = {math/setup=mathml-SE}", "\n",
-    # "  ", "pdfstandard=a-4f", "\n",
+  if (has_metadata) {
+    # Metadata already declared upstream; only pass on the tagpdf options
+    accessibility <- "\\tagpdfsetup{activate, page/tabsorder=structure, math/setup=mathml-SE}\n"
+  } else {
+    accessibility <- paste0(
+      "\\DocumentMetadata{%", "\n",
+      "  ", "lang = en-us,", "\n",
+      # "  ", "testphase={phase-III,math,table,title},", "\n",
+      "  ", "pdfversion = 2.0,", "\n",
+      "  ", "pdfstandard = ua-2,", "\n",
+      "  ", "tagging = on,", "\n",
+      "  ", "tagging-setup = {math/setup=mathml-SE}", "\n",
+      # "  ", "pdfstandard=a-4f", "\n",
 
-    # "  ", "% testphase={phase-II, tabular, graphic}%", "\n",
-    # "  ", "% testphase={phase-II,math, tabular, graphic}% TOC Does not work", "\n",
-    # "  ", "% testphase={phase-III,math}% TOC works", "\n",
-    "}", "\n",
-    "\\tagpdfsetup{activate, page/tabsorder=structure}", "\n",
-    "% Use the following to fix bug in November 2023 download of LaTeX", "\n",
-    "% \\ExplSyntaxOn", "\n",
-    "% \\cs_generate_variant:Nn__tag_prop_gput:Nnn{cnx}", "\n",
-    "% \\ExplSyntaxOff", "\n",
-    "%", "\n"
-  )
+      # "  ", "% testphase={phase-II, tabular, graphic}%", "\n",
+      # "  ", "% testphase={phase-II,math, tabular, graphic}% TOC Does not work", "\n",
+      # "  ", "% testphase={phase-III,math}% TOC works", "\n",
+      "}", "\n",
+      "\\tagpdfsetup{activate, page/tabsorder=structure}", "\n",
+      "% Use the following to fix bug in November 2023 download of LaTeX", "\n",
+      "% \\ExplSyntaxOn", "\n",
+      "% \\cs_generate_variant:Nn__tag_prop_gput:Nnn{cnx}", "\n",
+      "% \\ExplSyntaxOff", "\n",
+      "%", "\n"
+    )
+  }
 
   # Save accessibility partial
   utils::capture.output(cat(accessibility), file = file.path(dir, "accessibility.tex"), append = FALSE)
@@ -138,4 +181,4 @@ add_tagging <- function(
     )
     cli::cli_alert_success("______Compiling finished______")
   }
-}
+    }

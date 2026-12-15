@@ -93,3 +93,46 @@ test_that("add_tagging() writes tagged TeX and accessibility metadata without co
   expect_true(file.exists(file.path(dir, "accessibility.tex")))
   expect_true(any(grepl("tagging = on", readLines(file.path(dir, "accessibility.tex")), fixed = TRUE)))
 })
+
+test_that("add_tagging() does not duplicate an existing \\DocumentMetadata block", {
+  dir <- tempfile()
+  dir.create(dir)
+  on.exit(unlink(dir, recursive = TRUE))
+
+  writeLines(
+    c(
+      "\\DocumentMetadata{",
+      "  pdfstandard={ua-2},",
+      "  tagging=on,",
+      "  lang=en,",
+      "  xmp=true}",
+      "\\ExplSyntaxOn",
+      "\\ExplSyntaxOff",
+      "\\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}",
+      "\\documentclass[letterpaper]{article}",
+      "\\hypersetup{linkcolor=}",
+      "\\IfFileExists{microtype.sty}{% use microtype if available",
+      "microtype line 2",
+      "microtype line 3",
+      "microtype line 4"
+    ),
+    file.path(dir, "source.tex")
+  )
+
+  add_tagging(x = "source.tex", dir = dir, compile = FALSE, rename = "tagged")
+
+  output <- readLines(file.path(dir, "tagged.tex"))
+  accessibility <- readLines(file.path(dir, "accessibility.tex"))
+
+  # \input must come after the metadata block closes and before \documentclass
+  input_line <- grep("\\input{accessibility.tex}", output, fixed = TRUE)
+  expect_length(input_line, 1)
+  expect_identical(output[input_line - 1], "  xmp=true}")
+  expect_lt(input_line, grep("\\documentclass", output, fixed = TRUE))
+  expect_equal(sum(grepl("\\DocumentMetadata", output, fixed = TRUE)), 1)
+
+  # accessibility.tex must not declare a second \DocumentMetadata
+  expect_false(any(grepl("\\DocumentMetadata", accessibility, fixed = TRUE)))
+  expect_true(any(grepl("\\tagpdfsetup{activate", accessibility, fixed = TRUE)))
+  expect_true(any(grepl("math/setup=mathml-SE", accessibility, fixed = TRUE)))
+})

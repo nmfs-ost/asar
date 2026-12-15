@@ -35,6 +35,10 @@ This function was made to help add in
 latex packages and content associated with PDF
 tagging. Quarto does not allow the user to edit anything
 before documentclass, so this function alters the rendered .tex file.
+If the .tex file already contains a \verb{\\DocumentMetadata\{\}} block (written
+by Quarto 1.8 and later when \code{pdf-standard} is set in the YAML), the block is
+kept and only the additional \verb{\\tagpdfsetup\{\}} options are inserted after it,
+since LaTeX does not allow two \verb{\\DocumentMetadata} declarations.
 Flextable-based tables will not be tagged as flextable is not compatible with tagpdf.
 }
 \description{
