@@ -9,8 +9,8 @@
 #' @returns The updated section list when `custom_sections` is supplied;
 #'   otherwise, `NULL`.
 #'
-#' @details New sections can be placed before or after an existing section, or
-#'   within a section as a child document. The function creates the files and
+#' @details New sections can be placed before ("before-") or after ("after-") an existing section, or
+#'   within ("in-") a section as a child document. The function creates the files and
 #'   section list used by [create_template()].
 #'
 #' @seealso [create_template()], [add_base_section()], [add_child()]

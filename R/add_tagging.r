@@ -3,7 +3,7 @@
 #' @inheritParams add_accessibility
 #'
 #' @returns The PDF compilation result when `compile` is `TRUE`; otherwise,
-#'   `NULL`. Modifies the rendered `.tex` file.
+#'   `NULL`. Modifies the `.tex` file.
 #'
 #' @details This function adds the LaTeX packages and content needed for PDF
 #'   tagging. It modifies the rendered `.tex` file because Quarto does not allow
