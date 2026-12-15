@@ -42,6 +42,10 @@ This function adds the LaTeX packages and content needed for PDF
 tagging. It modifies the rendered \code{.tex} file because Quarto does not allow
 edits before \code{documentclass}. Flextable-based tables are not tagged because
 flextable is not compatible with \code{tagpdf}.
+If the .tex file already contains a \verb{\\DocumentMetadata\{\}} block (written
+by Quarto 1.8 and later when \code{pdf-standard} is set in the YAML), the block is
+kept and only the additional \verb{\\tagpdfsetup\{\}} options are inserted after it,
+since LaTeX does not allow two \verb{\\DocumentMetadata} declarations.
 }
 \examples{
 \dontrun{
