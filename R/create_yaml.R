@@ -132,9 +132,9 @@ create_yaml <- function(
     if (!any(grepl("cairo_pdf", yaml))) {
       yaml <- append(yaml, knitr_line, after = grep("echo:", yaml))
     }
-    if (format == "pdf" & !any(grepl("pdf-standard: ua-2", yaml))) {
-      yaml <- append(yaml, ua_line, after = grep("  pdf:", yaml))
-    }
+    # if (format == "pdf" & !any(grepl("pdf-standard: ua-2", yaml))) {
+    #   yaml <- append(yaml, ua_line, after = grep("  pdf:", yaml))
+    # }
 
     # add in spp image/replace if specific
     if (!is.null(spp_image)) {
