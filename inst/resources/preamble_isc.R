@@ -2,11 +2,24 @@
 # Safely computes multi-year recent averages and dynamic B0 / target reference points
 # alongside standard `preamble.R` quantities when `output` is loaded.
 
-recent_yrs_n <- if (exists("f_avg_yrs")) as.numeric(f_avg_yrs) else 3
-dyn_b0_yrs_n <- if (exists("dyn_b0_yrs")) as.numeric(dyn_b0_yrs) else 20
-btgt_frac_val <- if (exists("btgt_frac")) as.numeric(btgt_frac) else 0.20
+recent_yrs_n <- if (exists("f_avg_yrs") && !is.null(f_avg_yrs) && !is.na(suppressWarnings(as.numeric(f_avg_yrs)))) as.numeric(f_avg_yrs) else 3
+dyn_b0_yrs_n <- if (exists("dyn_b0_yrs") && !is.null(dyn_b0_yrs) && !is.na(suppressWarnings(as.numeric(dyn_b0_yrs)))) as.numeric(dyn_b0_yrs) else 20
+btgt_frac_val <- if (exists("btgt_frac") && !is.null(btgt_frac) && !is.na(suppressWarnings(as.numeric(btgt_frac)))) as.numeric(btgt_frac) else 0.20
 
-recent_year_vec <- seq(end_year - recent_yrs_n + 1, end_year)
+if (!exists("start_year") || length(start_year) == 0 || !is.finite(start_year)) {
+  start_year <- output |>
+    dplyr::filter(tolower(era) == "time", !is.na(year)) |>
+    dplyr::summarise(min_year = min(as.numeric(year), na.rm = TRUE)) |>
+    dplyr::pull(min_year)
+}
+if (!exists("end_year") || length(end_year) == 0 || !is.finite(end_year)) {
+  end_year <- output |>
+    dplyr::filter(tolower(era) == "time", !is.na(year)) |>
+    dplyr::summarise(max_year = max(as.numeric(year), na.rm = TRUE)) |>
+    dplyr::pull(max_year)
+}
+
+recent_year_vec <- if (length(end_year) == 1 && is.finite(end_year)) seq(end_year - recent_yrs_n + 1, end_year) else numeric(0)
 
 # Multi-year recent average fishing mortality
 F_recent <- output2 |>
