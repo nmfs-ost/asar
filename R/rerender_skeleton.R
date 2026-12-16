@@ -1,4 +1,4 @@
-#' Rerender an {asar} skeleton Quarto document
+#' Rerender an `asar` skeleton Quarto document
 #'
 #' @inheritParams create_template
 #' @param file_dir Required. Directory where the skeleton file is located. Can

@@ -2,7 +2,7 @@
 % Please edit documentation in R/rerender_skeleton.R
 \name{rerender_skeleton}
 \alias{rerender_skeleton}
-\title{Rerender an {asar} skeleton Quarto document}
+\title{Rerender an \code{asar} skeleton Quarto document}
 \usage{
 rerender_skeleton(
   file_dir,
@@ -156,7 +156,7 @@ Default: NULL}
 existing child documents.
 }
 \description{
-Rerender an {asar} skeleton Quarto document
+Rerender an \code{asar} skeleton Quarto document
 }
 \examples{
 \dontrun{
