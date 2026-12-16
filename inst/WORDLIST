@@ -40,6 +40,8 @@ PFMC's
 PIFSC
 Pandoc
 Pomatomus
+Posit
+Posit's
 Quillback
 README
 RStudio
@@ -59,8 +61,10 @@ SWA
 SWFSC
 Strikethrough
 TOC
+Tidyverse
 TinyTeX
 UA
+USWC
 Vladlena
 ak
 asis
@@ -84,6 +88,7 @@ findability
 flextable
 flextables
 frac
+gargle
 getwd
 gls
 goa

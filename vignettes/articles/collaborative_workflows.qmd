@@ -58,12 +58,20 @@ Starting in `trackdown` v1.3.0, the package uses its own developer OAuth client 
 
 You have two ways to handle authentication:
 
-1. **Recommended for NOAA / institutional accounts (Verified Posit OAuth via `googledrive`):** Authenticate with `googledrive::drive_auth()` **first**—which uses Posit's **Google-verified Tidyverse OAuth client**—and set **`rich_text = FALSE`** in `upload_file()` / `update_file()`. Because `googledrive` already holds an active Drive token, `trackdown` reuses it directly without invoking the unverified `trackdown` OAuth app, while **`hide_code = TRUE` and `path_output` still work in full**:
+1. **Recommended for NOAA / institutional accounts (Verified Posit OAuth via `googledrive`):** When `library(trackdown)` loads, its `.onLoad()` hook automatically overrides `googledrive`'s OAuth client with `trackdown`'s unverified client. To restore Posit's **Google-verified Tidyverse OAuth client**, call `googledrive::drive_auth_configure(client = NULL)` *after* loading `trackdown`, authenticate with `googledrive::drive_auth()`, and set **`rich_text = FALSE`** in `upload_file()` / `update_file()` (**`hide_code = TRUE` and `path_output` still work in full**):
 
    ```r
-   # Uses Posit's Google-verified Tidyverse OAuth client (no unverified-app warning!)
+   library(googledrive)
+   library(trackdown)
+
+   # 1. Reset googledrive's OAuth client after library(trackdown) overrides it
+   googledrive::drive_auth_configure(client = NULL)
+
+   # 2. Authenticate with Posit's Google-verified Tidyverse OAuth client
    googledrive::drive_auth()
    ```
+
+   *(Tip: If `drive_auth()` ever fails with `Auto-refreshing stale OAuth token` / `invalid_grant` (`401 Unauthorized`) from an expired cached token, clear the local `gargle` cache once via `unlink(gargle::gargle_oauth_cache(), recursive = TRUE)` and re-run `googledrive::drive_auth()`.)*
 
 2. **If you want `rich_text = TRUE` syntax highlighting:**
    - **Personal Google account:** Click **`Go to Trackdown R Package (unsafe)`** on the warning screen to authorize your own Drive/Docs access, **or**
@@ -130,7 +138,8 @@ narrative_qmds <- all_qmds[
   !grepl("(_skeleton|tables|figures|references|load_tables)\\.qmd$", all_qmds)
 ]
 
-# Authenticate once via Posit's Google-verified Tidyverse OAuth client
+# Reset googledrive's OAuth client (overridden by library(trackdown)) and sign in
+googledrive::drive_auth_configure(client = NULL)
 googledrive::drive_auth()
 
 # Upload each narrative section to Google Docs
