@@ -44,14 +44,30 @@ When you run `asar::create_template()`, your `report/` directory **already separ
 
 # Prerequisites & Google Drive Setup
 
-Install `trackdown` (version `1.3.0` or newer is recommended for Quarto `.qmd` and `rich_text` support):
+Install the Quarto-capable version of `trackdown` (`>= 1.4.0` from GitHub, as the older CRAN `1.1.1` release predates `.qmd` support):
 
 ```r
-install.packages("trackdown")
+remotes::install_github("ClaudioZandonella/trackdown")
+library(googledrive)
 library(trackdown)
 ```
 
-The first time you run a `trackdown` command, `googledrive` will prompt you in your browser to authenticate your Google account and cache an OAuth token.
+## Avoiding the "Google hasn't verified this app" OAuth Warning
+
+Starting in `trackdown` v1.3.0, the package uses its own developer OAuth client (`trackdown.rpackage@gmail.com`) by default so it can request the Google Docs API scope required by `rich_text = TRUE`. Because that academic client has not gone through Google's commercial app verification audit, Google displays a **"Google hasn't verified this app"** warning on first login (and institutional accounts such as `@noaa.gov` should avoid authorizing unverified third-party apps).
+
+You have two ways to handle authentication:
+
+1. **Recommended for NOAA / institutional accounts (Verified Posit OAuth via `googledrive`):** Authenticate with `googledrive::drive_auth()` **first**—which uses Posit's **Google-verified Tidyverse OAuth client**—and set **`rich_text = FALSE`** in `upload_file()` / `update_file()`. Because `googledrive` already holds an active Drive token, `trackdown` reuses it directly without invoking the unverified `trackdown` OAuth app, while **`hide_code = TRUE` and `path_output` still work in full**:
+
+   ```r
+   # Uses Posit's Google-verified Tidyverse OAuth client (no unverified-app warning!)
+   googledrive::drive_auth()
+   ```
+
+2. **If you want `rich_text = TRUE` syntax highlighting:**
+   - **Personal Google account:** Click **`Go to Trackdown R Package (unsafe)`** on the warning screen to authorize your own Drive/Docs access, **or**
+   - **Custom Google Cloud OAuth app:** Create your own OAuth Desktop client in Google Cloud Console (with Google Drive API and Google Docs API enabled) and register it via `trackdown::trackdown_auth_configure(path = "path/to/client_secret.json")`.
 
 ## Choosing Between NOAA Shared Drives and Standard Google Drive Folders
 
@@ -61,6 +77,30 @@ The first time you run a `trackdown` command, `googledrive` will prompt you in y
 ---
 
 # Step-by-Step Collaborative Workflow
+
+For this example we will be using the USWC Petrale Sole report ("sar_USWC_Petrale_sole_skeleton.qmd") that is included in the `asar` package. To generate the report initially run the following code: 
+
+```r
+output <- stockplotr::convert_output(
+  file = system.file("extdata", "Report.sso", package = "asar"),
+  model = "ss3",
+  save_dir = here::here("readme_output.rda"))
+
+asar::create_template(
+  format = "pdf",
+  office = "NWFSC",
+  region = "U.S. West Coast",
+  species = "Petrale sole",
+  spp_latin = "Eopsetta jordani",
+  year = 2023,
+  authors = c("Ian G. Taylor"="NWFSC", "Vladlena Gertseva"="NWFSC", "Nick Tolimieri"="NWFSC"),
+  include_affiliation = TRUE,
+  simple_affiliation = FALSE,
+  custom_params = c("nf" = "North fleet", "sf" = "South fleet"),
+  model_results = here::here("readme_output.rda")
+)
+```
+If you have your own report, replace the quarto document name in the following code with the name of your report's quarto file. 
 
 ## 1. Render a Baseline Report Locally First
 
@@ -90,13 +130,16 @@ narrative_qmds <- all_qmds[
   !grepl("(_skeleton|tables|figures|references|load_tables)\\.qmd$", all_qmds)
 ]
 
+# Authenticate once via Posit's Google-verified Tidyverse OAuth client
+googledrive::drive_auth()
+
 # Upload each narrative section to Google Docs
 walk(narrative_qmds, function(qmd_file) {
   upload_file(
     file        = qmd_file,
     gpath       = gdrive_folder,
     hide_code   = TRUE,  # Replaces R code chunks with safe [[chunk-...]] placeholders
-    rich_text   = TRUE,  # Highlights inline R code, #sec- IDs, and @fig-/@tbl- refs
+    rich_text   = FALSE, # Keep FALSE when using googledrive::drive_auth() (avoids unverified-app prompt)
     # Attach the compiled PDF once alongside the Executive Summary for easy reference
     path_output = if (grepl("executive_summary|01_summary", qmd_file)) rendered_pdf else NULL
     # shared_drive = "Your_NOAA_Shared_Drive" # Uncomment if using a Shared Drive
@@ -162,7 +205,7 @@ walk(narrative_qmds, function(qmd_file) {
     file        = qmd_file,
     gpath       = gdrive_folder,
     hide_code   = TRUE,
-    rich_text   = TRUE,
+    rich_text   = FALSE,
     path_output = if (grepl("executive_summary|01_summary", qmd_file)) rendered_pdf else NULL
     # shared_drive = "Your_NOAA_Shared_Drive"
   )
