@@ -440,7 +440,7 @@ get_doc_order <- function() {
     legacy_tables  = c("08_tables.qmd", "05_tables.qmd", "11_tables.qmd"),
     current_tables = c("09_tables.qmd", "06_tables.qmd", "12_tables.qmd"),
     legacy_figs    = c("09_figures.qmd", "06_figures.qmd", "12_figures.qmd"),
-    current_figs   = c("08_figures.qmd", "05_figures.qmd", "11_figures.qmd", "10_figures.qmd")
+    current_figs   = c("08_figures.qmd", "05_figures.qmd", "11_figures.qmd")
   )
 }
 
@@ -504,8 +504,9 @@ migrate_legacy_docs <- function(subdir,
     ))
   }
 
-  # Fallback for standard non-legacy paths
-  existing_current <- current_docs[file.exists(fs::path(subdir, current_docs))]
+  # Fallback for standard non-legacy paths (including ISC's 10_figures.qmd)
+  candidate_docs <- if (doc_type == "figures") c(current_docs, "10_figures.qmd") else current_docs
+  existing_current <- candidate_docs[file.exists(fs::path(subdir, candidate_docs))]
   resolved_name <- if (length(existing_current) > 0) {
     existing_current[1]
   } else {
