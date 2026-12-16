@@ -31,7 +31,8 @@
 #' )
 #' }
 create_tables_doc <- function(subdir = getwd(),
-                              tables_dir = getwd()) {
+                              tables_dir = getwd(),
+                              essential_columns = NULL) {
   # NOTE: essential_columns = 1 for all tables split using export_split_tbls() in
   # the code below.
   # To customize essential_columns, the user must run export_split_tbls() manually
@@ -68,8 +69,12 @@ create_tables_doc <- function(subdir = getwd(),
       ".rda files in the 'tables' folder"
     ))
   }
-  # create list of executive summary tables
-  exec_sum_tab_list <- c("projections_table.rda", "total_catch_table.rda")
+  # create list of executive summary tables (including ISC `es_*_table.rda` files)
+  exec_sum_tab_list <- unique(c(
+    "projections_table.rda",
+    "total_catch_table.rda",
+    rda_tab_list[grepl("^es_.*_table\\.rda$", rda_tab_list)]
+  ))
   # create list of executive summary tables in the rda table list
   selected_exec_sum_tab_list <- exec_sum_tab_list[exec_sum_tab_list %in% rda_tab_list]
 
@@ -181,6 +186,20 @@ create_tables_doc <- function(subdir = getwd(),
       stringr::str_remove(tab, "_table_split.rda"),
       stringr::str_remove(tab, "_table.rda")
     )
+    tbl_prefix <- ifelse(grepl("^es_", tab_shortname), "supptbl", "tbl")
+
+    resolve_essential_cols <- function(tbl_path, default_cols = essential_columns) {
+      if (!is.null(default_cols)) return(default_cols)
+      env <- new.env(parent = emptyenv())
+      load(tbl_path, envir = env)
+      if (!is.null(env$rda$table[["_data"]])) {
+        cnames <- tolower(colnames(env$rda$table[["_data"]]))
+        if (length(cnames) >= 2 && cnames[1] %in% c("year", "yr") && cnames[2] %in% c("quarter", "season", "seas")) {
+          return(c(1, 2))
+        }
+      }
+      1
+    }
 
     # identify table orientation
     # split tables will always be extra-wide
@@ -249,7 +268,7 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
             "      everything() ~ pct(20)\n",
             "    ) \n"
           ),
-          label = glue::glue("tbl-{tab_shortname}"),
+          label = glue::glue("{tbl_prefix}-{tab_shortname}"),
           chunk_option = c(
             "echo: false",
             "warnings: false",
@@ -279,7 +298,7 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
             "    everything() ~ pct(20)\n",
             "  ) \n"
           ),
-          label = glue::glue("tbl-{tab_shortname}"),
+          label = glue::glue("{tbl_prefix}-{tab_shortname}"),
           chunk_option = c(
             "echo: false",
             "warnings: false",
@@ -330,7 +349,7 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
               " asar::gt_split(row_every_n = ", max_rows, ") |>\n",
               " gt::grp_pull(", i, ")\n"
             ),
-            label = glue::glue("tbl-{tab_shortname}", i),
+            label = glue::glue("{tbl_prefix}-{tab_shortname}", i),
             add_option = TRUE,
             chunk_option = c(
               "echo: false",
@@ -360,7 +379,7 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
         split_tables <- export_split_tbls(
           tables_dir = tables_dir,
           plot_name = tab,
-          essential_columns = 1
+          essential_columns = resolve_essential_cols(fs::path(tables_dir, "tables", tab))
         )
 
         # identify number of split tables
@@ -408,7 +427,7 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
               "    everything() ~ pct(20)\n",
               "  ) \n"
             ),
-            label = glue::glue("tbl-{tab_shortname}", i),
+            label = glue::glue("{tbl_prefix}-{tab_shortname}", i),
             add_option = TRUE,
             chunk_option = c(
               "echo: false",
@@ -443,7 +462,7 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
         split_tables <- export_split_tbls(
           tables_dir = tables_dir,
           plot_name = tab,
-          essential_columns = 1
+          essential_columns = resolve_essential_cols(fs::path(tables_dir, "tables", tab))
         )
 
         # identify number of split tables
@@ -498,7 +517,7 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
                 " asar::gt_split(row_every_n = ", max_rows, ") |>\n",
                 " gt::grp_pull(", j, ")\n"
               ),
-              label = glue::glue("tbl-{tab_shortname}", i, "-", j),
+              label = glue::glue("{tbl_prefix}-{tab_shortname}", i, "-", j),
               add_option = TRUE,
               chunk_option = c(
                 "echo: false",
@@ -612,8 +631,10 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
     placeholder_snippet <- "<!-- Multiple figures and tables designed for"
     if (any(grepl(placeholder_snippet, exec_sum, fixed = TRUE))) {
       exec_sum <- sub("<!-- Multiple figures and tables designed for.*", es_tables_doc, exec_sum)
-    } else {
+    } else if (any(grepl("## Assessment Model {#sec-assessment-model}", exec_sum, fixed = TRUE))) {
       exec_sum <- sub("## Assessment Model {#sec-assessment-model}", paste0(es_tables_doc, "## Assessment Model {#sec-assessment-model}"), exec_sum, fixed = TRUE)
+    } else if (any(grepl("## Biological Reference Points {#sec-es-brp}", exec_sum, fixed = TRUE))) {
+      exec_sum <- sub("## Biological Reference Points {#sec-es-brp}", paste0(es_tables_doc, "\n## Biological Reference Points {#sec-es-brp}"), exec_sum, fixed = TRUE)
     }
     writeLines(exec_sum, fs::path(subdir, "01_executive_summary.qmd"))
   }

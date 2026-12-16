@@ -1,0 +1,11 @@
+# Introduction {#sec-intro}
+
+<!--- Introduce the species, working group history, RFMO requests, and timeline of data preparatory and stock assessment workshops leading to the current assessment. --->
+
+## Background and Assessment Mandate {#sec-background}
+
+<!--- Summarize previous ISC benchmark/update assessments, RFMO reference-point or rebuilding requests, and the workshop schedule for the current assessment cycle. --->
+
+## Biology and Stock Structure {#sec-biology}
+
+<!--- Summarize distribution, stock structure and connectivity studies, growth, maturity, natural mortality, and any pre-assessment biological updates. --->

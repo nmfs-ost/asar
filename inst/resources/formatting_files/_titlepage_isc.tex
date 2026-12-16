@@ -1,0 +1,55 @@
+% ISC / International Stock Assessment Report Title Page Partial
+$if(titlepage-geometry)$
+\newgeometry{$for(titlepage-geometry)$$titlepage-geometry$$sep$,$endfor$}
+$endif$
+\begin{minipage}[b][\textheight][s]{\textwidth}
+
+$if(params.doc_status)$
+\begin{flushright}
+{\bfseries\large $params.doc_status$}\\
+$if(params.isc_doc_id)${\bfseries $params.isc_doc_id$}$endif$
+\end{flushright}
+$endif$
+
+\vspace{2\baselineskip}
+
+\begin{center}
+$if(params.isc_annex)$
+{\Large\bfseries $params.isc_annex$}\\[1\baselineskip]
+$endif$
+$if(params.isc_meeting)$
+{\itshape $params.isc_meeting$}\\[2\baselineskip]
+$endif$
+
+{\huge\bfseries\nohyphens{$title$}}\\[1.5\baselineskip]
+
+$if(subtitle)${\large{$subtitle$}}\\[1.5\baselineskip]$endif$
+
+$if(cover)$
+\vspace{1\baselineskip}
+$endif$
+
+\vspace{1.5\baselineskip}
+
+$if(by-author)$
+$for(by-author)$
+{\Large\bfseries $by-author.name.literal$}$for(by-author.affiliations)$$if(it.name)${\textsuperscript{$it.number$}}$endif$$sep$\textsuperscript{,}$endfor$$sep$, $endfor$
+$endif$
+
+\vspace{1.5\baselineskip}
+
+$for(by-affiliation)$
+$if(it.name)$
+{\normalsize $it.number$.~$it.name$$if(it.city)$, $it.city$$endif$$if(it.postal-code)$ $it.postal-code$$endif$}\par
+$endif$
+$endfor$
+
+\vfill
+
+{\Large\bfseries $date$}
+\end{center}
+
+\end{minipage}
+$if(titlepage-geometry)$
+\restoregeometry
+$endif$

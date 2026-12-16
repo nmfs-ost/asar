@@ -25,7 +25,7 @@ format_quarto <- function(format = "pdf",
       "  ", "  ", "  ", "- 'support_files/_titlepage.tex'", "\n",
       "  ", "  ", "include-in-header:", "\n",
       "  ", "  ", "  ", "- 'support_files/in-header.tex'", "\n",
-      if (tolower(type) == "pfmc") {
+      if (tolower(type) %in% c("pfmc", "isc")) {
         paste0("  ", "  ", "  ", "- 'support_files/pfmc.tex' \n")
       },
       # "  ", "  ", "include-after-body:", "\n",

@@ -588,3 +588,44 @@ test_that("Basic report renders", {
   # erase temporary testing files
   unlink(fs::path(getwd(), "report"), recursive = T)
 })
+
+test_that("create_template() supports ISC international template (type = 'isc')", {
+  path <- getwd()
+  on.exit(unlink(fs::path(path, "report"), recursive = TRUE), add = TRUE)
+
+  create_template(
+    type = "isc",
+    format = "pdf",
+    office = "PIFSC",
+    region = "Western and Central North Pacific Ocean",
+    species = "Striped Marlin",
+    spp_latin = "Kajikia audax",
+    year = 2023,
+    authors = "ISC Billfish Working Group",
+    bib_file = FALSE
+  ) |>
+    suppressWarnings() |>
+    suppressMessages()
+
+  report_dir <- fs::path(path, "report")
+  report_files <- list.files(report_dir)
+  skeleton_path <- fs::path(report_dir, "isc_WACNPO_Striped_Marlin_skeleton.qmd")
+
+  expect_true(file.exists(skeleton_path))
+  expect_true("00_abstract.qmd" %in% report_files)
+  expect_true("01_executive_summary.qmd" %in% report_files)
+  expect_true("09_tables.qmd" %in% report_files)
+  expect_true("10_figures.qmd" %in% report_files)
+  expect_true("preamble_isc.R" %in% report_files)
+
+  skeleton_lines <- readLines(skeleton_path, warn = FALSE)
+  # Disclaimer omitted by default for ISC reports
+  expect_false(any(grepl("## Disclaimer", skeleton_lines, fixed = TRUE)))
+  # Custom S-table and S-figure cross-references present
+  expect_true(any(grepl("reference-prefix: Table S", skeleton_lines, fixed = TRUE)))
+  expect_true(any(grepl("reference-prefix: Figure S", skeleton_lines, fixed = TRUE)))
+  # Tables precede Figures in ISC skeleton
+  tbl_idx <- grep("09_tables.qmd", skeleton_lines, fixed = TRUE)
+  fig_idx <- grep("10_figures.qmd", skeleton_lines, fixed = TRUE)
+  expect_lt(tbl_idx, fig_idx)
+})

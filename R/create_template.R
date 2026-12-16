@@ -16,7 +16,7 @@
 #'
 #' Default: "sar" (a NOAA standard "Stock Assessment Report")
 #'
-#' Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation)
+#' Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation), "isc" (International Scientific Committee)
 #'
 #' @param office String. Regional Fisheries Science Center producing the report.
 #'
@@ -262,6 +262,7 @@ create_template <- function(
   new_section = NULL,
   section_location = NULL,
   custom_params = NULL,
+  include_disclaimer = NULL,
   rerender_skeleton = lifecycle::deprecated(),
   param_names = lifecycle::deprecated(),
   param_values = lifecycle::deprecated(),
@@ -314,11 +315,13 @@ create_template <- function(
     "Northeast Management Track" = "nemt",
     "Pacific Fishery Management Council" = "pfmc",
     "Stock Assessment and Fishery Evaluation" = "safe",
+    "International Scientific Committee" = "isc",
     "Stock Assessment Report" = "skeleton",
     "sar" = "skeleton",
     "pfmc" = "pfmc",
     "nemt" = "nemt",
     "safe" = "safe",
+    "isc" = "isc",
     "skeleton" = "skeleton"
   )
 
@@ -327,16 +330,21 @@ create_template <- function(
   } else if (isTRUE(interactive) || (is.function(interactive) && interactive())) {
     selection <- utils::menu(
       title = "Unrecognized template type. Please select an option below: ",
-      choices = c("Default", "Pacific Fisheries Management Council", "Northeast Management Track", "SAFE")
+      choices = c("Default", "Pacific Fisheries Management Council", "Northeast Management Track", "SAFE", "International Scientific Committee (ISC)")
     )
     type <- switch(as.character(selection),
       "2" = "pfmc",
       "3" = "nemt",
       "4" = "safe",
+      "5" = "isc",
       "skeleton"
     )
   } else {
     type <- "skeleton"
+  }
+
+  if (is.null(include_disclaimer)) {
+    include_disclaimer <- tolower(type) != "isc"
   }
 
   if (!is.null(office) & length(office) == 1) {
@@ -526,20 +534,21 @@ create_template <- function(
       # copy before-body tex
       file.copy(before_body_file, supdir, overwrite = FALSE) |> suppressWarnings()
       # customize titlepage tex
-      create_titlepage_tex(office = office, subdir = supdir, species = species)
+      create_titlepage_tex(office = office, subdir = supdir, species = species, type = type)
       # customize in-header tex
-      create_inheader_tex(species = species, year = year, subdir = supdir, bib_file = bib_file)
+      create_inheader_tex(species = species, year = year, subdir = supdir, bib_file = bib_file, type = type)
       # Copy species image from package
       file.copy(spp_image, supdir, overwrite = FALSE) |> suppressWarnings()
-      # Copy us doc logo
-      file.copy(system.file("resources", "us_doc_logo.png", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
+      # Copy us doc logo (domestic templates)
+      if (tolower(type) != "isc") {
+        file.copy(system.file("resources", "us_doc_logo.png", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
+      }
       # Copy glossary
       file.copy(system.file("glossary", "report_glossary.tex", package = "asar"), subdir, overwrite = FALSE) |> suppressWarnings()
       # Copy html format file if applicable
       if (tolower(format) == "html") file.copy(system.file("resources", "formatting_files", "theme.scss", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
-      # Copy over glossary and associated tex file
-      if (tolower(type) == "pfmc") {
-        # file.copy(system.file("resources", "formatting_files", "sa4ss_glossaries.tex", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
+      # Copy over landscape tex file for pfmc and isc
+      if (tolower(type) %in% c("pfmc", "isc")) {
         file.copy(system.file("resources", "formatting_files", "pfmc.tex", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
       }
       # copy csl file
@@ -584,13 +593,15 @@ create_template <- function(
         # copy before-body tex
         file.copy(before_body_file, supdir, overwrite = FALSE) |> suppressWarnings()
         # customize titlepage tex
-        create_titlepage_tex(office = office, subdir = supdir, species = species)
+        create_titlepage_tex(office = office, subdir = supdir, species = species, type = type)
         # customize in-header tex
-        create_inheader_tex(species = species, year = year, subdir = supdir, bib_file = bib_file)
+        create_inheader_tex(species = species, year = year, subdir = supdir, bib_file = bib_file, type = type)
         # Copy species image from package
         file.copy(spp_image, supdir, overwrite = FALSE) |> suppressWarnings()
-        # Copy us doc logo
-        file.copy(system.file("resources", "us_doc_logo.png", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
+        # Copy us doc logo (domestic templates)
+        if (tolower(type) != "isc") {
+          file.copy(system.file("resources", "us_doc_logo.png", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
+        }
         # Copy glossary
         file.copy(system.file("glossary", "report_glossary.tex", package = "asar"), subdir, overwrite = FALSE) |> suppressWarnings()
         # Copy html format file if applicable
@@ -620,6 +631,7 @@ create_template <- function(
     figures_doc_name <- switch(type,
       "nemt" = "05_figures.qmd",
       "safe" = "11_figures.qmd",
+      "isc" = "10_figures.qmd",
       "08_figures.qmd"
     )
 
@@ -662,9 +674,9 @@ create_template <- function(
     # Authors and affiliations
     # Parameters to add authorship to YAML
     author_list <- add_authors(
-      # prev_skeleton = ifelse(rerender_skeleton, prev_skeleton, NULL),
-      authors = authors, # need to put this in case there is a rerender otherwise it would not use the correct argument
-      rerender_skeleton = FALSE
+      authors = authors,
+      rerender_skeleton = FALSE,
+      type = type
     )
 
     # Parameters
@@ -758,6 +770,13 @@ create_template <- function(
       subdir,
       overwrite = TRUE
     ) |> suppressWarnings()
+    if (tolower(type) == "isc") {
+      file.copy(
+        system.file("resources", "preamble_isc.R", package = "asar"),
+        subdir,
+        overwrite = TRUE
+      ) |> suppressWarnings()
+    }
 
     preamble <- add_chunk(
       paste0(
@@ -768,6 +787,7 @@ create_template <- function(
         "  ", "dplyr::mutate(estimate = as.numeric(estimate), \n",
         "  ", "  ", "uncertainty = as.numeric(uncertainty)) \n",
         "source(\"preamble.R\") \n",
+        if (tolower(type) == "isc") "source(\"preamble_isc.R\") \n" else "",
         "# Available quantities\n",
         "start_year\n",
         "end_year\n",
@@ -791,15 +811,28 @@ create_template <- function(
     )
 
     ##### Disclaimer ----
-    disclaimer <- "{{< pagebreak >}}\n\n## Disclaimer {.unnumbered .unlisted}\n\nThese materials do not constitute a formal publication and are for information only. They are in a pre-review, pre-decisional state and should not be formally cited or reproduced. They are to be considered provisional and do not represent any determination or policy of NOAA or the Department of Commerce.\n"
+    disclaimer <- if (isTRUE(include_disclaimer)) {
+      "{{< pagebreak >}}\n\n## Disclaimer {.unnumbered .unlisted}\n\nThese materials do not constitute a formal publication and are for information only. They are in a pre-review, pre-decisional state and should not be formally cited or reproduced. They are to be considered provisional and do not represent any determination or policy of NOAA or the Department of Commerce.\n"
+    } else {
+      ""
+    }
 
     ##### Citation ----
-    # Add page for citation of assessment report
+    # Add citation (front matter for domestic SARs; appended after Acknowledgments for ISC)
     citation <- create_citation(
       authors = authors,
       title = title,
-      year = year
+      year = year,
+      type = type
     )
+    if (tolower(type) == "isc" && file.exists(fs::path(subdir, "06_acknowledgments.qmd"))) {
+      ack_path <- fs::path(subdir, "06_acknowledgments.qmd")
+      ack_lines <- readLines(ack_path, warn = FALSE)
+      if (!any(grepl("\\{#sec-citation", ack_lines))) {
+        writeLines(c(ack_lines, citation), ack_path)
+      }
+      citation <- ""
+    }
     cli::cli_alert_success("Added report citation.")
 
     ##### Create report outline ----

@@ -1,0 +1,37 @@
+# Executive Summary {#sec-exec-sum}
+
+<!--- The ISC Executive Summary is designed to stand alone for inclusion in the ISC Plenary Report while also serving as the opening summary of the Stock Assessment Report Annex. Tables and figures in this section use S-prefixed numbering (Table S1.., Figure S1..). --->
+
+## Stock Identification and Distribution {#sec-es-stock-id}
+
+<!--- Define the spatial stock boundaries, RFMO convention area(s) (e.g., WCPFC, IATTC), and mixing assumptions used in the assessment. --->
+
+## Catches {#sec-es-catches}
+
+<!--- Summarize historical and recent catch trends by member nation, fleet/gear type, and RFMO area (referencing Figure S1). --->
+
+## Data and Assessment {#sec-es-data-assmt}
+
+<!--- Summarize catch, standardized CPUE abundance indices, size composition data, updated life-history parameters, modeling platform, likelihood framework, and sensitivity axes. --->
+
+## Status of Stock {#sec-es-status}
+
+<!--- Summarize biomass, spawning stock biomass (SSB), fishing mortality (F), and recruitment trajectories (Table S1, Figure S2), and evaluate current stock status relative to established reference points (Figure S3 Majuro/Kobe plot and Figure S6 sensitivity status plot). --->
+
+<!-- Multiple figures and tables designed for the executive summary can be automatically inserted below via create_tables_doc() and create_figures_doc() when saved with an `es_` prefix. -->
+
+## Biological Reference Points {#sec-es-brp}
+
+<!--- Report biological reference points (e.g., WCPFC dynamic B0 reference points such as 20%SSB_{F=0} and/or MSY-based reference points, equilibrium yield, and SPR) alongside recent multi-year averages (Table S2). --->
+
+## Projections {#sec-es-projections}
+
+<!--- Summarize deterministic or stochastic stock projection scenarios across harvest levels (constant F and/or constant catch) and recruitment hypotheses, highlighting projected SSB, catch, and target recovery probabilities (Tables S3-S4, Figures S4-S5). --->
+
+## Conservation Information {#sec-es-conservation}
+
+<!--- Summarize key analytical uncertainties and provide clear scientific conservation and harvest advice for RFMO consideration. --->
+
+## Special Comments {#sec-es-special-comments}
+
+<!--- Highlight major unresolved data or modeling uncertainties and priority research initiatives (e.g., biological sampling, spatial structure, sex-specific composition data). --->

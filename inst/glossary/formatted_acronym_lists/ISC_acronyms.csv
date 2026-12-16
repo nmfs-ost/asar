@@ -1,0 +1,32 @@
+All,Acronym,Meaning,Definition
+ALBWG Albacore Working Group,ALBWG,Albacore Working Group,ISC working group responsible for North Pacific albacore stock assessments
+ASPM Age-Structured Production Model,ASPM,Age-Structured Production Model,Diagnostic model fixing selectivity and recruitment to evaluate production function signal
+BILLWG Billfish Working Group,BILLWG,Billfish Working Group,ISC working group responsible for North Pacific billfish and swordfish stock assessments
+BUM Pacific Blue Marlin,BUM,Pacific Blue Marlin,Makaira nigricans
+CMM Conservation and Management Measure,CMM,Conservation and Management Measure,Binding or non-binding management measure adopted by an RFMO
+CPUE Catch-Per-Unit-Effort,CPUE,Catch-Per-Unit-Effort,Relative abundance index standardized from fishery catch and effort records
+DWLL Distant-Water Longline,DWLL,Distant-Water Longline,High-seas longline fleet operating beyond coastal EEZ waters
+EFL Eye-Fork Length,EFL,Eye-Fork Length,Standard billfish length measurement from posterior margin of orbit to fork of caudal fin
+EPO Eastern Pacific Ocean,EPO,Eastern Pacific Ocean,Waters of the Pacific Ocean east of 150 degrees W within the IATTC Convention Area
+IATTC Inter-American Tropical Tuna Commission,IATTC,Inter-American Tropical Tuna Commission,Regional Fisheries Management Organization for the Eastern Pacific Ocean
+IBBS International Billfish Biological Sampling,IBBS,International Billfish Biological Sampling,Collaborative multi-national biological sampling program for Pacific billfish
+ISC International Scientific Committee for Tuna and Tuna-Like Species in the North Pacific Ocean,ISC,International Scientific Committee for Tuna and Tuna-Like Species in the North Pacific Ocean,International scientific body providing stock assessments and advice for North Pacific highly migratory species
+LJFL Lower-Jaw Fork Length,LJFL,Lower-Jaw Fork Length,Length measurement from tip of lower jaw to fork of caudal fin
+MASE Mean Absolute Scaled Error,MASE,Mean Absolute Scaled Error,Hindcast cross-validation metric measuring one-step-ahead prediction skill relative to a random walk
+MLS Striped Marlin,MLS,Striped Marlin,Kajikia audax
+MVLN Multivariate Log-Normal,MVLN,Multivariate Log-Normal,Delta-Multivariate Log-Normal approximation for stock status and projection uncertainty
+NRIFSF National Research Institute of Far Seas Fisheries,NRIFSF,National Research Institute of Far Seas Fisheries,Fisheries Research and Education Agency of Japan
+PBFWG Pacific Bluefin Tuna Working Group,PBFWG,Pacific Bluefin Tuna Working Group,ISC working group responsible for Pacific bluefin tuna assessments
+RFMO Regional Fisheries Management Organization,RFMO,Regional Fisheries Management Organization,International organization managing shared or highly migratory fish stocks
+RMSE Root-Mean-Square Error,RMSE,Root-Mean-Square Error,Goodness-of-fit residual diagnostic for abundance indices and compositions
+SFA Sailfish,SFA,Sailfish,Istiophorus platypterus
+SHARKWG Shark Working Group,SHARKWG,Shark Working Group,ISC working group responsible for North Pacific pelagic shark assessments
+SPR Spawning Potential Ratio,SPR,Spawning Potential Ratio,Equilibrium spawning output per recruit at a given fishing mortality relative to unfished conditions
+SS3 Stock Synthesis,SS3,Stock Synthesis,Integrated age- and size-structured statistical stock assessment framework
+SSB Spawning Stock Biomass,SSB,Spawning Stock Biomass,Total mature female (or combined-sex) spawning biomass
+SSP Shortbill Spearfish,SSP,Shortbill Spearfish,Tetrapturus angustirostris
+STLL Small-Scale Tuna Longline,STLL,Small-Scale Tuna Longline,Offshore/coastal small-scale longline fishery
+SWO Swordfish,SWO,Swordfish,Xiphias gladius
+SWPO Southwest Pacific Ocean,SWPO,Southwest Pacific Ocean,Waters of the Pacific Ocean south of the equator and west of 150 degrees W
+WCNPO Western and Central North Pacific Ocean,WCNPO,Western and Central North Pacific Ocean,Waters of the North Pacific Ocean west of 150 degrees W within the WCPFC Convention Area
+WCPFC Western and Central Pacific Fisheries Commission,WCPFC,Western and Central Pacific Fisheries Commission,Regional Fisheries Management Organization for the Western and Central Pacific Ocean

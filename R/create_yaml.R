@@ -278,7 +278,25 @@ create_yaml <- function(
         type = type
       ),
       # Add in output file name (Rendered name of pdf)
-      "output-file: '", stringr::str_replace_all(species, " ", "_"), ifelse(is.null(species), "SAR_", "_SAR_"), year, "'", " \n"
+      "output-file: '", stringr::str_replace_all(species, " ", "_"), ifelse(is.null(species), "SAR_", "_SAR_"), year, "'", " \n",
+      if (!is.null(type) && tolower(type) == "isc") {
+        paste0(
+          "crossref:\n",
+          "  custom:\n",
+          "    - kind: float\n",
+          "      key: supptbl\n",
+          "      latex-env: supptbl\n",
+          "      reference-prefix: Table S\n",
+          "      space-before-numbering: false\n",
+          "      latex-list-of-description: Executive Summary Table\n",
+          "    - kind: float\n",
+          "      key: suppfig\n",
+          "      latex-env: suppfig\n",
+          "      reference-prefix: Figure S\n",
+          "      space-before-numbering: false\n",
+          "      latex-list-of-description: Executive Summary Figure\n"
+        )
+      }
     )
 
     # Add lua filters for compliance
@@ -293,9 +311,10 @@ create_yaml <- function(
     # Parameters
     # office, region, and species are default parameters
     if (parameters) {
+      office_val <- ifelse(is.null(office) || office == "", "", paste0("\\gls{", tolower(office), "}"))
       yaml <- paste0(
         yaml, "params:", "\n",
-        "  ", " ", "office: ", "'\\gls{", tolower(office), "}'", "\n",
+        "  ", " ", "office: ", "'", office_val, "'", "\n",
         "  ", " ", "species: ", "'", species, "'", "\n",
         "  ", " ", "spp_latin: ", "'", spp_latin, "'", "\n",
         "  ", " ", "region: ", "'", region, "'", "\n"

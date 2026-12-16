@@ -133,3 +133,18 @@ test_that("general report given accurate title", {
   )
   expect_equal(title_ex, "Stock Assessment Report for the bluefin tuna Stock in 2024")
 })
+
+test_that("ISC international report given accurate title", {
+  title_isc <- create_title(
+    type = "isc",
+    office = "PIFSC",
+    species = "Striped Marlin",
+    spp_latin = "Kajikia audax",
+    region = "Western and Central North Pacific Ocean",
+    year = 2020
+  )
+  expect_equal(
+    title_isc,
+    "Stock Assessment Report for Striped Marlin (Kajikia audax) in the Western and Central North Pacific Ocean through 2020"
+  )
+})

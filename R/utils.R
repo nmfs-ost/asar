@@ -440,7 +440,7 @@ get_doc_order <- function() {
     legacy_tables  = c("08_tables.qmd", "05_tables.qmd", "11_tables.qmd"),
     current_tables = c("09_tables.qmd", "06_tables.qmd", "12_tables.qmd"),
     legacy_figs    = c("09_figures.qmd", "06_figures.qmd", "12_figures.qmd"),
-    current_figs   = c("08_figures.qmd", "05_figures.qmd", "11_figures.qmd")
+    current_figs   = c("08_figures.qmd", "05_figures.qmd", "11_figures.qmd", "10_figures.qmd")
   )
 }
 

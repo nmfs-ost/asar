@@ -1,0 +1,43 @@
+# Results {#sec-results}
+
+## Base Case Model {#sec-base-case}
+
+<!--- Introduce the agreed base-case model and high-level summary outputs. --->
+
+## Model Convergence {#sec-convergence}
+
+<!--- Report parameter bound checks, maximum gradient component, positive-definite Hessian verification, and randomized jitter results. --->
+
+## Bridging Analysis {#sec-res-bridging}
+
+<!--- Summarize how each sequential bridge step from the previous base-case model influenced estimated biomass, spawning biomass, fishing mortality, and model fit. --->
+
+## Model Diagnostics {#sec-diag-results}
+
+### Likelihood Profile on Virgin Recruitment {#sec-res-r0}
+
+<!--- Interpret total, component, and fleet-specific log(R0) likelihood profiles and data conflicts. --->
+
+### Goodness-of-Fit to Abundance Indices {#sec-res-cpue-fit}
+
+<!--- Summarize observed vs. expected CPUE fits and index RMSE results. --->
+
+### Residuals Analysis of Size Composition Data {#sec-res-size-fit}
+
+<!--- Summarize Francis mean-length fits, quarterly/annual Pearson residual patterns, and aggregated length-mode fits. --->
+
+### Runs Test {#sec-res-runs}
+
+<!--- Report which CPUE and size-composition series passed or failed the runs test and 3-sigma limits. --->
+
+### Retrospective Analysis {#sec-res-retro}
+
+<!--- Report retrospective SSB and F trajectories and Mohn's rho values relative to acceptable bounds. --->
+
+### Prediction Skill {#sec-res-hindcast}
+
+<!--- Report hindcast cross-validation plots and MASE scores across terminal-period CPUE and composition series. --->
+
+### Age-Structured Production Model {#sec-res-aspm}
+
+<!--- Compare ASPM vs. integrated base-case SSB trajectories and interpret recruitment vs. production-driven dynamics. --->

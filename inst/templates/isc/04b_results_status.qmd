@@ -1,0 +1,19 @@
+## Stock Assessment Results {#sec-assmt-results}
+
+<!--- Describe historical and recent trajectories of total/summary biomass, female spawning stock biomass (SSB), recruitment, and instantaneous fishing mortality (F). --->
+
+## Biological Reference Points {#sec-brp-results}
+
+<!--- Report point estimates and uncertainty for dynamic B0 reference points (e.g., 20%SSB_{F=0}, F_{20%SSB(F=0)}) and/or MSY-based reference points, equilibrium yield, and SPR. --->
+
+## Stock Status {#sec-stock-status}
+
+<!--- Evaluate recent multi-year average SSB and F relative to reference points using Majuro or Kobe phase plots and probabilistic status statements. --->
+
+## Sensitivity Analyses {#sec-res-sens}
+
+<!--- Compare SSB and F trajectories and terminal-year Majuro/Kobe status points across all sensitivity runs relative to the base-case model. --->
+
+## Stock Projections {#sec-res-proj}
+
+<!--- Summarize projected SSB and catch trajectories and probabilities/years of achieving target reference points across harvest and recruitment scenarios. --->

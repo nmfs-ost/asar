@@ -1,0 +1,21 @@
+# Materials and Methods {#sec-methods}
+
+## Spatial and Temporal Stratification {#sec-stratification}
+
+<!--- Define geographic stock boundaries, fleet-as-areas stratification (if applicable), assessment start/end years, and seasonal/quarterly model time steps. --->
+
+## Definition of Fisheries {#sec-fishery-defs}
+
+<!--- Describe all fisheries/fleets defined by country, gear type, spatial area, and time period, referencing the fleet summary table. --->
+
+## Catch {#sec-catch}
+
+<!--- Describe fishery-specific catch time series, reporting units (biomass vs. numbers of fish), national vs. RFMO data sources, and historical catch uncertainties. --->
+
+## Abundance Indices {#sec-indices}
+
+<!--- Describe standardized CPUE indices provided by member nations, standardization methods, conflicts identified during diagnostics, and rationale for index inclusion/exclusion. --->
+
+## Size Composition Data {#sec-size-comp}
+
+<!--- Describe length/weight frequency compilation (e.g., eye-fork length or lower-jaw fork length bins, seasonal resolution, sample size filtering) and fleet size distributions. --->

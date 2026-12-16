@@ -19,8 +19,28 @@
 create_citation <- function(
   authors = NULL,
   title = "[TITLE]",
-  year = format(as.POSIXct(Sys.Date(), format = "%YYYY-%mm-%dd"), "%Y")
+  year = format(as.POSIXct(Sys.Date(), format = "%YYYY-%mm-%dd"), "%Y"),
+  type = "sar"
 ) {
+  if (!is.null(type) && tolower(type) == "isc") {
+    isc_author <- if (!is.null(authors) && length(authors) > 0) {
+      if (!is.null(names(authors)) && all(nzchar(names(authors)))) {
+        paste(names(authors), collapse = ", ")
+      } else {
+        paste(authors, collapse = ", ")
+      }
+    } else {
+      "International Scientific Committee for Tuna and Tuna-Like Species in the North Pacific Ocean [ISC]"
+    }
+
+    citation <- paste0(
+      "\n# Citation {#sec-citation .unnumbered}\n\n",
+      "Please cite this document as:\n\n",
+      isc_author, ". (", year, "). ", title, ". ",
+      "Report of the Plenary Session of the International Scientific Committee for Tuna and Tuna-Like Species in the North Pacific Ocean, [ANNEX XX].\n"
+    )
+    return(citation)
+  }
   # Based on the following bib entry
   # @techreport{bredeck_2026,
   #   type           = {stockassessment}, % CSL maps 'type' in bibtex to 'genre'

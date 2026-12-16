@@ -1,0 +1,23 @@
+# Assessment Challenges {#sec-challenges}
+
+<!--- Discuss key sources of structural, biological, and data uncertainty affecting the assessment and priorities for future improvements. --->
+
+## Stock Structure {#sec-chal-stock-structure}
+
+<!--- Discuss genetic, tagging, and spatial CPUE/composition evidence regarding stock boundaries and inter-basin mixing. --->
+
+## Historical Catch Uncertainty {#sec-chal-catch}
+
+<!--- Discuss historical catch reconstruction uncertainties (e.g., early driftnet or unreported catches, catch-in-numbers vs. weight conversions). --->
+
+## Life History Parameters {#sec-chal-life-history}
+
+<!--- Discuss growth, maturity, longevity, sex-ratio, and natural mortality uncertainties and ongoing biological sampling programs. --->
+
+## Initial Equilibrium Conditions {#sec-chal-init-cond}
+
+<!--- Discuss sensitivity to initial F / equilibrium catch estimation and early-period size or index data availability. --->
+
+## Recruitment and ASPM Diagnostic {#sec-chal-aspm}
+
+<!--- Discuss recruitment regime shifts, juvenile exploitation, and interpretation of ASPM vs. integrated model trajectories. --->

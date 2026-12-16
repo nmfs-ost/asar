@@ -27,8 +27,12 @@ create_figures_doc <- function(subdir = getwd(),
 
   # create sublist of only rda figure files
   rda_fig_list <- file_list[grepl("_figure.rda", file_list)]
-  # create list of executive summary figures
-  exec_sum_fig_list <- c("biomass_figure.rda", "fishing_mortality_figure.rda")
+  # create list of executive summary figures (including ISC `es_*_figure.rda` files)
+  exec_sum_fig_list <- unique(c(
+    "biomass_figure.rda",
+    "fishing_mortality_figure.rda",
+    rda_fig_list[grepl("^es_.*_figure\\.rda$", rda_fig_list)]
+  ))
   # create list of executive summary figures in the rda figure list
   selected_exec_sum_fig_list <- exec_sum_fig_list[exec_sum_fig_list %in% rda_fig_list]
 
@@ -127,6 +131,7 @@ create_figures_doc <- function(subdir = getwd(),
   create_fig_chunks <- function(fig = NA,
                                 figures_dir = getwd()) {
     fig_shortname <- stringr::str_remove(fig, "_figure.rda")
+    fig_prefix <- ifelse(grepl("^es_", fig_shortname), "suppfig", "fig")
 
     ## import plot, caption, alt text
     figures_doc_plot_setup1 <- paste0(
@@ -152,7 +157,7 @@ rm(rda)\n
     figures_doc_plot_setup2 <- paste0(
       add_chunk(
         paste0(fig_shortname, "_plot"),
-        label = glue::glue("fig-{fig_shortname}"),
+        label = glue::glue("{fig_prefix}-{fig_shortname}"),
         chunk_option = c(
           "echo: false",
           "warning: false",
@@ -316,8 +321,10 @@ rm(rda)\n
     placeholder_snippet <- "<!-- Multiple figures and tables designed for"
     if (any(grepl(placeholder_snippet, exec_sum, fixed = TRUE))) {
       exec_sum <- sub("<!-- Multiple figures and tables designed for.*", es_figures_doc, exec_sum)
-    } else {
+    } else if (any(grepl("## Assessment Model {#sec-assessment-model}", exec_sum, fixed = TRUE))) {
       exec_sum <- sub("## Assessment Model {#sec-assessment-model}", paste0(es_figures_doc, "## Assessment Model {#sec-assessment-model}"), exec_sum, fixed = TRUE)
+    } else if (any(grepl("## Biological Reference Points {#sec-es-brp}", exec_sum, fixed = TRUE))) {
+      exec_sum <- sub("## Biological Reference Points {#sec-es-brp}", paste0(es_figures_doc, "\n## Biological Reference Points {#sec-es-brp}"), exec_sum, fixed = TRUE)
     }
     writeLines(exec_sum, fs::path(subdir, "01_executive_summary.qmd"))
   }

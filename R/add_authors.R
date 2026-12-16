@@ -22,9 +22,14 @@
 add_authors <- function(
   authors,
   rerender_skeleton = FALSE,
-  prev_skeleton = NULL
+  prev_skeleton = NULL,
+  type = "sar"
 ) {
-  # TODO: convert error message into a warning and update workflow so that a missing affiliation ultimately yields a blank affiliation in the skeleton, as in `authors = NULL`. This will affect create_citation() and create_template() too.
+  # Support corporate / working-group authorship (e.g., "ISC Billfish Working Group") for ISC reports
+  if (!is.null(authors) && tolower(type) == "isc" && is.null(names(authors))) {
+    authors <- stats::setNames(rep("", length(authors)), authors)
+  }
+
   # Set author into proper format - will get overwritten later if rerender = T
   author_names <- names(authors)
 
@@ -115,15 +120,28 @@ add_authors <- function(
       aff <- affil |>
         dplyr::filter(affiliation == auth$office)
       if (is.na(auth$office) | auth$office == "") {
-        author_list[[i]] <- paste(
-          "  ", "- name: ", "'", auth$name, "'", "\n",
-          "  ", "  ", "affiliations:", "\n",
-          "  ", "  ", "  ", "- name: '[organization]'", "\n", # "NOAA Fisheries ",
-          "  ", "  ", "  ", "  ", "address: '[address]'", "\n",
-          "  ", "  ", "  ", "  ", "city: '[city]'", "\n",
-          "  ", "  ", "  ", "  ", "state: '[state]'", "\n",
-          "  ", "  ", "  ", "  ", "postal-code: '[postal code]'", "\n",
-          sep = ""
+        if (tolower(type) == "isc") {
+          author_list[[i]] <- paste0(
+            "  - name: '", auth$name, "'\n"
+          )
+        } else {
+          author_list[[i]] <- paste(
+            "  ", "- name: ", "'", auth$name, "'", "\n",
+            "  ", "  ", "affiliations:", "\n",
+            "  ", "  ", "  ", "- name: '[organization]'", "\n", # "NOAA Fisheries ",
+            "  ", "  ", "  ", "  ", "address: '[address]'", "\n",
+            "  ", "  ", "  ", "  ", "city: '[city]'", "\n",
+            "  ", "  ", "  ", "  ", "state: '[state]'", "\n",
+            "  ", "  ", "  ", "  ", "postal-code: '[postal code]'", "\n",
+            sep = ""
+          )
+        }
+      } else if (nrow(aff) == 0) {
+        # Custom international or external organization string not in asar::affiliation_info
+        author_list[[i]] <- paste0(
+          "  - name: '", auth$name, "'\n",
+          "    affiliations:\n",
+          "      - name: '", auth$office, "'\n"
         )
       } else {
         author_list[[i]] <- paste(

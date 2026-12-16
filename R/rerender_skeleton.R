@@ -42,7 +42,8 @@ rerender_skeleton <- function(
   type = "sar",
   spp_image = NULL,
   format = "pdf",
-  authors = NULL
+  authors = NULL,
+  include_disclaimer = NULL
 ) {
   # Add in report to file_dir
   if (!grepl("report", file_dir)) file_dir <- file.path(file_dir, "report")
@@ -106,6 +107,9 @@ rerender_skeleton <- function(
   )
   # make sure type is changed to skeleton
   if (type == "sar") type <- "skeleton"
+  if (is.null(include_disclaimer)) {
+    include_disclaimer <- tolower(type) != "isc"
+  }
 
   # extract previous format
   prev_format <- stringr::str_extract(
@@ -166,7 +170,7 @@ rerender_skeleton <- function(
     if (!is.null(species)) file.copy(spp_image, supdir, overwrite = FALSE) |> suppressWarnings()
   }
   # customize in-header tex -- always run to update year
-  if (tolower(format) == "pdf") create_inheader_tex(species = species, year = year, subdir = supdir)
+  if (tolower(format) == "pdf") create_inheader_tex(species = species, year = year, subdir = supdir, type = type)
 
   #### Figs and tabs docs ----
   # extract name for tables.qmd from report folder
@@ -225,7 +229,8 @@ rerender_skeleton <- function(
   author_list <- add_authors(
     prev_skeleton = prev_skeleton,
     authors = authors, # need to put this in case there is a rerender otherwise it would not use the correct argument
-    rerender_skeleton = TRUE
+    rerender_skeleton = TRUE,
+    type = type
   )
 
   #### Parameters for yaml ----
@@ -415,22 +420,28 @@ rerender_skeleton <- function(
   }
 
   #### disclaimer ----
-  disclaimer <- "{{< pagebreak >}}\n\n## Disclaimer {.unnumbered .unlisted}\n\nThese materials do not constitute a formal publication and are for information only. They are in a pre-review, pre-decisional state and should not be formally cited or reproduced. They are to be considered provisional and do not represent any determination or policy of NOAA or the Department of Commerce.\n"
+  disclaimer <- if (isTRUE(include_disclaimer)) {
+    "{{< pagebreak >}}\n\n## Disclaimer {.unnumbered .unlisted}\n\nThese materials do not constitute a formal publication and are for information only. They are in a pre-review, pre-decisional state and should not be formally cited or reproduced. They are to be considered provisional and do not represent any determination or policy of NOAA or the Department of Commerce.\n"
+  } else {
+    ""
+  }
 
   #### citation ----
-  if (title != "[TITLE]" | !is.null(species) | !is.null(year) | !is.null(authors)) {
+  if (tolower(type) == "isc") {
+    citation <- ""
+  } else if (title != "[TITLE]" | !is.null(species) | !is.null(year) | !is.null(authors)) {
     citation_line <- grep("Please cite this publication as:", prev_skeleton) + 2
-    # citation <- glue::glue("{{< pagebreak >}} \n\n Please cite this publication as: \n\n {prev_skeleton[citation_line]}\n\n")
-    # create the updated citation
     citation <- create_citation(
       authors = authors,
       title = title,
-      year = year
+      year = year,
+      type = type
     )
   } else {
     author <- grep("  - name: ", prev_skeleton)
     citation <- create_citation(
-      authors = authors
+      authors = authors,
+      type = type
     )
     cli::cli_alert_success("Added report citation.")
   }
@@ -503,7 +514,7 @@ rerender_skeleton <- function(
 
   figure_position <- which(files_to_copy == figure_name)
   table_position <- which(files_to_copy == table_name)
-  if (length(figure_position) == 1 && length(table_position) == 1 && figure_position > table_position) {
+  if (tolower(type) != "isc" && length(figure_position) == 1 && length(table_position) == 1 && figure_position > table_position) {
     files_to_copy <- files_to_copy[files_to_copy != figure_name]
     table_position <- which(files_to_copy == table_name)
     files_to_copy <- append(
@@ -554,7 +565,7 @@ rerender_skeleton <- function(
   fig_num <- as.numeric(stringr::str_extract(fig_doc, "(?<=^)[0-9]+"))
   tbl_num <- as.numeric(stringr::str_extract(tbl_doc, "(?<=^)[0-9]+"))
 
-  if (!is.na(fig_num) && !is.na(tbl_num) && fig_num > tbl_num) {
+  if (tolower(type) != "isc" && !is.na(fig_num) && !is.na(tbl_num) && fig_num > tbl_num) {
     cli::cli_alert_info("Detected legacy figure/table document order in the skeleton.")
 
     # Rename the files to match the new order
