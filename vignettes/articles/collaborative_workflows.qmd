@@ -52,6 +52,20 @@ library(googledrive)
 library(trackdown)
 ```
 
+## Windows UTF-8 Locale Setup (`.Rprofile`)
+
+On Windows, `trackdown` relies on R's native locale encoding (`native.enc`) when downloading and restoring plain-text exports from Google Docs. If your Windows R session's `LC_CTYPE` locale is not set to UTF-8, `trackdown::download_file()` can fail to decode the downloaded file and overwrite your local `.qmd` with an empty/blank file.
+
+Before running `trackdown` on Windows, add a `.Rprofile` file to your project root directory containing:
+
+```r
+if (.Platform$OS.type == "windows") {
+  Sys.setlocale("LC_CTYPE", ".UTF-8")
+}
+```
+
+Restart your R session (or run `Sys.setlocale("LC_CTYPE", ".UTF-8")` directly in the console) so UTF-8 encoding is active before uploading or downloading files.
+
 ## Avoiding the "Google hasn't verified this app" OAuth Warning
 
 Starting in `trackdown` v1.3.0, the package uses its own developer OAuth client (`trackdown.rpackage@gmail.com`) by default so it can request the Google Docs API scope required by `rich_text = TRUE`. Because that academic client has not gone through Google's commercial app verification audit, Google displays a **"Google hasn't verified this app"** warning on first login (and institutional accounts such as `@noaa.gov` should avoid authorizing unverified third-party apps).
@@ -130,7 +144,7 @@ library(purrr)
 
 report_dir <- "report"
 gdrive_folder <- "Assessments/2026_Stock_Assessment_Draft"
-rendered_pdf <- file.path(report_dir, "Petrale_sole_SAR_2026.pdf")
+rendered_pdf <- file.path(report_dir, "Petrale_sole_SAR_2023.pdf")
 
 # Identify narrative child .qmd files (exclude skeleton, tables, figures, references)
 all_qmds <- list.files(report_dir, pattern = "\\.qmd$", full.names = TRUE)
@@ -224,6 +238,10 @@ walk(narrative_qmds, function(qmd_file) {
 ---
 
 # Troubleshooting & Edge Cases
+
+## Why are my downloaded `.qmd` files blank/empty on Windows?
+
+If `trackdown::download_file()` produces blank `.qmd` files on Windows, your R session's character locale is not set to UTF-8. Restore your files via `git checkout -- report/*.qmd`, add the `.Rprofile` snippet from **Windows UTF-8 Locale Setup** (`Sys.setlocale("LC_CTYPE", ".UTF-8")`), restart R, and run `download_file()` again.
 
 ## What if I run `asar::rerender_skeleton()`?
 
