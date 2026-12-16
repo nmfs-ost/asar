@@ -31,6 +31,7 @@ NEMEF
 NMFS
 NOAA
 NWFSC
+OAuth
 ORCID
 OST
 Overleaf's
@@ -86,6 +87,8 @@ frac
 getwd
 gls
 goa
+googledrive
+gpath
 hardcoding
 href
 is’
@@ -113,6 +116,7 @@ pfmc
 png
 pre
 prewritten
+purrr
 qmd
 rda
 rda's
@@ -142,6 +146,7 @@ tbls
 tex
 tinytex
 titlepage
+trackdown
 veraPDF
 yaml
 yml
