@@ -2,7 +2,7 @@
 % Please edit documentation in R/create_template.R
 \name{create_template}
 \alias{create_template}
-\title{Create Stock Assessment Report Template}
+\title{Create a stock assessment report template}
 \usage{
 create_template(
   format = "pdf",
@@ -25,6 +25,7 @@ create_template(
   new_section = NULL,
   section_location = NULL,
   custom_params = NULL,
+  include_disclaimer = NULL,
   rerender_skeleton = lifecycle::deprecated(),
   param_names = lifecycle::deprecated(),
   param_values = lifecycle::deprecated(),
@@ -41,9 +42,9 @@ Options: "pdf", "html"}
 
 \item{type}{String. Report template type.
 
-Default: "sar" (a NOAA standard "Stock Assessment Report")
+Default: "sar"
 
-Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation)}
+Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation), "isc" (International Scientific Committee)}
 
 \item{office}{String. Regional Fisheries Science Center producing the report.
 
@@ -68,7 +69,7 @@ Default: NULL}
 
 \item{year}{Number. Year the assessment is conducted.
 
-Default: the year in which the report is rendered.}
+Default: format(as.POSIXct(Sys.Date(), format = "\%YYYY-\%mm-\%dd"), "\%Y")}
 
 \item{authors}{String. A character vector of author names and affiliations.
 For example, a Jane Doe at the NWFSC Seattle, Washington office
@@ -78,7 +79,8 @@ follow the naming convention of: office acronym (ex. NWFSC), a hyphen (-),
 the first initial of the city, and then the two-letter abbreviation for
 the state the office is located in. If the city has two or more words (e.g.,
 Panama City), the first initial of each word is used in the key
-(ex. Panama City, Florida = PCFL).
+(ex. Panama City, Florida = PCFL). When \code{type = "isc"}, corporate working-group
+strings (e.g., \code{"ISC Billfish Working Group"}) are also supported.
 
 Default: NULL
 
@@ -86,13 +88,15 @@ Options: See \code{asar::affiliation_info}.}
 
 \item{file_dir}{Path. Directory where report files will be created.
 
-Default: the working directory (\code{getwd()}).}
+Default: getwd()}
 
 \item{title}{String. Custom report title superceding the default composed in
 \code{asar::create_title()}. Example: "Management Track Assessments Spring
 2024".
 
-Default: \verb{[TITLE]}. If species and region are provided, a title will be generated based on the report type, species, and region.}
+If species and region are provided, a title will be generated based on the report type, species, and region.
+
+Default: \verb{"[TITLE]"}}
 
 \item{model_results}{Path. Filepath to the standardized, converted model output
 .rda file generated with \code{stockplotr::convert_output()}, relative to the
@@ -103,12 +107,12 @@ Default: NULL}
 \item{tables_dir}{Path. The location of the "tables" folder, which contains tables
 files
 
-Default: the working directory}
+Default: getwd()}
 
 \item{figures_dir}{Path. The location of the "figures" folder, which contains
 figures files
 
-Default: the working directory}
+Default: getwd()}
 
 \item{spp_image}{Path. Filepath to a custom species image to be used on the
 report cover. Supported file extension is .png.
@@ -119,14 +123,14 @@ Default: NULL}
 \item{bib_file}{Path or logical. A character string of the path to a custom \code{.bib} file, or a logical (TRUE/FALSE).
 If a path is provided, the custom file is used and journal templates are skipped.
 If \code{TRUE}, default journal \code{.bib} templates are downloaded.
-If \code{FALSE} or \code{NULL} (default), a minimal \code{.bib} file containing only the \code{asar} package citation is created.
+If \code{FALSE} or \code{NULL}, a minimal \code{.bib} file containing only the \code{asar} package citation is created.
 
 Default: TRUE}
 
-\item{new_template}{Logical. TRUE/FALSE; Create a new template? If true,
+\item{new_template}{Logical. TRUE/FALSE; indicate whether to create a new template. If \code{TRUE},
 will pull the last saved stock assessment report skeleton.
 
-Default: FALSE}
+Default: TRUE}
 
 \item{custom_sections}{List of existing sections to include in a custom
 template (rather than the default for stock assessments in your region).
@@ -162,6 +166,13 @@ parameter "year2" and its value "2026" would have an entry of
 \code{c("year2" = "2026")}. Parameters automatically included: office, region,
 species (each of which are listed as individual parameters for this
 function, above).
+
+Default: NULL}
+
+\item{include_disclaimer}{Logical or \code{NULL}. TRUE/FALSE; indicate whether to
+include the standard NOAA pre-decisional disclaimer section in the
+skeleton. When \code{NULL}, defaults to \code{FALSE} for \code{type = "isc"} and \code{TRUE}
+for all domestic report types.
 
 Default: NULL}
 
@@ -274,5 +285,8 @@ create_template(
 
 }
 \seealso{
-\code{\link[=add_authors]{add_authors()}}, \code{\link[=add_base_section]{add_base_section()}}, \code{\link[=add_child]{add_child()}}, \code{\link[=add_chunk]{add_chunk()}}, \code{\link[=add_base_section]{add_base_section()}}, \code{\link[=add_section]{add_section()}}, \code{\link[=create_citation]{create_citation()}}, \code{\link[=create_figures_doc]{create_figures_doc()}}, \code{\link[=create_tables_doc]{create_tables_doc()}}, \code{\link[=create_title]{create_title()}}, \code{\link[=create_yaml]{create_yaml()}}, \code{\link[=format_quarto]{format_quarto()}}
+\code{\link[=add_authors]{add_authors()}}, \code{\link[=add_base_section]{add_base_section()}}, \code{\link[=add_child]{add_child()}}, \code{\link[=add_chunk]{add_chunk()}},
+\code{\link[=add_section]{add_section()}}, \code{\link[=create_citation]{create_citation()}}, \code{\link[=create_figures_doc]{create_figures_doc()}},
+\code{\link[=create_tables_doc]{create_tables_doc()}}, \code{\link[=create_title]{create_title()}}, \code{\link[=create_yaml]{create_yaml()}},
+\code{\link[=format_quarto]{format_quarto()}}, \code{\link[=rerender_skeleton]{rerender_skeleton()}}, \code{\link[=update_report]{update_report()}}
 }

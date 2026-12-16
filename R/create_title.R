@@ -1,11 +1,15 @@
-#' Write Stock Assessment Report Title
+#' Create a stock assessment report title
 #'
 #' @inheritParams create_template
-#' @param complex Logical. TRUE/FALSE; Is this a species complex? Default
-#'  is false.
 #'
-#' @return Return a string containing a title for a NOAA Fisheries stock
-#' assessment report.
+#' @param complex Logical or `NULL`. TRUE/FALSE; indicate whether the species is
+#'   a species complex.
+#'
+#' Default: `r paste(deparse(formals(create_title)[["complex"]]), collapse = " ")`
+#'
+#' @returns A character string containing the report title.
+#'
+#' @seealso [create_template()], [create_citation()]
 #' @export
 #'
 #' @examples create_title(
@@ -14,14 +18,13 @@
 #'   year = 2024
 #' )
 create_title <- function(
-  type = "skeleton",
-  office = "",
-  species = "species",
-  spp_latin = NULL,
-  region = NULL,
-  year = format(Sys.Date(), "%Y"),
-  complex = NULL
-) {
+    type = "skeleton",
+    office = "",
+    species = "species",
+    spp_latin = NULL,
+    region = NULL,
+    year = format(Sys.Date(), "%Y"),
+    complex = NULL) {
   # Species latin name with italics latex fxn
   # if(!is.null(spp_latin)) spp_latin <- paste("\\textit{", spp_latin, "}", sep = "")
 

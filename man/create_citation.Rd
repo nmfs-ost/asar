@@ -2,12 +2,13 @@
 % Please edit documentation in R/create_citation.R
 \name{create_citation}
 \alias{create_citation}
-\title{Generate Citation for Stock Assessment Report}
+\title{Generate a citation for a stock assessment report}
 \usage{
 create_citation(
   authors = NULL,
   title = "[TITLE]",
-  year = format(as.POSIXct(Sys.Date(), format = "\%YYYY-\%mm-\%dd"), "\%Y")
+  year = format(as.POSIXct(Sys.Date(), format = "\%YYYY-\%mm-\%dd"), "\%Y"),
+  type = "sar"
 )
 }
 \arguments{
@@ -19,7 +20,8 @@ follow the naming convention of: office acronym (ex. NWFSC), a hyphen (-),
 the first initial of the city, and then the two-letter abbreviation for
 the state the office is located in. If the city has two or more words (e.g.,
 Panama City), the first initial of each word is used in the key
-(ex. Panama City, Florida = PCFL).
+(ex. Panama City, Florida = PCFL). When \code{type = "isc"}, corporate working-group
+strings (e.g., \code{"ISC Billfish Working Group"}) are also supported.
 
 Default: NULL
 
@@ -29,19 +31,31 @@ Options: See \code{asar::affiliation_info}.}
 \code{asar::create_title()}. Example: "Management Track Assessments Spring
 2024".
 
-Default: \verb{[TITLE]}. If species and region are provided, a title will be generated based on the report type, species, and region.}
+If species and region are provided, a title will be generated based on the report type, species, and region.
+
+Default: \verb{"[TITLE]"}}
 
 \item{year}{Number. Year the assessment is conducted.
 
-Default: the year in which the report is rendered.}
+Default: format(as.POSIXct(Sys.Date(), format = "\%YYYY-\%mm-\%dd"), "\%Y")}
+
+\item{type}{String. Report template type.
+
+Default: "sar"
+
+Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation), "isc" (International Scientific Committee)}
 }
 \value{
-Generate a citation for use in publications and other
-references associated with the stock assessment report produced
-with \code{asar}.
+A character string containing a citation for the report.
 }
 \description{
-Generate Citation for Stock Assessment Report
+Generate a citation for a stock assessment report
+}
+\details{
+If \code{authors} is \code{NULL} or contains an empty value, the returned
+citation contains placeholders for the author and publication year. When
+\code{type = "isc"}, generates an International Scientific Committee (ISC)
+Plenary Annex citation supporting corporate working-group authorship.
 }
 \examples{
 \dontrun{
@@ -52,4 +66,7 @@ create_citation(
 )
 }
 
+}
+\seealso{
+\code{\link[=create_template]{create_template()}}, \code{\link[=create_title]{create_title()}}
 }

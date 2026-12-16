@@ -74,7 +74,7 @@ get_ncol <- function(file, skip = 0) {
 #'   function (e.g. \link[gt]{starts_with}, \link[gt]{ends_with}, \link[gt]{contains}, \link[gt]{matches},
 #'   \link[gt]{num_range}, and \link[gt]{everything}).
 #'
-#' @return An object of class `gt_group`.
+#' @returns An object of class `gt_group`.
 #'
 #' @note
 #' This function is a temporary export of asar, but all development and rights
@@ -130,11 +130,10 @@ get_ncol <- function(file, skip = 0) {
 #'
 #' @export
 gt_split <- function(
-  data,
-  row_every_n = NULL,
-  row_slice_i = NULL,
-  col_slice_at = NULL
-) {
+    data,
+    row_every_n = NULL,
+    row_slice_i = NULL,
+    col_slice_at = NULL) {
   # Perform input object validation
   gt:::stop_if_not_gt_tbl(data = data)
 
@@ -356,7 +355,7 @@ fix_duplicate_chunks <- function(doc_path,
 #' @param author_names String. A character vector containing one author name per
 #'   element.
 #'
-#' @return A single character string containing the formatted author names,
+#' @returns A single character string containing the formatted author names,
 #'   separated according to standard citation conventions.
 #' @keywords internal
 #' @noRd
@@ -433,7 +432,7 @@ format_citation_authors <- function(author_names) {
 
 #' Map legacy document names to current document names
 #'
-#' @return A list containing vector mappings for legacy and current
+#' @returns A list containing vector mappings for legacy and current
 #'   tables and figures files.
 get_doc_order <- function() {
   list(
@@ -453,11 +452,11 @@ get_doc_order <- function() {
 #'
 #' Options: "figures", "tables"
 #'
-#' @param rerender_skeleton Logical. TRUE/FALSE; Indicate if rerendering is active.
+#' @param rerender_skeleton Logical. TRUE/FALSE; indicate whether rerendering is active.
 #'
-#' Default: FALSE
+#' Default: `r paste(deparse(formals(migrate_legacy_docs)[["rerender_skeleton"]]), collapse = " ")`
 #'
-#' @return A list containing `using_legacy` (logical), `legacy_name`, `current_name`,
+#' @returns A list containing `using_legacy` (logical), `legacy_name`, `current_name`,
 #'   and `resolved_name`.
 migrate_legacy_docs <- function(subdir,
                                 doc_type,
@@ -534,14 +533,13 @@ can_rename_legacy_doc <- function(doc_info) {
 #--------------------------------------------------------------
 
 custom_true <- function(
-  new_section,
-  section_location,
-  files_to_copy,
-  tables_doc_name,
-  figures_doc_name,
-  subdir,
-  rerender = FALSE
-) {
+    new_section,
+    section_location,
+    files_to_copy,
+    tables_doc_name,
+    figures_doc_name,
+    subdir,
+    rerender = FALSE) {
   # Add selected sections from base
   sec_list1 <- unique(c(files_to_copy, tables_doc_name, figures_doc_name)) # not sure what the point of the unique is
   # Create new sections as .qmd in folder

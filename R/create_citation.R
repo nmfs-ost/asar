@@ -1,10 +1,15 @@
-#' Generate Citation for Stock Assessment Report
+#' Generate a citation for a stock assessment report
 #'
 #' @inheritParams create_template
 #'
-#' @return Generate a citation for use in publications and other
-#' references associated with the stock assessment report produced
-#' with `asar`.
+#' @returns A character string containing a citation for the report.
+#'
+#' @details If `authors` is `NULL` or contains an empty value, the returned
+#'   citation contains placeholders for the author and publication year. When
+#'   `type = "isc"`, generates an International Scientific Committee (ISC)
+#'   Plenary Annex citation supporting corporate working-group authorship.
+#'
+#' @seealso [create_template()], [create_title()]
 #' @export
 #'
 #' @examples
@@ -17,11 +22,10 @@
 #' }
 #'
 create_citation <- function(
-  authors = NULL,
-  title = "[TITLE]",
-  year = format(as.POSIXct(Sys.Date(), format = "%YYYY-%mm-%dd"), "%Y"),
-  type = "sar"
-) {
+    authors = NULL,
+    title = "[TITLE]",
+    year = format(as.POSIXct(Sys.Date(), format = "%YYYY-%mm-%dd"), "%Y"),
+    type = "sar") {
   if (!is.null(type) && tolower(type) == "isc") {
     isc_author <- if (!is.null(authors) && length(authors) > 0) {
       if (!is.null(names(authors)) && all(nzchar(names(authors)))) {

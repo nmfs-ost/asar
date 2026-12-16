@@ -48,8 +48,8 @@ annual_catch_ts <- output |>
   dplyr::summarise(catch_mt = sum(estimate, na.rm = TRUE), .groups = "drop")
 
 catch_mean_hist <- if (nrow(annual_catch_ts) > 0) mean(annual_catch_ts$catch_mt, na.rm = TRUE) else NA_real_
-catch_min_hist  <- if (nrow(annual_catch_ts) > 0) min(annual_catch_ts$catch_mt, na.rm = TRUE) else NA_real_
-catch_max_hist  <- if (nrow(annual_catch_ts) > 0) max(annual_catch_ts$catch_mt, na.rm = TRUE) else NA_real_
+catch_min_hist <- if (nrow(annual_catch_ts) > 0) min(annual_catch_ts$catch_mt, na.rm = TRUE) else NA_real_
+catch_max_hist <- if (nrow(annual_catch_ts) > 0) max(annual_catch_ts$catch_mt, na.rm = TRUE) else NA_real_
 
 # Target / Dynamic B0 reference points (falls back gracefully if absent in std_output)
 SB_btgt <- output2 |>
@@ -62,7 +62,7 @@ F_btgt <- output2 |>
   dplyr::pull(estimate) |>
   dplyr::first()
 
-SB_SBmsy  <- if (length(SBmsy) > 0 && !is.na(SBmsy[1]) && SBmsy[1] > 0) SB_recent / SBmsy[1] else NA_real_
-F_Fmsy    <- if (length(Ftarg) > 0 && !is.na(Ftarg[1]) && Ftarg[1] > 0) F_recent / Ftarg[1] else NA_real_
+SB_SBmsy <- if (length(SBmsy) > 0 && !is.na(SBmsy[1]) && SBmsy[1] > 0) SB_recent / SBmsy[1] else NA_real_
+F_Fmsy <- if (length(Ftarg) > 0 && !is.na(Ftarg[1]) && Ftarg[1] > 0) F_recent / Ftarg[1] else NA_real_
 SB_SBbtgt <- if (length(SB_btgt) > 0 && !is.na(SB_btgt) && SB_btgt > 0) SB_recent / SB_btgt else NA_real_
-F_Fbtgt   <- if (length(F_btgt) > 0 && !is.na(F_btgt) && F_btgt > 0) F_recent / F_btgt else NA_real_
+F_Fbtgt <- if (length(F_btgt) > 0 && !is.na(F_btgt) && F_btgt > 0) F_recent / F_btgt else NA_real_

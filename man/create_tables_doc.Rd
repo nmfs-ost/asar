@@ -2,20 +2,32 @@
 % Please edit documentation in R/create_tables_doc.R
 \name{create_tables_doc}
 \alias{create_tables_doc}
-\title{Create Quarto Document of Tables}
+\title{Create a Quarto document of tables}
 \usage{
-create_tables_doc(subdir = getwd(), tables_dir = getwd())
+create_tables_doc(
+  subdir = getwd(),
+  tables_dir = getwd(),
+  essential_columns = NULL
+)
 }
 \arguments{
-\item{subdir}{Path. Location of subdirectory storing the assessment report template}
+\item{subdir}{Path. Directory containing the assessment report template.
 
-\item{tables_dir}{Path. Location of the "tables" folder, which contains tables
-files.}
+Default: getwd()}
+
+\item{tables_dir}{Path. Directory containing the \code{tables} folder.
+
+Default: getwd()}
+
+\item{essential_columns}{Numeric or character vector or \code{NULL}. Columns to
+repeat across each split sub-table when an extra-wide table is split. If
+\code{NULL}, defaults to column \code{1} (or columns \code{1:2} automatically when the
+first two columns represent \code{Year} and \code{Quarter}/\code{Season}).
+
+Default: NULL}
 }
 \value{
-Create a quarto document as part of a stock assessment outline with
-pre-loaded R chunks that add stock assessment tables from the nmfs-ost/stockplotr
-R package, or other tables in the same rda format.
+\code{NULL}. Writes or updates the Tables Quarto document in \code{subdir} with chunks that load and display tables created with \code{stockplotr}.
 }
 \description{
 Only tables in an rda format (e.g., my_table.rda) will be imported. Tables in
@@ -32,6 +44,12 @@ indices.abundance_table.rda will generate a new indices.abundance_table_split.rd
 file), and column 1 will be repeated across split tables. These tables will
 share the same caption. To specify a different repeated column(s), use
 asar::export_split_tbls with your preferred essential_columns value.
+
+In the case that the tables document has already been created, a set of tables
+has already been added, and then more tables were added to the tables folder:
+rerunning \code{create_tables_doc()} will append the new tables to the tables
+document (and will not overwrite it). If a table already exists in the tables
+document, it will be skipped and a message will be printed to the console.
 }
 \examples{
 \dontrun{
@@ -40,4 +58,7 @@ create_tables_doc(
   tables_dir = here::here()
 )
 }
+}
+\seealso{
+\code{\link[=create_template]{create_template()}}, \code{\link[=create_figures_doc]{create_figures_doc()}}, \code{\link[=export_split_tbls]{export_split_tbls()}}
 }

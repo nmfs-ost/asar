@@ -7,8 +7,9 @@
 ID_tbl_length_class(tables_dir, plot_name)
 }
 \arguments{
-\item{tables_dir}{Path. Location of the "tables" folder, which contains tables
-files.}
+\item{tables_dir}{Path. Directory containing the \code{tables} folder.
+
+Default: getwd()}
 
 \item{plot_name}{String. Name of the .rda file containing the table}
 }

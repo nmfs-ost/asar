@@ -1,4 +1,4 @@
-#' Create Quarto Document of Tables
+#' Create a Quarto document of tables
 #'
 #' Only tables in an rda format (e.g., my_table.rda) will be imported. Tables in
 #' other formats (e.g., .jpg, .png) are not supported; they lack text recognition.
@@ -15,12 +15,27 @@
 #' asar::export_split_tbls with your preferred essential_columns value.
 #'
 #' @inheritParams create_figures_doc
-#' @param tables_dir Path. Location of the "tables" folder, which contains tables
-#' files.
+#' @param tables_dir Path. Directory containing the `tables` folder.
 #'
-#' @return Create a quarto document as part of a stock assessment outline with
-#' pre-loaded R chunks that add stock assessment tables from the nmfs-ost/stockplotr
-#' R package, or other tables in the same rda format.
+#' Default: `r paste(deparse(formals(create_tables_doc)[["tables_dir"]]), collapse = " ")`
+#'
+#' @param essential_columns Numeric or character vector or `NULL`. Columns to
+#'   repeat across each split sub-table when an extra-wide table is split. If
+#'   `NULL`, defaults to column `1` (or columns `1:2` automatically when the
+#'   first two columns represent `Year` and `Quarter`/`Season`).
+#'
+#' Default: `r paste(deparse(formals(create_tables_doc)[["essential_columns"]]), collapse = " ")`
+#'
+#' @details
+#' In the case that the tables document has already been created, a set of tables
+#' has already been added, and then more tables were added to the tables folder:
+#' rerunning `create_tables_doc()` will append the new tables to the tables
+#' document (and will not overwrite it). If a table already exists in the tables
+#' document, it will be skipped and a message will be printed to the console.
+#'
+#' @returns `NULL`. Writes or updates the Tables Quarto document in `subdir` with chunks that load and display tables created with `stockplotr`.
+#'
+#' @seealso [create_template()], [create_figures_doc()], [export_split_tbls()]
 #' @export
 #'
 #' @examples
@@ -189,7 +204,9 @@ create_tables_doc <- function(subdir = getwd(),
     tbl_prefix <- ifelse(grepl("^es_", tab_shortname), "supptbl", "tbl")
 
     resolve_essential_cols <- function(tbl_path, default_cols = essential_columns) {
-      if (!is.null(default_cols)) return(default_cols)
+      if (!is.null(default_cols)) {
+        return(default_cols)
+      }
       env <- new.env(parent = emptyenv())
       load(tbl_path, envir = env)
       if (!is.null(env$rda$table[["_data"]])) {

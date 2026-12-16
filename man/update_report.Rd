@@ -38,7 +38,8 @@ follow the naming convention of: office acronym (ex. NWFSC), a hyphen (-),
 the first initial of the city, and then the two-letter abbreviation for
 the state the office is located in. If the city has two or more words (e.g.,
 Panama City), the first initial of each word is used in the key
-(ex. Panama City, Florida = PCFL).
+(ex. Panama City, Florida = PCFL). When \code{type = "isc"}, corporate working-group
+strings (e.g., \code{"ISC Billfish Working Group"}) are also supported.
 
 Default: NULL
 
@@ -52,7 +53,7 @@ Default: NULL}
 
 \item{year}{Number. Year the assessment is conducted.
 
-Default: the year in which the report is rendered.}
+Default: format(as.POSIXct(Sys.Date(), format = "\%YYYY-\%mm-\%dd"), "\%Y")}
 
 \item{format}{String. Report rendering format. Note: "docx" is currently unsupported
 and will default to "pdf".
@@ -94,12 +95,12 @@ Default: NULL}
 \item{figures_dir}{Path. The location of the "figures" folder, which contains
 figures files
 
-Default: the working directory}
+Default: getwd()}
 
 \item{tables_dir}{Path. The location of the "tables" folder, which contains tables
 files
 
-Default: the working directory}
+Default: getwd()}
 
 \item{reset_tables_and_figures}{Logical indicating whether to reset tables
 and figures Quarto documents.
