@@ -23,7 +23,7 @@ create_titlepage_tex <- function(office = "",
     line_before <- grep("\\$if\\(cover\\)\\$", lines)
     if (length(line_before) > 0) {
       cp_alt <- paste0(
-        "\\pandocbounded{\\includegraphics[width=5in, alt=An illustration of ", species, ".]{$cover$}}"
+        "\\IfFileExists{$cover$}{\\pandocbounded{\\includegraphics[width=5in, alt=An illustration of ", species, ".]{$cover$}}}{}"
       )
       lines <- append(lines, cp_alt, after = line_before)
     }
