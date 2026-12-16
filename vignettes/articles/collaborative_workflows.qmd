@@ -10,11 +10,7 @@ format:
         href: https://claudiozandonella.github.io/trackdown/
       - text: stockplotr
         href: https://nmfs-ost.github.io/stockplotr/
-knitr:
-  opts_chunk:
-    collapse: true
-    comment: '#>'
-    eval: false
+engine: markdown
 ---
 
 # Overview
