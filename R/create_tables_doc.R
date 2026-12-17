@@ -23,7 +23,7 @@
 #' has already been added, and then more tables were added to the tables folder:
 #' rerunning `create_tables_doc()` will append the new tables to the tables
 #' document (and will not overwrite it). If a table already exists in the tables
-#' document, it will be skipped and a message will be printed to the console. 
+#' document, it will be skipped and a message will be printed to the console.
 #'
 #' @returns `NULL`. Writes or updates the Tables Quarto document in `subdir` with chunks that load and display tables created with `stockplotr`.
 #'
