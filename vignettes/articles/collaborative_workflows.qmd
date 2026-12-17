@@ -31,7 +31,7 @@ The [`trackdown`](https://claudiozandonella.github.io/trackdown/) R package brid
 
 In a single-file Quarto report, uploading the document to Google Docs risks exposing complex YAML metadata, LaTeX headers, and dozens of figure and table chunks to accidental edits.
 
-When you run `asar::create_template()`, your `report/` directory **already separates structural/code files from narrative sections**:
+When you run `asar::create_template()`, your `report/` directory **separates structural/code files from narrative sections**:
 
 | File Category in `report/` | Examples | Upload to Google Docs? | Why? |
 | :--- | :--- | :--- | :--- |
@@ -59,9 +59,14 @@ On Windows, `trackdown` relies on R's native locale encoding (`native.enc`) when
 Before running `trackdown` on Windows, add a `.Rprofile` file to your project root directory containing:
 
 ```r
-if (.Platform$OS.type == "windows") {
+file.create(".Rprofile")
+
+writeLines(
+  'if (.Platform$OS.type == "windows") {
   Sys.setlocale("LC_CTYPE", ".UTF-8")
-}
+}',
+  ".Rprofile"
+)
 ```
 
 Restart your R session (or run `Sys.setlocale("LC_CTYPE", ".UTF-8")` directly in the console) so UTF-8 encoding is active before uploading or downloading files.
@@ -98,7 +103,7 @@ You have two ways to handle authentication:
 
 ---
 
-# Step-by-Step Collaborative Workflow
+# Step-by-Step Collaborative Workflow using {trackdown}
 
 For this example we will be using the USWC Petrale Sole report ("sar_USWC_Petrale_sole_skeleton.qmd") that is included in the `asar` package. To generate the report initially run the following code: 
 
@@ -122,7 +127,6 @@ asar::create_template(
   model_results = here::here("readme_output.rda")
 )
 ```
-If you have your own report, replace the quarto document name in the following code with the name of your report's quarto file. 
 
 ## 1. Render a Baseline Report Locally First
 
@@ -132,17 +136,24 @@ Before uploading your narrative `.qmd` sections for review, render your `asar` s
 quarto::quarto_render("report/sar_USWC_Petrale_sole_skeleton.qmd")
 ```
 
-Why? In Google Docs, inline R expressions appear as raw code (e.g., `` `r round(SBend, 0)` ``). Uploading the compiled PDF alongside your Google Docs via `path_output` lets reviewers read the exact evaluated numbers, tables, and plots side-by-side while editing the narrative!
+::: {.callout-note}
+If you have your own report, replace the quarto document name in the following code with the name of your report's quarto file. 
+:::
+
+Why do we need to render first? In Google Docs, inline R expressions appear as raw code (e.g., `` `r round(SBend, 0)` ``). Uploading the compiled PDF alongside your Google Docs via `path_output` lets reviewers read the exact evaluated numbers, tables, and plots side-by-side while editing the narrative!
 
 ## 2. Batch-Upload Narrative `.qmd` Sections to Google Drive
 
-Select only the narrative child `.qmd` files (excluding the skeleton, tables, figures, and references files) and upload them to a dedicated Drive folder (`gpath`):
+Select only the narrative child `.qmd` files (excluding the skeleton, tables, figures, and references files) and upload them to a target Drive folder (`gpath`).
+
+Note that `gpath` is relative to the root of your **My Drive** (or the root of `shared_drive` if specified)—so `"Assessments/2026_Stock_Assessment_Draft"` points to `My Drive/Assessments/2026_Stock_Assessment_Draft` and creates any missing folders automatically. To use an existing folder already shared with collaborators, set `gpath` to that folder's path from the root of your Drive:
 
 ```r
 library(trackdown)
 library(purrr)
 
 report_dir <- "report"
+# Path relative to "My Drive/" (or relative to `shared_drive` root); created if missing
 gdrive_folder <- "Assessments/2026_Stock_Assessment_Draft"
 rendered_pdf <- file.path(report_dir, "Petrale_sole_SAR_2023.pdf")
 
@@ -164,8 +175,8 @@ walk(narrative_qmds, function(qmd_file) {
     hide_code   = TRUE,  # Replaces R code chunks with safe [[chunk-...]] placeholders
     rich_text   = FALSE, # Keep FALSE when using googledrive::drive_auth() (avoids unverified-app prompt)
     # Attach the compiled PDF once alongside the Executive Summary for easy reference
+    # shared_drive = "Your_NOAA_Shared_Drive", # Uncomment if using a Shared Drive
     path_output = if (grepl("executive_summary|01_summary", qmd_file)) rendered_pdf else NULL
-    # shared_drive = "Your_NOAA_Shared_Drive" # Uncomment if using a Shared Drive
   )
 })
 ```
@@ -204,8 +215,8 @@ Once co-authors finish reviewing and the lead analyst accepts/resolves suggestio
 walk(narrative_qmds, function(qmd_file) {
   download_file(
     file  = qmd_file,
+    # shared_drive = "Your_NOAA_Shared_Drive",
     gpath = gdrive_folder
-    # shared_drive = "Your_NOAA_Shared_Drive"
   )
 })
 
@@ -229,8 +240,8 @@ walk(narrative_qmds, function(qmd_file) {
     gpath       = gdrive_folder,
     hide_code   = TRUE,
     rich_text   = FALSE,
+    # shared_drive = "Your_NOAA_Shared_Drive",
     path_output = if (grepl("executive_summary|01_summary", qmd_file)) rendered_pdf else NULL
-    # shared_drive = "Your_NOAA_Shared_Drive"
   )
 })
 ```
@@ -243,10 +254,23 @@ walk(narrative_qmds, function(qmd_file) {
 
 If `trackdown::download_file()` produces blank `.qmd` files on Windows, your R session's character locale is not set to UTF-8. Restore your files via `git checkout -- report/*.qmd`, add the `.Rprofile` snippet from **Windows UTF-8 Locale Setup** (`Sys.setlocale("LC_CTYPE", ".UTF-8")`), restart R, and run `download_file()` again.
 
-## What if I run `asar::rerender_skeleton()`?
+## What if I run `asar::rerender_skeleton()` or add a new section?
 
-`rerender_skeleton()` updates your master `*_skeleton.qmd` file (such as authors, year, YAML parameters, or section order) without overwriting the prose inside your child `.qmd` files. As long as you do not rename the child `.qmd` filenames themselves, your existing Google Docs stay linked automatically.
+`rerender_skeleton()` updates your master `*_skeleton.qmd` file (such as authors, year, YAML parameters, or section order) without overwriting the prose inside your existing child `.qmd` files, so your existing Google Docs stay linked as long as child filenames are unchanged. If you add a new child `.qmd` section (via `new_section` in `rerender_skeleton()` or `add_section()`), simply run `trackdown::upload_file()` once for that new `.qmd` file and re-run the `narrative_qmds` file-listing step so future `download_file()` and `update_file()` calls include it.
 
 ## What if external reviewers cannot access Google Docs at all?
 
-In some international or external review panels, reviewers require an offline Microsoft Word (`.docx`) file with continuous line numbers for Track Changes. Because `asar`'s narrative child `.qmd` files use standard Quarto Markdown, you can maintain a minimal `draft_docx.qmd` wrapper that includes the same child `.qmd` files under `format: docx` (omitting `asar`'s PDF-only LaTeX macros such as `\printnoidxglossaries`) for offline review, fold accepted edits back into the child `.qmd` files, and render the final Section 508-compliant PDF from your `asar` skeleton.
+If a review panel requires an offline Microsoft Word (`.docx`) file for Track Changes, you have two options:
+
+1. **Convert the rendered PDF to Word:** Open your compiled `asar` PDF directly in Microsoft Word (*File → Open*) or export it via Adobe Acrobat (*Export a PDF → Microsoft Word*), then fold accepted text edits back into your local `.qmd` files.
+2. **Render a temporary `.docx` draft with Quarto:** Strip the PDF-only `\printnoidxglossaries` macro and switch the plot device from `cairo_pdf` to `png` in a temporary copy of your skeleton, then render to `.docx`:
+
+```r
+skel <- readLines("report/sar_USWC_Petrale_sole_skeleton.qmd")
+skel <- skel[!grepl("\\\\printnoidxglossaries", skel)]
+skel <- gsub("cairo_pdf", "png", skel, fixed = TRUE)
+
+writeLines(skel, "report/draft_review.qmd")
+quarto::quarto_render("report/draft_review.qmd", output_format = "docx")
+file.remove("report/draft_review.qmd")
+```
