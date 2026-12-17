@@ -14,6 +14,8 @@
   workflows](nmfs-ost.github.io/asar/articles/caps-alttext-alt-workflows.md):
 - [UNKNOWN
   TITLE](nmfs-ost.github.io/asar/articles/snippets/code-custom-figs-tables.md):
+- [Collaborative Writing & Review with Google Docs and
+  {trackdown}](nmfs-ost.github.io/asar/articles/collaborative_workflows.md):
 - [Adding Custom Tables and
   Figures](nmfs-ost.github.io/asar/articles/custom-figs-tabs.md):
 - [Example
