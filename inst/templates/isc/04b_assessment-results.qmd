@@ -1,0 +1,15 @@
+## Modeling Results {#sec-assmt-results}
+
+<!--- Summarize results for the agreed base-case model across the subsections below. --->
+
+### Model Convergence and Fits {#sec-model-fits}
+
+<!--- Report convergence checks (gradient, Hessian, jitter) and fits to catch, abundance indices, and composition data. --->
+
+### Bridging and Model Diagnostics {#sec-model-diagnostics}
+
+<!--- Summarize bridging impacts alongside likelihood profiles, residual diagnostics, retrospective peels, hindcasting, or production-model checks. --->
+
+### Population Time Series {#sec-time-series}
+
+<!--- Describe estimated historical and terminal-year trajectories of biomass, spawning biomass, recruitment, and fishing mortality. --->

@@ -1,0 +1,3 @@
+## Sensitivity Analyses {#sec-assmt-sens}
+
+<!--- Summarize the suite of sensitivity runs across biological, data, and structural assumptions and their influence on estimated scale and stock status. --->

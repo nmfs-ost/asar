@@ -1,0 +1,17 @@
+# Assessment Model {#sec-assmt-config}
+
+## Modeling Framework and Base Configuration {#sec-configuration-of-the-base-model}
+
+<!--- Specify modeling platform and version (e.g., Stock Synthesis, JABBA), population/sex/season structure, stock-recruitment parameterization, and parameter estimation settings. --->
+
+## Bridging {#sec-bridging}
+
+<!--- Outline sequential bridging steps used to transition from the previous accepted assessment model to the current base model. --->
+
+## Selectivity and Data Weighting {#sec-data-weighting}
+
+<!--- Describe fishery/survey selectivity functional forms, time blocks or mirroring, observation error assumptions, and iterative data-weighting procedures. --->
+
+## Model Diagnostics {#sec-diag-methods}
+
+<!--- Describe the diagnostic methods used to evaluate convergence, goodness-of-fit, data conflicts, retrospective behavior, and prediction skill. --->
