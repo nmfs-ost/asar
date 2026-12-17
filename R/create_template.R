@@ -465,15 +465,18 @@ create_template <- function(
 
     ##### Identify files to copy ----
     if (!is.null(custom_sections)) {
-      files_to_copy <- unlist(list.files(current_folder))[c(unlist(sapply(custom_sections, function(x) grep(x, list.files(current_folder)))))]
+      template_files <- list.files(current_folder)
+      files_to_copy <- template_files[unique(unlist(lapply(custom_sections, function(x) grep(x, template_files))))]
       # add acknowledgments sections if not selected manually
       if (!any(grepl("acknowledgments", files_to_copy))) {
-        files_to_copy <- c(files_to_copy, unlist(list.files(current_folder))[10])
+        ack_file <- grep("acknowledgments\\.qmd$", template_files, value = TRUE)
+        files_to_copy <- c(files_to_copy, ack_file)
         custom_sections <- c(custom_sections, "acknowledgments")
       }
       # add references sections if not selected manually
       if (!any(grepl("references", files_to_copy))) {
-        files_to_copy <- c(files_to_copy, unlist(list.files(current_folder))[11])
+        ref_file <- grep("references\\.qmd$", template_files, value = TRUE)
+        files_to_copy <- c(files_to_copy, ref_file)
         custom_sections <- c(custom_sections, "references")
       }
     } else {
@@ -636,7 +639,8 @@ create_template <- function(
 
     create_tables_doc(
       subdir = subdir,
-      tables_dir = tables_dir
+      tables_dir = tables_dir,
+      type = type
     )
 
     # Create figures qmd
@@ -649,7 +653,8 @@ create_template <- function(
 
     create_figures_doc(
       subdir = subdir,
-      figures_dir = figures_dir
+      figures_dir = figures_dir,
+      type = type
     )
     # rename figures doc
     if (figures_doc_name != "08_figures.qmd") {
@@ -837,12 +842,8 @@ create_template <- function(
       year = year,
       type = type
     )
-    if (tolower(type) == "isc" && file.exists(fs::path(subdir, "06_acknowledgments.qmd"))) {
-      ack_path <- fs::path(subdir, "06_acknowledgments.qmd")
-      ack_lines <- readLines(ack_path, warn = FALSE)
-      if (!any(grepl("\\{#sec-citation", ack_lines))) {
-        writeLines(c(ack_lines, citation), ack_path)
-      }
+    if (tolower(type) == "isc") {
+      update_isc_citation_doc(subdir, citation)
       citation <- ""
     }
     cli::cli_alert_success("Added report citation.")

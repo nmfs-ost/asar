@@ -58,7 +58,7 @@ SB_btgt <- output2 |>
   dplyr::first()
 
 F_btgt <- output2 |>
-  dplyr::filter(grepl("f_btgt|f_target|fishing_mortality_btgt", label)) |>
+  dplyr::filter(grepl("fishing_mortality_biomass_target|f_btgt|f_target|fishing_mortality_btgt|fishing_mortality.*target", label)) |>
   dplyr::pull(estimate) |>
   dplyr::first()
 

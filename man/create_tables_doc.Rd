@@ -7,7 +7,8 @@
 create_tables_doc(
   subdir = getwd(),
   tables_dir = getwd(),
-  essential_columns = NULL
+  essential_columns = NULL,
+  type = NULL
 )
 }
 \arguments{
@@ -23,6 +24,11 @@ Default: getwd()}
 repeat across each split sub-table when an extra-wide table is split. If
 \code{NULL}, defaults to column \code{1} (or columns \code{1:2} automatically when the
 first two columns represent \code{Year} and \code{Quarter}/\code{Season}).
+
+Default: NULL}
+
+\item{type}{String or \code{NULL}. Report template type; when \code{NULL}, detected
+automatically from \code{subdir}.
 
 Default: NULL}
 }

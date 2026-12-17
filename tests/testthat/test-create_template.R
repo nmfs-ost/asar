@@ -629,3 +629,145 @@ test_that("create_template() supports ISC international template (type = 'isc')"
   fig_idx <- grep("10_figures.qmd", skeleton_lines, fixed = TRUE)
   expect_lt(tbl_idx, fig_idx)
 })
+
+test_that("ISC custom_sections, corporate rerender, update_report, ES reruns, and preamble_isc work cleanly", {
+  tmp_root <- withr::local_tempdir()
+  dir_custom <- fs::path(tmp_root, "custom_isc")
+  dir.create(dir_custom)
+
+  # 1. Mandatory acknowledgments + references selected by filename for custom_sections
+  create_template(
+    type = "isc",
+    file_dir = dir_custom,
+    species = "Striped Marlin",
+    year = 2023,
+    authors = "ISC Billfish Working Group",
+    custom_sections = "introduction",
+    bib_file = FALSE
+  ) |>
+    suppressWarnings() |>
+    suppressMessages()
+
+  custom_files <- list.files(fs::path(dir_custom, "report"))
+  expect_true("02_introduction.qmd" %in% custom_files)
+  expect_true("06_acknowledgments.qmd" %in% custom_files)
+  expect_true("07_references.qmd" %in% custom_files)
+
+  # 2. Corporate author rerender without postal-code + citation refresh in 06_acknowledgments.qmd
+  rerender_skeleton(
+    file_dir = dir_custom,
+    year = 2026,
+    authors = "ISC Shark Working Group"
+  ) |>
+    suppressWarnings() |>
+    suppressMessages()
+
+  skel_custom <- readLines(fs::path(dir_custom, "report", "isc_Striped_Marlin_skeleton.qmd"), warn = FALSE)
+  expect_true(any(grepl("ISC Billfish Working Group", skel_custom, fixed = TRUE)))
+  expect_true(any(grepl("ISC Shark Working Group", skel_custom, fixed = TRUE)))
+
+  ack_custom <- readLines(fs::path(dir_custom, "report", "06_acknowledgments.qmd"), warn = FALSE)
+  expect_equal(sum(grepl("^# Citation \\{#sec-citation", ack_custom)), 1L)
+  expect_true(any(grepl("ISC Billfish Working Group, ISC Shark Working Group. (2026).", ack_custom, fixed = TRUE)))
+
+  # 3. update_report() copies preamble_isc.R and refreshes ISC citation
+  dir_updated <- fs::path(tmp_root, "updated_isc")
+  dir.create(dir_updated)
+  update_report(
+    file_dir = dir_updated,
+    previous_file_dir = fs::path(dir_custom, "report"),
+    year = 2028
+  ) |>
+    suppressWarnings() |>
+    suppressMessages()
+
+  expect_true(file.exists(fs::path(dir_updated, "report", "preamble_isc.R")))
+  ack_updated <- readLines(fs::path(dir_updated, "report", "06_acknowledgments.qmd"), warn = FALSE)
+  expect_true(any(grepl("(2028)", ack_updated, fixed = TRUE)))
+
+  # 4. Executive Summary figures/tables deduplication, split companion routing, and suppfig/supptbl prefixes
+  dir_es <- fs::path(tmp_root, "es_isc")
+  dir.create(fs::path(dir_es, "figures"), recursive = TRUE)
+  dir.create(fs::path(dir_es, "tables"), recursive = TRUE)
+
+  create_template(
+    type = "isc",
+    file_dir = dir_es,
+    species = "Striped Marlin",
+    year = 2026,
+    authors = "ISC Billfish Working Group",
+    bib_file = FALSE
+  ) |>
+    suppressWarnings() |>
+    suppressMessages()
+
+  rda <- list(
+    figure = ggplot2::ggplot(mtcars, ggplot2::aes(mpg, wt)) +
+      ggplot2::geom_point(),
+    caption = "Biomass trajectory.",
+    alt_text = "Line plot of biomass."
+  )
+  save(rda, file = fs::path(dir_es, "figures", "biomass_figure.rda"))
+  save(rda, file = fs::path(dir_es, "figures", "es_kobe_figure.rda"))
+
+  wide_df <- as.data.frame(stats::setNames(replicate(14, 1:5, simplify = FALSE), c("Year", "Quarter", paste0("Fleet", 1:12))))
+  rda <- list(
+    table = gt::gt(wide_df),
+    caption = "Wide Executive Summary catch table."
+  )
+  save(rda, file = fs::path(dir_es, "tables", "es_wide_catch_table.rda"))
+
+  create_figures_doc(subdir = fs::path(dir_es, "report"), figures_dir = dir_es) |>
+    suppressWarnings() |>
+    suppressMessages()
+  create_figures_doc(subdir = fs::path(dir_es, "report"), figures_dir = dir_es) |>
+    suppressWarnings() |>
+    suppressMessages()
+
+  create_tables_doc(subdir = fs::path(dir_es, "report"), tables_dir = dir_es) |>
+    suppressWarnings() |>
+    suppressMessages()
+  create_tables_doc(subdir = fs::path(dir_es, "report"), tables_dir = dir_es) |>
+    suppressWarnings() |>
+    suppressMessages()
+
+  es_lines <- readLines(fs::path(dir_es, "report", "01_executive_summary.qmd"), warn = FALSE)
+  expect_equal(sum(grepl("label: 'set-rda-dir-figs-es'", es_lines, fixed = TRUE)), 1L)
+  expect_equal(sum(grepl("label: 'set-rda-dir-tbls-es'", es_lines, fixed = TRUE)), 1L)
+  expect_equal(sum(grepl("label: 'suppfig-biomass'", es_lines, fixed = TRUE)), 1L)
+  expect_equal(sum(grepl("label: 'suppfig-es_kobe'", es_lines, fixed = TRUE)), 1L)
+  expect_true(any(grepl("label: 'supptbl-es_wide_catch1'", es_lines, fixed = TRUE)))
+
+  main_tbl_lines <- readLines(fs::path(dir_es, "report", "09_tables.qmd"), warn = FALSE)
+  expect_false(any(grepl("es_wide_catch", main_tbl_lines, fixed = TRUE)))
+
+  # Domestic reports keep standard fig-/tbl- prefixes even on es_* filenames
+  dir_dom <- fs::path(tmp_root, "es_dom")
+  dir.create(fs::path(dir_dom, "figures"), recursive = TRUE)
+  file.copy(fs::path(dir_es, "figures", "es_kobe_figure.rda"), fs::path(dir_dom, "figures", "es_kobe_figure.rda"))
+  create_template(file_dir = dir_dom, bib_file = FALSE) |>
+    suppressWarnings() |>
+    suppressMessages()
+  create_figures_doc(subdir = fs::path(dir_dom, "report"), figures_dir = dir_dom) |>
+    suppressWarnings() |>
+    suppressMessages()
+  dom_es_lines <- readLines(fs::path(dir_dom, "report", "01_executive_summary.qmd"), warn = FALSE)
+  expect_true(any(grepl("label: 'fig-es_kobe'", dom_es_lines, fixed = TRUE)))
+  expect_false(any(grepl("suppfig-", dom_es_lines, fixed = TRUE)))
+
+  # 5. preamble_isc.R recognizes fishing_mortality_biomass_target
+  isc_env <- new.env(parent = globalenv())
+  isc_env$output <- data.frame(
+    label = c("fishing_mortality", "spawning_biomass", "catch", "fishing_mortality_biomass_target", "spawning_biomass_target"),
+    year = c(2023, 2023, 2023, NA, NA),
+    era = c("time", "time", "time", NA, NA),
+    estimate = c(0.30, 2500, 1800, 0.40, 2000),
+    uncertainty = NA_real_
+  )
+  isc_env$output2 <- isc_env$output
+  isc_env$SBmsy <- 2000
+  isc_env$Ftarg <- 0.40
+  sys.source(system.file("resources", "preamble_isc.R", package = "asar"), envir = isc_env)
+  expect_equal(isc_env$F_btgt, 0.40)
+  expect_equal(isc_env$F_Fbtgt, 0.75)
+})

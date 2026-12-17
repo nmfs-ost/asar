@@ -576,3 +576,28 @@ find_system_spp_image <- function(species) {
   spp_pattern <- glue::glue("\\b{stringr::str_replace_all(species, ' ', '_')}")
   grep(spp_pattern, all_spp_images, value = TRUE, ignore.case = TRUE)
 }
+
+#--------------------------------------------------------------
+
+is_isc_report <- function(subdir, type = NULL) {
+  if (!is.null(type) && length(type) == 1 && !is.na(type)) {
+    return(tolower(type) == "isc")
+  }
+  if (dir.exists(subdir)) {
+    if (any(grepl("^isc_.*skeleton\\.qmd$", list.files(subdir)))) {
+      return(TRUE)
+    }
+    if (file.exists(fs::path(subdir, "preamble_isc.R")) ||
+      file.exists(fs::path(subdir, "00_abstract.qmd"))) {
+      return(TRUE)
+    }
+    es_path <- fs::path(subdir, "01_executive_summary.qmd")
+    if (file.exists(es_path)) {
+      es_lines <- readLines(es_path, warn = FALSE)
+      if (any(grepl("\\{#sec-es-brp\\}", es_lines))) {
+        return(TRUE)
+      }
+    }
+  }
+  FALSE
+}

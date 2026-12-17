@@ -26,6 +26,11 @@
 #'
 #' Default: `r paste(deparse(formals(create_tables_doc)[["essential_columns"]]), collapse = " ")`
 #'
+#' @param type String or `NULL`. Report template type; when `NULL`, detected
+#'   automatically from `subdir`.
+#'
+#' Default: `r paste(deparse(formals(create_tables_doc)[["type"]]), collapse = " ")`
+#'
 #' @details
 #' In the case that the tables document has already been created, a set of tables
 #' has already been added, and then more tables were added to the tables folder:
@@ -47,7 +52,9 @@
 #' }
 create_tables_doc <- function(subdir = getwd(),
                               tables_dir = getwd(),
-                              essential_columns = NULL) {
+                              essential_columns = NULL,
+                              type = NULL) {
+  is_isc <- is_isc_report(subdir = subdir, type = type)
   # NOTE: essential_columns = 1 for all tables split using export_split_tbls() in
   # the code below.
   # To customize essential_columns, the user must run export_split_tbls() manually
@@ -84,22 +91,29 @@ create_tables_doc <- function(subdir = getwd(),
       ".rda files in the 'tables' folder"
     ))
   }
-  # create list of executive summary tables (including ISC `es_*_table.rda` files)
+  # create list of executive summary tables (including ISC `es_*_table.rda` and split companions)
   exec_sum_tab_list <- unique(c(
     "projections_table.rda",
+    "projections_table_split.rda",
     "total_catch_table.rda",
-    rda_tab_list[grepl("^es_.*_table\\.rda$", rda_tab_list)]
+    "total_catch_table_split.rda",
+    rda_tab_list[grepl("^es_.*_table(_split)?\\.rda$", rda_tab_list)]
   ))
   # create list of executive summary tables in the rda table list
   selected_exec_sum_tab_list <- exec_sum_tab_list[exec_sum_tab_list %in% rda_tab_list]
 
   # remove exec_sum_tab_list from rda_tab_list
   if (length(selected_exec_sum_tab_list) > 0) {
-    cli::cli_alert_success("Found {length(selected_exec_sum_tab_list)} Executive Summary table{?s} in {fs::path(tables_dir, 'tables')}: {paste(selected_exec_sum_tab_list, collapse = ', ')}")
     rda_tab_list <- rda_tab_list[!rda_tab_list %in% selected_exec_sum_tab_list]
     if (length(rda_tab_list) == 0) {
       rda_tab_list <- NULL
     }
+    es_remove_split <- gsub("_split", "", selected_exec_sum_tab_list)
+    es_dup_tab <- es_remove_split[duplicated(es_remove_split) | duplicated(es_remove_split, fromLast = TRUE)]
+    selected_exec_sum_tab_list <- selected_exec_sum_tab_list[
+      !(es_remove_split %in% es_dup_tab & !grepl("_split", selected_exec_sum_tab_list))
+    ]
+    cli::cli_alert_success("Found {length(selected_exec_sum_tab_list)} Executive Summary table{?s} in {fs::path(tables_dir, 'tables')}: {paste(selected_exec_sum_tab_list, collapse = ', ')}")
   } else {
     selected_exec_sum_tab_list <- NULL
   }
@@ -193,7 +207,8 @@ create_tables_doc <- function(subdir = getwd(),
 
   # create two-chunk system to plot each rda table
   create_tab_chunks <- function(tab = NA,
-                                tables_dir = getwd()) {
+                                tables_dir = getwd(),
+                                is_exec_summary = FALSE) {
     # test whether table has been split
     split <- grepl("split", tab)
 
@@ -201,7 +216,7 @@ create_tables_doc <- function(subdir = getwd(),
       stringr::str_remove(tab, "_table_split.rda"),
       stringr::str_remove(tab, "_table.rda")
     )
-    tbl_prefix <- ifelse(grepl("^es_", tab_shortname), "supptbl", "tbl")
+    tbl_prefix <- if (isTRUE(is_isc) && isTRUE(is_exec_summary)) "supptbl" else "tbl"
 
     resolve_essential_cols <- function(tbl_path, default_cols = essential_columns) {
       if (!is.null(default_cols)) {
@@ -285,7 +300,7 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
             "      everything() ~ pct(20)\n",
             "    ) \n"
           ),
-          label = glue::glue("{tbl_prefix}-{tab_shortname}"),
+          label = paste0(tbl_prefix, "-", tab_shortname),
           chunk_option = c(
             "echo: false",
             "warnings: false",
@@ -315,7 +330,7 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
             "    everything() ~ pct(20)\n",
             "  ) \n"
           ),
-          label = glue::glue("{tbl_prefix}-{tab_shortname}"),
+          label = paste0(tbl_prefix, "-", tab_shortname),
           chunk_option = c(
             "echo: false",
             "warnings: false",
@@ -366,7 +381,7 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
               " asar::gt_split(row_every_n = ", max_rows, ") |>\n",
               " gt::grp_pull(", i, ")\n"
             ),
-            label = glue::glue("{tbl_prefix}-{tab_shortname}", i),
+            label = paste0(tbl_prefix, "-", tab_shortname, i),
             add_option = TRUE,
             chunk_option = c(
               "echo: false",
@@ -444,7 +459,7 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
               "    everything() ~ pct(20)\n",
               "  ) \n"
             ),
-            label = glue::glue("{tbl_prefix}-{tab_shortname}", i),
+            label = paste0(tbl_prefix, "-", tab_shortname, i),
             add_option = TRUE,
             chunk_option = c(
               "echo: false",
@@ -534,7 +549,7 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
                 " asar::gt_split(row_every_n = ", max_rows, ") |>\n",
                 " gt::grp_pull(", j, ")\n"
               ),
-              label = glue::glue("{tbl_prefix}-{tab_shortname}", i, "-", j),
+              label = paste0(tbl_prefix, "-", tab_shortname, i, "-", j),
               add_option = TRUE,
               chunk_option = c(
                 "echo: false",
@@ -590,12 +605,34 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
       }
     }
   }
+  es_path <- fs::path(subdir, "01_executive_summary.qmd")
+  es_content <- if (file.exists(es_path)) {
+    readLines(es_path, warn = FALSE)
+  } else {
+    character(0)
+  }
+
+  if (!is.null(selected_exec_sum_tab_list) && length(es_content) > 0) {
+    existing_es_tabs <- vapply(selected_exec_sum_tab_list, function(x) {
+      base_x <- gsub("_split", "", x)
+      tab_short <- stringr::str_remove(base_x, "_table\\.rda$")
+      any(grepl(x, es_content, fixed = TRUE)) ||
+        any(grepl(base_x, es_content, fixed = TRUE)) ||
+        any(grepl(paste0("tab-", tab_short, "-setup"), es_content, fixed = TRUE))
+    }, FUN.VALUE = logical(1))
+    selected_exec_sum_tab_list <- selected_exec_sum_tab_list[!existing_es_tabs]
+    if (length(selected_exec_sum_tab_list) == 0) {
+      selected_exec_sum_tab_list <- NULL
+    }
+  }
+
   if (!is.null(selected_exec_sum_tab_list)) {
     es_tables_doc <- ""
     for (i in seq_along(selected_exec_sum_tab_list)) {
       tab_chunk <- create_tab_chunks(
         tab = selected_exec_sum_tab_list[i],
-        tables_dir = tables_dir
+        tables_dir = tables_dir,
+        is_exec_summary = TRUE
       )
 
       es_tables_doc <- paste0(
@@ -603,8 +640,7 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
         # ,"{{< pagebreak >}} \n\n"
       )
     }
-    es_tables_doc <- paste0(
-      # setup chunk
+    es_setup_chunk <- if (!any(grepl("#| label: 'set-rda-dir-tbls-es'", es_content, fixed = TRUE))) {
       paste0(
         add_chunk(
           glue::glue(
@@ -619,8 +655,12 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
           )
         ),
         "\n"
-      ),
-      # table chunks
+      )
+    } else {
+      ""
+    }
+    es_tables_doc <- paste0(
+      es_setup_chunk,
       es_tables_doc
     )
   }

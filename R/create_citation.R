@@ -136,3 +136,30 @@ create_citation <- function(
   # Add citation as .qmd to add into template
   citation
 }
+
+#' Insert or refresh the ISC citation section in the acknowledgments document
+#'
+#' @param subdir Path to the report directory containing `06_acknowledgments.qmd`.
+#' @param citation_text Formatted ISC citation string from [create_citation()].
+#' @returns Invisibly returns the path to the updated acknowledgments file, or `NULL`.
+#' @keywords internal
+#' @noRd
+update_isc_citation_doc <- function(subdir, citation_text) {
+  ack_files <- list.files(subdir, pattern = "acknowledgments\\.qmd$", full.names = TRUE)
+  if (length(ack_files) == 0) {
+    return(invisible(NULL))
+  }
+  ack_path <- ack_files[1]
+  ack_lines <- readLines(ack_path, warn = FALSE)
+  cit_idx <- grep("^#\\s+Citation\\s+\\{#sec-citation", ack_lines)
+  if (length(cit_idx) > 0) {
+    keep_end <- cit_idx[1] - 1
+    while (keep_end > 0 && !nzchar(trimws(ack_lines[keep_end]))) {
+      keep_end <- keep_end - 1
+    }
+    ack_lines <- if (keep_end > 0) ack_lines[seq_len(keep_end)] else character(0)
+  }
+  cit_lines <- unlist(stringr::str_split(sub("\\n$", "", citation_text), "\n"))
+  writeLines(c(ack_lines, cit_lines), ack_path)
+  invisible(ack_path)
+}

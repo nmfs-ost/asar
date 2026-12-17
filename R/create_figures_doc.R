@@ -8,6 +8,11 @@
 #'
 #' Default: `r paste(deparse(formals(create_figures_doc)[["figures_dir"]]), collapse = " ")`
 #'
+#' @param type String or `NULL`. Report template type; when `NULL`, detected
+#'   automatically from `subdir`.
+#'
+#' Default: `r paste(deparse(formals(create_figures_doc)[["type"]]), collapse = " ")`
+#'
 #' @details
 #' In the case that the figures document has already been created, a set of figures
 #' has already been added, and then more figures were added to the figures folder:
@@ -28,7 +33,9 @@
 #' )
 #' }
 create_figures_doc <- function(subdir = getwd(),
-                               figures_dir = getwd()) {
+                               figures_dir = getwd(),
+                               type = NULL) {
+  is_isc <- is_isc_report(subdir = subdir, type = type)
   empty_doc_text <- "Please refer to the `stockplotr` package downloaded from remotes::install_github('nmfs-ost/stockplotr') to add premade figures."
 
   fig_header <- "# Figures {#sec-figures}\n \n"
@@ -140,9 +147,10 @@ create_figures_doc <- function(subdir = getwd(),
 
   # create two-chunk system to plot each rda figure
   create_fig_chunks <- function(fig = NA,
-                                figures_dir = getwd()) {
+                                figures_dir = getwd(),
+                                is_exec_summary = FALSE) {
     fig_shortname <- stringr::str_remove(fig, "_figure.rda")
-    fig_prefix <- ifelse(grepl("^es_", fig_shortname), "suppfig", "fig")
+    fig_prefix <- if (isTRUE(is_isc) && isTRUE(is_exec_summary)) "suppfig" else "fig"
 
     ## import plot, caption, alt text
     figures_doc_plot_setup1 <- paste0(
@@ -168,7 +176,7 @@ rm(rda)\n
     figures_doc_plot_setup2 <- paste0(
       add_chunk(
         paste0(fig_shortname, "_plot"),
-        label = glue::glue("{fig_prefix}-{fig_shortname}"),
+        label = paste0(fig_prefix, "-", fig_shortname),
         chunk_option = c(
           "echo: false",
           "warning: false",
@@ -263,12 +271,32 @@ rm(rda)\n
       )
     }
 
+    es_path <- fs::path(subdir, "01_executive_summary.qmd")
+    es_content <- if (file.exists(es_path)) {
+      readLines(es_path, warn = FALSE)
+    } else {
+      character(0)
+    }
+
+    if (!is.null(selected_exec_sum_fig_list) && length(es_content) > 0) {
+      existing_es_figs <- vapply(selected_exec_sum_fig_list, function(x) {
+        fig_short <- stringr::str_remove(x, "_figure\\.rda$")
+        any(grepl(x, es_content, fixed = TRUE)) ||
+          any(grepl(paste0("fig-", fig_short, "-setup"), es_content, fixed = TRUE))
+      }, FUN.VALUE = logical(1))
+      selected_exec_sum_fig_list <- selected_exec_sum_fig_list[!existing_es_figs]
+      if (length(selected_exec_sum_fig_list) == 0) {
+        selected_exec_sum_fig_list <- NULL
+      }
+    }
+
     if (!is.null(selected_exec_sum_fig_list)) {
       es_figures_doc <- ""
       for (i in seq_along(selected_exec_sum_fig_list)) {
         fig_chunk <- create_fig_chunks(
           fig = selected_exec_sum_fig_list[i],
-          figures_dir = figures_dir
+          figures_dir = figures_dir,
+          is_exec_summary = TRUE
         )
 
         es_figures_doc <- paste0(
@@ -276,16 +304,19 @@ rm(rda)\n
           # ,"{{< pagebreak >}} \n\n"
         )
       }
-      es_figures_doc <- paste0(
-        # setup chunk
+      es_setup_chunk <- if (!any(grepl("#| label: 'set-rda-dir-figs-es'", es_content, fixed = TRUE))) {
         paste0(
           add_chunk(
             glue::glue("figures_dir <- fs::path('{figures_dir}', 'figures')"),
             label = "set-rda-dir-figs-es"
           ),
           "\n"
-        ),
-        # figure chunks
+        )
+      } else {
+        ""
+      }
+      es_figures_doc <- paste0(
+        es_setup_chunk,
         es_figures_doc
       )
     }

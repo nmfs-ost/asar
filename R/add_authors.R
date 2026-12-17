@@ -59,18 +59,23 @@ add_authors <- function(
       }
     }
 
-    # Pull all author names from prev_skeleton
+    # Pull top-level author names (2-space indent) rather than nested affiliation names
     author_prev <- grep(
-      "\\- name:\\s*'",
+      "^\\s{2}- name:\\s*'",
       prev_skeleton,
       value = TRUE
     )
-
-    # Remove every second occurance of "-name"
-    if (length(author_prev) <= 2) {
-      author_prev <- author_prev[1]
-    } else {
-      author_prev <- author_prev[seq(1, length(author_prev), 2)]
+    if (length(author_prev) == 0) {
+      author_prev <- grep(
+        "\\- name:\\s*'",
+        prev_skeleton,
+        value = TRUE
+      )
+      if (length(author_prev) <= 2) {
+        author_prev <- author_prev[1]
+      } else {
+        author_prev <- author_prev[seq(1, length(author_prev), 2)]
+      }
     }
 
     # Remove everything but the name
@@ -100,10 +105,17 @@ add_authors <- function(
     # print("inside author==1")
     if (rerender_skeleton) {
       author_lines <- grep(
-        "\\- name:\\s*'",
+        "^\\s{2}- name:\\s*'",
         prev_skeleton,
         value = TRUE
       )
+      if (length(author_lines) == 0) {
+        author_lines <- grep(
+          "\\- name:\\s*'",
+          prev_skeleton,
+          value = TRUE
+        )
+      }
       authors_prev <- sub(
         ".*\\- name:\\s*'([^']+)'.*",
         "\\1",

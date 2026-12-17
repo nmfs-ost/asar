@@ -189,26 +189,33 @@ rerender_skeleton <- function(
   }
 
   #### Adjust the title ----
-  old_title <- sub("title: ", "", prev_skeleton[grep("title:", prev_skeleton)])
-  if (old_title == "'Stock Assessment Report Template'") {
-    title <- sub("title: ", "", prev_skeleton[grep("title:", prev_skeleton)])
-    if (title == "'Stock Assessment Report Template'" & (!is.null(office) | !is.null(species) | !is.null(region))) {
-      title <- create_title(
-        office = office,
-        species = species,
-        spp_latin = spp_latin,
-        region = region,
-        type = type,
-        year = year
-      )
+  old_title <- trimws(sub("title: ", "", prev_skeleton[grep("title:", prev_skeleton)]))
+  if (title == "[TITLE]") {
+    if (old_title %in% c(
+      "'Stock Assessment Report Template'",
+      "Stock Assessment Report Template",
+      "'International Stock Assessment Report Template'",
+      "International Stock Assessment Report Template"
+    )) {
+      title <- old_title
+      if (!is.null(office) || (!is.null(species) && species != "species") || !is.null(region)) {
+        title <- create_title(
+          office = office,
+          species = species,
+          spp_latin = spp_latin,
+          region = region,
+          type = type,
+          year = year
+        )
+      }
+    } else {
+      # replace year
+      title <- stringr::str_replace(old_title, "[0-9]+", as.character(year))
     }
-  } else {
-    # replace year
-    title <- stringr::str_replace(old_title, "[0-9]+", as.character(year))
-  }
-  # Replace species name in title if not changed
-  if (grepl(tolower(prev_species), tolower(title))) {
-    title <- glue::glue("{stringr::str_replace(title, stringr::regex(prev_species, ignore_case = TRUE), species)}")
+    # Replace species name in title if not changed
+    if (grepl(tolower(prev_species), tolower(title))) {
+      title <- glue::glue("{stringr::str_replace(title, stringr::regex(prev_species, ignore_case = TRUE), species)}")
+    }
   }
 
   #### Initialize bib name ----
@@ -387,6 +394,13 @@ rerender_skeleton <- function(
       file_dir,
       overwrite = TRUE
     ) |> suppressWarnings()
+    if (tolower(type) == "isc") {
+      file.copy(
+        system.file("resources", "preamble_isc.R", package = "asar"),
+        file_dir,
+        overwrite = TRUE
+      ) |> suppressWarnings()
+    }
 
     preamble <- add_chunk(
       paste0(
@@ -397,6 +411,7 @@ rerender_skeleton <- function(
         "  ", "dplyr::mutate(estimate = as.numeric(estimate), \n",
         "  ", "  ", "uncertainty = as.numeric(uncertainty)) \n",
         "source(\"preamble.R\") \n",
+        if (tolower(type) == "isc") "source(\"preamble_isc.R\") \n" else "",
         "# Available quantities\n",
         "start_year\n",
         "end_year\n",
@@ -427,6 +442,18 @@ rerender_skeleton <- function(
 
   #### citation ----
   if (tolower(type) == "isc") {
+    yaml_vec <- unlist(stringr::str_split(yaml, "\n"))
+    yaml_authors <- sub("^\\s{2}- name:\\s*'([^']+)'.*$", "\\1", grep("^\\s{2}- name:\\s*'", yaml_vec, value = TRUE))
+    yaml_authors <- trimws(yaml_authors)
+    yaml_authors <- yaml_authors[nzchar(yaml_authors) & yaml_authors != "FIRST LAST"]
+    isc_authors <- if (length(yaml_authors) > 0) yaml_authors else authors
+    isc_cit <- create_citation(
+      authors = isc_authors,
+      title = trimws(as.character(title)),
+      year = year,
+      type = type
+    )
+    update_isc_citation_doc(file_dir, isc_cit)
     citation <- ""
   } else if (title != "[TITLE]" | !is.null(species) | !is.null(year) | !is.null(authors)) {
     citation_line <- grep("Please cite this publication as:", prev_skeleton) + 2
