@@ -2,7 +2,7 @@
 % Please edit documentation in R/format_quarto.R
 \name{format_quarto}
 \alias{format_quarto}
-\title{Add Formatting Arguments for YAML Header}
+\title{Add formatting arguments to a Quarto YAML header}
 \usage{
 format_quarto(format = "pdf", type = "sar")
 }
@@ -16,19 +16,21 @@ Options: "pdf", "html"}
 
 \item{type}{String. Report template type.
 
-Default: "sar" (a NOAA standard "Stock Assessment Report")
+Default: "sar"
 
 Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation)}
 }
 \value{
-This function returns part of a quarto YAML header
-involved in formatting the document during rendering.
+A character string containing YAML formatting options.
 }
 \description{
-Add Formatting Arguments for YAML Header
+Add formatting arguments to a Quarto YAML header
 }
 \examples{
 \dontrun{
 format_quarto(format = "pdf")
 }
+}
+\seealso{
+\code{\link[=create_yaml]{create_yaml()}}, \code{\link[=create_template]{create_template()}}
 }

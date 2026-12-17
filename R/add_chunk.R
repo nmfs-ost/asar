@@ -1,16 +1,27 @@
-#' Write R chunk to template
+#' Write an R chunk to a template
 #'
 #' @param x String. Content to be written within the R chunk. Wrap in quotation marks ("").
-#' @param label String. The name of the chunk in the 'label:' section of the R code chunk.
-#'  This should be in snakecase (i.e., in which words are written in lowercase and
-#'   connected by underscores).
-#' @param add_option Logical. TRUE/FALSE; Option to add additional chunk options. Default is false.
-#' @param chunk_option List. Chunk options to add. For example: c("output: true", "error: false)
-#' @param rmark_option List. Chunk options to add after indicating the language of the chunk as used in Rmarkdown.
+#' @param label String or `NULL`. Name of the chunk in the `label:` section.
+#'   Use snake case.
 #'
-#' @return Write an additional R chunk into the template using this function.
-#'         The code can be written as usual, just remember to put it entirely
-#'         in quotes for the function to render it properly
+#' Default: `r paste(deparse(formals(add_chunk)[["label"]]), collapse = " ")`
+#'
+#' @param add_option Logical. TRUE/FALSE; indicate whether to add chunk options.
+#'
+#' Default: `r paste(deparse(formals(add_chunk)[["add_option"]]), collapse = " ")`
+#'
+#' @param chunk_option Character vector. Chunk options to add when `add_option`
+#'   is `TRUE`.
+#'
+#' Default: `r paste(deparse(formals(add_chunk)[["chunk_option"]]), collapse = " ")`
+#'
+#' @param rmark_option Character vector or `NULL`. Additional options to add to
+#'   the R chunk header.
+#'
+#' Default: `r paste(deparse(formals(add_chunk)[["rmark_option"]]), collapse = " ")`
+#'
+#' @returns A character string containing an R code chunk with the code supplied
+#'   in `x`.
 #' @export
 #'
 #' @examples add_chunk("plot(cars$speed, cars$distance)")

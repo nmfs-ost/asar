@@ -11,14 +11,14 @@ export_split_tbls(
 )
 }
 \arguments{
-\item{tables_dir}{Path. Location of the "tables" folder, which contains tables
-files.}
+\item{tables_dir}{Path. Directory containing the \code{tables} folder. Required.}
 
-\item{plot_name}{String. Name of the .rda file containing the table}
+\item{plot_name}{String. Name of the RDA file containing the table.}
 
-\item{essential_columns}{List. The columns that will be retained between the split
-tables, formatted as a sequence (e.g., 1:2 for columns 1-2, or 1 for a single
-column). Example: for the indices table, this could be the year column.}
+\item{essential_columns}{Numeric or character vector. Columns to repeat in
+each split table, specified by column position or name. Pass \code{NULL} to
+repeat no columns. Columns formatted as a sequence (e.g., 1:2 for columns 1-2, or 1 for a single
+column). Example: for the indices table, this could be the year column. This argument is required.}
 }
 \value{
 The number of split tables

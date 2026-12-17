@@ -1,9 +1,10 @@
-#' Add Formatting Arguments for YAML Header
+#' Add formatting arguments to a Quarto YAML header
 #'
 #' @inheritParams create_template
 #'
-#' @return This function returns part of a quarto YAML header
-#' involved in formatting the document during rendering.
+#' @returns A character string containing YAML formatting options.
+#'
+#' @seealso [create_yaml()], [create_template()]
 #' @export
 #'
 #' @examples

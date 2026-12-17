@@ -2,7 +2,7 @@
 % Please edit documentation in R/update_report.R
 \name{update_report}
 \alias{update_report}
-\title{Call previous assessment report and update}
+\title{Copy and then update a previous stock assessment report}
 \usage{
 update_report(
   file_dir = getwd(),
@@ -22,13 +22,13 @@ update_report(
 )
 }
 \arguments{
-\item{file_dir}{String of the path where the new report folder and files
-should be located. Required.
+\item{file_dir}{Path. Directory where the new report folder and files
+should be located.
 
-Default: The working directory (\code{getwd()})}
+Default: getwd()}
 
-\item{previous_file_dir}{String of the path where the previous report files
-are located. Required.}
+\item{previous_file_dir}{Path. Directory containing the previous report.
+Required.}
 
 \item{authors}{String. A character vector of author names and affiliations.
 For example, a Jane Doe at the NWFSC Seattle, Washington office
@@ -52,7 +52,7 @@ Default: NULL}
 
 \item{year}{Number. Year the assessment is conducted.
 
-Default: the year in which the report is rendered.}
+Default: format(as.POSIXct(Sys.Date(), format = "\%YYYY-\%mm-\%dd"), "\%Y")}
 
 \item{format}{String. Report rendering format. Note: "docx" is currently unsupported
 and will default to "pdf".
@@ -67,12 +67,11 @@ Example: "US West Coast".
 
 Default: NULL}
 
-\item{custom_sections}{Logical. Indicate whether the previous report had a
-customized sectioning. If TRUE, the report outline will mimic the previous
-report. If FALSE, the report will include the full standard guidelines outline
-along with any custom sectioning from the previous report.
+\item{custom_sections}{Logical. TRUE/FALSE; indicate whether to retain the previous report's
+customized sectioning. If \code{TRUE}, the outline follows the previous report;
+if \code{FALSE}, it uses the standard outline and carries over custom sections.
 
-Default: FALSE}
+Default: TRUE}
 
 \item{new_section}{String. Names of section(s) (e.g., "Special Section") or
 subsection(s) (e.g., a section within the introduction) that will be
@@ -94,29 +93,31 @@ Default: NULL}
 \item{figures_dir}{Path. The location of the "figures" folder, which contains
 figures files
 
-Default: the working directory}
+Default: getwd()}
 
 \item{tables_dir}{Path. The location of the "tables" folder, which contains tables
 files
 
-Default: the working directory}
+Default: getwd()}
 
-\item{reset_tables_and_figures}{Logical indicating whether to reset tables
-and figures Quarto documents.
+\item{reset_tables_and_figures}{Logical. TRUE/FALSE; indicate whether to
+reset the tables and figures Quarto documents.
 
 Default: FALSE}
 
-\item{reset_authors}{Logical indicating whether to reset authorship for the
-report. Only will work if authors argument is also used.
+\item{reset_authors}{Logical. TRUE/FALSE; indicate whether to reset report
+authorship; only applies when \code{authors} is also supplied.
 
 Default: FALSE}
 }
 \value{
-Creates a new folder of pre-filled assessment report files for the
+The result of the final file operation when report documents are
+reset; otherwise, \code{NULL}. The main effect is creating and updating report
+files in \code{file_dir}-- i.e., a new folder of pre-filled assessment report files for the
 next assessment cycle.
 }
 \description{
-Call previous assessment report and update
+Copy and then update a previous stock assessment report
 }
 \details{
 This function is designed so a report made from \code{asar::create_template()} can
@@ -154,4 +155,8 @@ update_report(
   reset_authors = TRUE
 )
 }
+}
+\seealso{
+\code{\link[=create_template]{create_template()}}, \code{\link[=rerender_skeleton]{rerender_skeleton()}}, \code{\link[=create_figures_doc]{create_figures_doc()}},
+\code{\link[=create_tables_doc]{create_tables_doc()}}
 }
