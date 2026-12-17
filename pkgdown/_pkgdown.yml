@@ -44,6 +44,8 @@ navbar:
         href: articles/faqs.html
       - text: Captions/Alt Text in Alternative Workflows
         href: articles/caps-alttext-alt-workflows.html
+      - text: Collaborative Writing (trackdown)
+        href: articles/collaborative_workflows.html
 
     examples:
       text: Example Reports
