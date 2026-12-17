@@ -1,6 +1,6 @@
-# Add tagging structure to latex documents produced from quarto
+# Add tagging structure to LaTeX documents produced from Quarto
 
-Add tagging structure to latex documents produced from quarto
+Add tagging structure to LaTeX documents produced from Quarto
 
 ## Usage
 
@@ -17,38 +17,47 @@ add_tagging(
 
 - x:
 
-  Path. The name of the .tex file to modify.
+  Path. Name of the `.tex` file to modify.
 
-  Default: "...skeleton.tex"
+  Default:
+  `list.files(getwd())[grep("skeleton.tex", list.files(getwd()))]`
 
 - dir:
 
   Path. The directory containing the .tex file.
 
-  Default: the working directory
-  ([`getwd()`](https://rdrr.io/r/base/getwd.html)).
+  Default: getwd()
 
 - compile:
 
-  Logical. TRUE/FALSE; If TRUE, renders the .tex file into a .pdf after
-  modifications are complete.
+  Logical. TRUE/FALSE; indicate whether to render the modified `.tex`
+  file to PDF.
 
   Default: TRUE
 
 - rename:
 
-  String. Optional new name for the modified .tex file (exclude the
-  ".tex" extension). If NULL, the original file is overwritten.
+  String or `NULL`. Optional new name for the modified `.tex` file,
+  without the extension. If `NULL`, the original file is overwritten.
 
   Default: NULL
 
 ## Value
 
-This function was made to help add in latex packages and content
-associated with PDF tagging. Quarto does not allow the user to edit
-anything before documentclass, so this function alters the rendered .tex
-file. Flextable-based tables will not be tagged as flextable is not
-compatible with tagpdf.
+The PDF compilation result when `compile` is `TRUE`; otherwise, `NULL`.
+Modifies the `.tex` file.
+
+## Details
+
+This function adds the LaTeX packages and content needed for PDF
+tagging. It modifies the rendered `.tex` file because Quarto does not
+allow edits before `documentclass`. Flextable-based tables are not
+tagged because flextable is not compatible with `tagpdf`.
+
+## See also
+
+[`add_accessibility()`](nmfs-ost.github.io/asar/reference/add_accessibility.md),
+[`add_alttext()`](nmfs-ost.github.io/asar/reference/add_alttext.md)
 
 ## Examples
 

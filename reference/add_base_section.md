@@ -1,6 +1,6 @@
-# Add selected sections to outline
+# Add selected sections to an outline
 
-Add selected sections to outline
+Add selected sections to an outline
 
 ## Usage
 
@@ -25,8 +25,12 @@ add_base_section(custom_sections = NULL)
 
 ## Value
 
-Call and copy the sections in the package templates to create an outline
-for a stock assessment
+A list of filenames for the selected sections in the package templates.
+
+## See also
+
+[`add_section()`](nmfs-ost.github.io/asar/reference/add_section.md),
+[`create_template()`](nmfs-ost.github.io/asar/reference/create_template.md)
 
 ## Examples
 

@@ -70,18 +70,18 @@
 
 
 <dl><dt id="arg-tables-dir">tables_dir<a class="anchor" aria-label="anchor" href="#arg-tables-dir"></a></dt>
-<dd><p>Path. Location of the "tables" folder, which contains tables
-files.</p></dd>
+<dd><p>Path. Directory containing the <code>tables</code> folder. Required.</p></dd>
 
 
 <dt id="arg-plot-name">plot_name<a class="anchor" aria-label="anchor" href="#arg-plot-name"></a></dt>
-<dd><p>String. Name of the .rda file containing the table</p></dd>
+<dd><p>String. Name of the RDA file containing the table.</p></dd>
 
 
 <dt id="arg-essential-columns">essential_columns<a class="anchor" aria-label="anchor" href="#arg-essential-columns"></a></dt>
-<dd><p>List. The columns that will be retained between the split
-tables, formatted as a sequence (e.g., 1:2 for columns 1-2, or 1 for a single
-column). Example: for the indices table, this could be the year column.</p></dd>
+<dd><p>Numeric or character vector. Columns to repeat in
+each split table, specified by column position or name. Pass <code>NULL</code> to
+repeat no columns. Columns formatted as a sequence (e.g., 1:2 for columns 1-2, or 1 for a single
+column). Example: for the indices table, this could be the year column. This argument is required.</p></dd>
 
 </dl></div>
     <div class="section level2">

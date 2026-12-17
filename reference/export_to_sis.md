@@ -16,7 +16,7 @@ export_to_sis(sis_data_dir = getwd())
   Location of the sis_assmt_template.csv and sis_ts_template.csv files,
   both of which are required.
 
-  Default: The working directory.
+  Default: getwd()
 
 ## Details
 

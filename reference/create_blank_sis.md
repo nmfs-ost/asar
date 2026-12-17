@@ -12,15 +12,20 @@ create_blank_sis(dir = getwd())
 
 - dir:
 
-  Location to save blank templates ("sis_assmt_template.csv" and
-  "sis_ts_template.csv") used to hold data that will be transmitted to
-  SIS.
+  Path. Directory in which to save the blank SIS templates
+  ("sis_assmt_template.csv" and "sis_ts_template.csv") used to hold data
+  that will be transmitted to SIS.
 
-  Default: the working directory (getwd())
+  Default: getwd()
 
 ## Value
 
-"sis_assmt_template.csv" and "sis_ts_template.csv" files.
+Download status values for any templates created, or `NULL` if both
+files already exist. Creates the templates in `dir` when needed.
+
+## See also
+
+[`export_to_sis()`](nmfs-ost.github.io/asar/reference/export_to_sis.md)
 
 ## Examples
 

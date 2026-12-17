@@ -31,9 +31,10 @@ add_authors(authors, rerender_skeleton = FALSE, prev_skeleton = NULL)
 
 - rerender_skeleton:
 
-  TRUE/FALSE; Update the skeleton YAML and structure (R parameters,
-  preamble, and skeleton sectioning) if relevant or indicated. All files
-  in your folder, such as the `.qmd` child docs, will remain as is.
+  Logical. TRUE/FALSE; indicate whether to update the skeleton YAML and
+  structure (R parameters, preamble, and skeleton sectioning) if
+  relevant or indicated. All files in your folder, such as the `.qmd`
+  child docs, will remain as is.
 
   Default: FALSE
 

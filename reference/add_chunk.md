@@ -1,6 +1,6 @@
-# Write R chunk to template
+# Write an R chunk to a template
 
-Write R chunk to template
+Write an R chunk to a template
 
 ## Usage
 
@@ -23,30 +23,34 @@ add_chunk(
 
 - label:
 
-  String. The name of the chunk in the 'label:' section of the R code
-  chunk. This should be in snakecase (i.e., in which words are written
-  in lowercase and connected by underscores).
+  String or `NULL`. Name of the chunk in the `label:` section. Use snake
+  case.
+
+  Default: NULL
 
 - add_option:
 
-  Logical. TRUE/FALSE; Option to add additional chunk options. Default
-  is false.
+  Logical. TRUE/FALSE; indicate whether to add chunk options.
+
+  Default: TRUE
 
 - chunk_option:
 
-  List. Chunk options to add. For example: c("output: true", "error:
-  false)
+  Character vector. Chunk options to add when `add_option` is `TRUE`.
+
+  Default: c("warnings: false", "eval: true")
 
 - rmark_option:
 
-  List. Chunk options to add after indicating the language of the chunk
-  as used in Rmarkdown.
+  Character vector or `NULL`. Additional options to add to the R chunk
+  header.
+
+  Default: NULL
 
 ## Value
 
-Write an additional R chunk into the template using this function. The
-code can be written as usual, just remember to put it entirely in quotes
-for the function to render it properly
+A character string containing an R code chunk with the code supplied in
+`x`.
 
 ## Examples
 

@@ -1,6 +1,6 @@
-# Generate Citation for Stock Assessment Report
+# Generate a citation for a stock assessment report
 
-Generate Citation for Stock Assessment Report
+Generate a citation for a stock assessment report
 
 ## Usage
 
@@ -39,19 +39,31 @@ create_citation(
   [`asar::create_title()`](nmfs-ost.github.io/asar/reference/create_title.md).
   Example: "Management Track Assessments Spring 2024".
 
-  Default: `[TITLE]`. If species and region are provided, a title will
-  be generated based on the report type, species, and region.
+  If species and region are provided, a title will be generated based on
+  the report type, species, and region.
+
+  Default: `"[TITLE]"`
 
 - year:
 
   Number. Year the assessment is conducted.
 
-  Default: the year in which the report is rendered.
+  Default: format(as.POSIXct(Sys.Date(), format = "%YYYY-%mm-%dd"),
+  "%Y")
 
 ## Value
 
-Generate a citation for use in publications and other references
-associated with the stock assessment report produced with `asar`.
+A character string containing a citation for the report.
+
+## Details
+
+If `authors` is `NULL` or contains an empty value, the returned citation
+contains placeholders for the author and publication year.
+
+## See also
+
+[`create_template()`](nmfs-ost.github.io/asar/reference/create_template.md),
+[`create_title()`](nmfs-ost.github.io/asar/reference/create_title.md)
 
 ## Examples
 

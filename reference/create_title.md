@@ -1,6 +1,6 @@
-# Write Stock Assessment Report Title
+# Create a stock assessment report title
 
-Write Stock Assessment Report Title
+Create a stock assessment report title
 
 ## Usage
 
@@ -22,7 +22,7 @@ create_title(
 
   String. Report template type.
 
-  Default: "sar" (a NOAA standard "Stock Assessment Report")
+  Default: "sar"
 
   Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management
   Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock
@@ -61,16 +61,24 @@ create_title(
 
   Number. Year the assessment is conducted.
 
-  Default: the year in which the report is rendered.
+  Default: format(as.POSIXct(Sys.Date(), format = "%YYYY-%mm-%dd"),
+  "%Y")
 
 - complex:
 
-  Logical. TRUE/FALSE; Is this a species complex? Default is false.
+  Logical or `NULL`. TRUE/FALSE; indicate whether the species is a
+  species complex.
+
+  Default: NULL
 
 ## Value
 
-Return a string containing a title for a NOAA Fisheries stock assessment
-report.
+A character string containing the report title.
+
+## See also
+
+[`create_template()`](nmfs-ost.github.io/asar/reference/create_template.md),
+[`create_citation()`](nmfs-ost.github.io/asar/reference/create_citation.md)
 
 ## Examples
 

@@ -66,14 +66,19 @@
 
 
 <dl><dt id="arg-dir">dir<a class="anchor" aria-label="anchor" href="#arg-dir"></a></dt>
-<dd><p>Location to save blank templates ("sis_assmt_template.csv" and "sis_ts_template.csv") used to
+<dd><p>Path. Directory in which to save the blank SIS templates ("sis_assmt_template.csv" and "sis_ts_template.csv") used to
 hold data that will be transmitted to SIS.</p>
-<p>Default: the working directory (getwd())</p></dd>
+<p>Default: getwd()</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>"sis_assmt_template.csv" and "sis_ts_template.csv" files.</p>
+    <p>Download status values for any templates created, or <code>NULL</code> if both
+files already exist. Creates the templates in <code>dir</code> when needed.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
+    <div class="dont-index"><p><code><a href="export_to_sis.html">export_to_sis()</a></code></p></div>
     </div>
 
     <div class="section level2">

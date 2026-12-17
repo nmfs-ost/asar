@@ -1,6 +1,6 @@
-# Add New Section or Subsection to Template
+# Add a new section or subsection to a template
 
-Add New Section or Subsection to Template
+Add a new section or subsection to a template
 
 ## Usage
 
@@ -17,9 +17,11 @@ add_section(
 
 - subdir:
 
-  Path. Directory where the new sections will be saved. In the
-  create_template function, this defaults to the location where the
-  template is saved.
+  Path or `NULL`. Directory where the new section files are saved. In
+  create_template, this defaults to the location where the template is
+  saved.
+
+  Default: NULL
 
 - custom_sections:
 
@@ -57,12 +59,21 @@ add_section(
 
 ## Value
 
-Add an additional section or subsection to the report template if it is
-not already present in the default template. This provides the option to
-add it as a section before or after an existing section, or within a
-section as a child document. For developers: this function creates a
-list of sections that will be added to the skeleton file made from
-create_template.
+The updated section list when `custom_sections` is supplied; otherwise,
+`NULL`.
+
+## Details
+
+New sections can be placed before ("before-") or after ("after-") an
+existing section, or within ("in-") a section as a child document. The
+function creates the files and section list used by
+[`create_template()`](nmfs-ost.github.io/asar/reference/create_template.md).
+
+## See also
+
+[`create_template()`](nmfs-ost.github.io/asar/reference/create_template.md),
+[`add_base_section()`](nmfs-ost.github.io/asar/reference/add_base_section.md),
+[`add_child()`](nmfs-ost.github.io/asar/reference/add_child.md)
 
 ## Examples
 

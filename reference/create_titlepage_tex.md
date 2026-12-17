@@ -1,6 +1,6 @@
-# Create a title page latex document
+# Create a title-page LaTeX document
 
-Create a title page latex document
+Create a title-page LaTeX document
 
 ## Usage
 
@@ -12,18 +12,25 @@ create_titlepage_tex(office = "", subdir, species = "")
 
 - office:
 
-  String. Primary science center writing the document
+  String. Primary science center writing the document.
+
+  Default: ""
 
 - subdir:
 
-  Path. Directory where files are going to be held
+  Path. Directory in which to write the document. Required.
 
 - species:
 
-  String. Target species for assessment
+  String. Target species for the assessment.
+
+  Default: ""
 
 ## Value
 
-Create a \_titlepage.tex document that contains formatting options for a
-cover page. The only thing that changes currently is the primary
-author's fishery science center.
+`NULL`. Writes `_titlepage.tex`, which contains formatting options for a
+cover page, to `subdir`.
+
+## See also
+
+[`create_template()`](nmfs-ost.github.io/asar/reference/create_template.md)

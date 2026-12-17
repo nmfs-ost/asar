@@ -1,6 +1,6 @@
-# Add Formatting Arguments for YAML Header
+# Add formatting arguments to a Quarto YAML header
 
-Add Formatting Arguments for YAML Header
+Add formatting arguments to a Quarto YAML header
 
 ## Usage
 
@@ -23,7 +23,7 @@ format_quarto(format = "pdf", type = "sar")
 
   String. Report template type.
 
-  Default: "sar" (a NOAA standard "Stock Assessment Report")
+  Default: "sar"
 
   Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management
   Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock
@@ -31,8 +31,12 @@ format_quarto(format = "pdf", type = "sar")
 
 ## Value
 
-This function returns part of a quarto YAML header involved in
-formatting the document during rendering.
+A character string containing YAML formatting options.
+
+## See also
+
+[`create_yaml()`](nmfs-ost.github.io/asar/reference/create_yaml.md),
+[`create_template()`](nmfs-ost.github.io/asar/reference/create_template.md)
 
 ## Examples
 

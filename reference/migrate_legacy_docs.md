@@ -22,7 +22,7 @@ migrate_legacy_docs(subdir, doc_type, rerender_skeleton = FALSE)
 
 - rerender_skeleton:
 
-  Logical. TRUE/FALSE; Indicate if rerendering is active.
+  Logical. TRUE/FALSE; indicate whether rerendering is active.
 
   Default: FALSE
 

@@ -12,11 +12,11 @@ ID_tbl_width_class(tables_dir, plot_name, portrait_pg_width)
 
 - tables_dir:
 
-  Path. Location of the "tables" folder, which contains tables files.
+  Path. Directory containing the `tables` folder. Required.
 
 - plot_name:
 
-  String. Name of the .rda file containing the table
+  String. Name of the RDA file containing the table.
 
 - portrait_pg_width:
 

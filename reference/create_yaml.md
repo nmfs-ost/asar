@@ -1,6 +1,6 @@
-# Create string for yml header in quarto file
+# Create a YAML header for a Quarto document
 
-Create string for yml header in quarto file
+Create a YAML header for a Quarto document
 
 ## Usage
 
@@ -75,21 +75,24 @@ create_yaml(
 
 - year:
 
-  Number. Year the assessment is conducted.
+  Number or `NULL`. Year of the assessment.
 
-  Default: the year in which the report is rendered.
+  Default: NULL
 
 - bib_name:
 
-  String. Name of a bib file being added into the yaml. For example,
-  "asar.bib".
+  String or `NULL`. Name of the bibliography file to add to the YAML
+  (for example, `"asar.bib"`).
+
+  Default: NULL
 
 - author_list:
 
-  A vector of strings containing pre-formatted author names and
-  affiliations that would be found in the format in a yaml of a quarto
-  file when using base R function
-  [`cat()`](https://rdrr.io/r/base/cat.html).
+  Character vector or `NULL`. Preformatted author names and affiliations
+  for the YAML made with
+  [`add_authors()`](nmfs-ost.github.io/asar/reference/add_authors.md).
+
+  Default: NULL
 
 - title:
 
@@ -97,32 +100,40 @@ create_yaml(
   [`asar::create_title()`](nmfs-ost.github.io/asar/reference/create_title.md).
   Example: "Management Track Assessments Spring 2024".
 
-  Default: `[TITLE]`. If species and region are provided, a title will
-  be generated based on the report type, species, and region.
+  If species and region are provided, a title will be generated based on
+  the report type, species, and region.
+
+  Default: `"[TITLE]"`
 
 - rerender_skeleton:
 
-  TRUE/FALSE; Update the skeleton YAML and structure (R parameters,
-  preamble, and skeleton sectioning) if relevant or indicated. All files
-  in your folder, such as the `.qmd` child docs, will remain as is.
+  Logical. TRUE/FALSE; indicate whether to update the existing skeleton
+  YAML and structure (R parameters, preamble, and sectioning). Other
+  files, such as `.qmd` child documents, remain unchanged.
 
   Default: FALSE
 
 - prev_skeleton:
 
-  List. Vector of strings containing all the lines of the previous
-  skeleton file. File is read in using the function readLines from base
-  R.
+  Character vector or `NULL`. Lines from the existing skeleton file,
+  typically read with
+  [`readLines()`](https://rdrr.io/r/base/readLines.html).
+
+  Default: NULL
 
 - prev_format:
 
-  String. Format that the previous skeleton was directed to render to.
-  Parameter is inherited from create_template.
+  String or `NULL`. Format used by the existing skeleton. Inherited from
+  [`create_template()`](nmfs-ost.github.io/asar/reference/create_template.md).
+
+  Default: NULL
 
 - parameters:
 
-  Logical indicating whether to include parameters in the yaml. Default
-  is TRUE.
+  Logical. TRUE/FALSE; indicate whether to include parameters in the
+  YAML.
+
+  Default: TRUE
 
 - custom_params:
 
@@ -138,16 +149,18 @@ create_yaml(
 
   String. Report template type.
 
-  Default: "sar" (a NOAA standard "Stock Assessment Report")
-
-  Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management
-  Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock
-  Assessment and Fishery Evaluation)
+  Default: "SAR"
 
 ## Value
 
-Create a string indicating the important formatting pieces for a quarto
-file for a stock assessment report.
+A character string containing the YAML header.
+
+## See also
+
+[`add_authors()`](nmfs-ost.github.io/asar/reference/add_authors.md),
+[`format_quarto()`](nmfs-ost.github.io/asar/reference/format_quarto.md),
+[`create_template()`](nmfs-ost.github.io/asar/reference/create_template.md),
+[`rerender_skeleton()`](nmfs-ost.github.io/asar/reference/rerender_skeleton.md)
 
 ## Examples
 

@@ -1,6 +1,6 @@
-# Create in-header latex document
+# Create an in-header LaTeX document
 
-Create in-header latex document
+Create an in-header LaTeX document
 
 ## Usage
 
@@ -12,17 +12,32 @@ create_inheader_tex(species = NULL, year = NULL, subdir, bib_file = TRUE)
 
 - species:
 
-  String. Common species name - used for footer
+  String or `NULL`. Common species name used in the page header.
+
+  Default: NULL
 
 - year:
 
-  Number. Year assessment is conducted
+  Number or `NULL`. Assessment year. If `NULL`, the current year is
+  used.
+
+  Default: NULL
 
 - subdir:
 
-  Path. Directory where other files will be copied into
+  Path. Directory in which to write the document. Required.
+
+- bib_file:
+
+  Logical. TRUE/FALSE; indicate whether to include the `journals`
+  bibliography package.
+
+  Default: TRUE
 
 ## Value
 
-Create an in-header latex document that dynamically changes based on the
-species and year along with other factors.
+`NULL`. Writes `in-header.tex` to `subdir`.
+
+## See also
+
+[`create_template()`](nmfs-ost.github.io/asar/reference/create_template.md)

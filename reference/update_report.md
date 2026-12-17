@@ -1,6 +1,6 @@
-# Call previous assessment report and update
+# Copy and then update a previous stock assessment report
 
-Call previous assessment report and update
+Copy and then update a previous stock assessment report
 
 ## Usage
 
@@ -27,16 +27,14 @@ update_report(
 
 - file_dir:
 
-  String of the path where the new report folder and files should be
-  located. Required.
+  Path. Directory where the new report folder and files should be
+  located.
 
-  Default: The working directory
-  ([`getwd()`](https://rdrr.io/r/base/getwd.html))
+  Default: getwd()
 
 - previous_file_dir:
 
-  String of the path where the previous report files are located.
-  Required.
+  Path. Directory containing the previous report. Required.
 
 - authors:
 
@@ -71,7 +69,8 @@ update_report(
 
   Number. Year the assessment is conducted.
 
-  Default: the year in which the report is rendered.
+  Default: format(as.POSIXct(Sys.Date(), format = "%YYYY-%mm-%dd"),
+  "%Y")
 
 - format:
 
@@ -92,12 +91,12 @@ update_report(
 
 - custom_sections:
 
-  Logical. Indicate whether the previous report had a customized
-  sectioning. If TRUE, the report outline will mimic the previous
-  report. If FALSE, the report will include the full standard guidelines
-  outline along with any custom sectioning from the previous report.
+  Logical. TRUE/FALSE; indicate whether to retain the previous report's
+  customized sectioning. If `TRUE`, the outline follows the previous
+  report; if `FALSE`, it uses the standard outline and carries over
+  custom sections.
 
-  Default: FALSE
+  Default: TRUE
 
 - new_section:
 
@@ -125,32 +124,34 @@ update_report(
   Path. The location of the "figures" folder, which contains figures
   files
 
-  Default: the working directory
+  Default: getwd()
 
 - tables_dir:
 
   Path. The location of the "tables" folder, which contains tables files
 
-  Default: the working directory
+  Default: getwd()
 
 - reset_tables_and_figures:
 
-  Logical indicating whether to reset tables and figures Quarto
-  documents.
+  Logical. TRUE/FALSE; indicate whether to reset the tables and figures
+  Quarto documents.
 
   Default: FALSE
 
 - reset_authors:
 
-  Logical indicating whether to reset authorship for the report. Only
-  will work if authors argument is also used.
+  Logical. TRUE/FALSE; indicate whether to reset report authorship; only
+  applies when `authors` is also supplied.
 
   Default: FALSE
 
 ## Value
 
-Creates a new folder of pre-filled assessment report files for the next
-assessment cycle.
+The result of the final file operation when report documents are reset;
+otherwise, `NULL`. The main effect is creating and updating report files
+in `file_dir`– i.e., a new folder of pre-filled assessment report files
+for the next assessment cycle.
 
 ## Details
 
@@ -182,6 +183,13 @@ old directory to the new one, (2) updates the skeleton according the the
 input arguments using the
 [`rerender_skeleton()`](nmfs-ost.github.io/asar/reference/rerender_skeleton.md)
 function, and (3) if desired, resets your figures and tables documents.
+
+## See also
+
+[`create_template()`](nmfs-ost.github.io/asar/reference/create_template.md),
+[`rerender_skeleton()`](nmfs-ost.github.io/asar/reference/rerender_skeleton.md),
+[`create_figures_doc()`](nmfs-ost.github.io/asar/reference/create_figures_doc.md),
+[`create_tables_doc()`](nmfs-ost.github.io/asar/reference/create_tables_doc.md)
 
 ## Examples
 

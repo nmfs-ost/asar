@@ -1,6 +1,6 @@
-# Rerender skeleton quarto document
+# Rerender an asar skeleton Quarto document
 
-Rerender skeleton quarto document
+Rerender an asar skeleton Quarto document
 
 ## Usage
 
@@ -66,7 +66,8 @@ rerender_skeleton(
 
   Number. Year the assessment is conducted.
 
-  Default: the year in which the report is rendered.
+  Default: format(as.POSIXct(Sys.Date(), format = "%YYYY-%mm-%dd"),
+  "%Y")
 
 - custom_sections:
 
@@ -118,8 +119,10 @@ rerender_skeleton(
   [`asar::create_title()`](nmfs-ost.github.io/asar/reference/create_title.md).
   Example: "Management Track Assessments Spring 2024".
 
-  Default: `[TITLE]`. If species and region are provided, a title will
-  be generated based on the report type, species, and region.
+  If species and region are provided, a title will be generated based on
+  the report type, species, and region.
+
+  Default: `"[TITLE]"`
 
 - model_results:
 
@@ -133,9 +136,8 @@ rerender_skeleton(
 
 - bib_file:
 
-  A character string of the path to a custom `.bib` file, or a logical.
-  If a path is provided, the custom file is added to the skeleton and
-  copied into the bibliography files folder.
+  Path, logical, or `NULL`. Path to a custom `.bib` file, or TRUE/FALSE
+  to indicate whether to use the default bibliography.
 
   Default: NULL
 
@@ -143,7 +145,7 @@ rerender_skeleton(
 
   String. Report template type.
 
-  Default: "sar" (a NOAA standard "Stock Assessment Report")
+  Default: "sar"
 
   Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management
   Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock
@@ -187,9 +189,14 @@ rerender_skeleton(
 
 ## Value
 
-Update the "skeleton" file produce after running `create_template`.
-Prevents the loss of data in child documents and make easy updates
-without prior knowledge of quarto.
+`NULL`. Updates the skeleton file in `file_dir` while preserving
+existing child documents.
+
+## See also
+
+[`create_template()`](nmfs-ost.github.io/asar/reference/create_template.md),
+[`update_report()`](nmfs-ost.github.io/asar/reference/update_report.md),
+[`create_yaml()`](nmfs-ost.github.io/asar/reference/create_yaml.md)
 
 ## Examples
 

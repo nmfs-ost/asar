@@ -12,26 +12,34 @@ render_lg_table(report_gt, essential_columns, tables_dir, plot_name)
 
 - report_gt:
 
-  List. The extra-wide gt table.
+  `gt_tbl`. The extra-wide table to split.
 
 - essential_columns:
 
-  List. The columns that will be retained between the split tables,
-  formatted as a sequence (e.g., 1:2 for columns 1-2, or 1 for a single
-  column). Example: for the indices table, this could be the year
-  column.
+  Numeric or character vector. Columns to repeat in each split table,
+  specified by column position or name. Pass `NULL` to repeat no
+  columns. Columns formatted as a sequence (e.g., 1:2 for columns 1-2,
+  or 1 for a single column). Example: for the indices table, this could
+  be the year column. This argument is required.
 
 - tables_dir:
 
-  Path. Location of the "tables" folder, which contains tables files.
+  Path. Directory containing the `tables` folder. Required.
 
 - plot_name:
 
-  String. Name of the .rda file containing the table
+  String. Name of the RDA file containing the table.
 
 ## Value
 
-A list of the split tables.
+An integer giving the number of split tables.
+
+## See also
+
+[`create_tables_doc()`](nmfs-ost.github.io/asar/reference/create_tables_doc.md),
+[`export_split_tbls()`](nmfs-ost.github.io/asar/reference/export_split_tbls.md),
+[`ID_tbl_length_class()`](nmfs-ost.github.io/asar/reference/ID_tbl_length_class.md),
+[`ID_tbl_width_class()`](nmfs-ost.github.io/asar/reference/ID_tbl_width_class.md)
 
 ## Examples
 

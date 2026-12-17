@@ -1,4 +1,4 @@
-# Create Stock Assessment Report Template
+# Create a stock assessment report template
 
 Generates a set of Quarto files (.qmd) that set up a stock assessment
 report with supporting files. Function builds a YAML specific to the
@@ -52,7 +52,7 @@ create_template(
 
   String. Report template type.
 
-  Default: "sar" (a NOAA standard "Stock Assessment Report")
+  Default: "sar"
 
   Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management
   Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock
@@ -91,7 +91,8 @@ create_template(
 
   Number. Year the assessment is conducted.
 
-  Default: the year in which the report is rendered.
+  Default: format(as.POSIXct(Sys.Date(), format = "%YYYY-%mm-%dd"),
+  "%Y")
 
 - authors:
 
@@ -116,8 +117,7 @@ create_template(
 
   Path. Directory where report files will be created.
 
-  Default: the working directory
-  ([`getwd()`](https://rdrr.io/r/base/getwd.html)).
+  Default: getwd()
 
 - title:
 
@@ -125,8 +125,10 @@ create_template(
   [`asar::create_title()`](nmfs-ost.github.io/asar/reference/create_title.md).
   Example: "Management Track Assessments Spring 2024".
 
-  Default: `[TITLE]`. If species and region are provided, a title will
-  be generated based on the report type, species, and region.
+  If species and region are provided, a title will be generated based on
+  the report type, species, and region.
+
+  Default: `"[TITLE]"`
 
 - model_results:
 
@@ -142,14 +144,14 @@ create_template(
 
   Path. The location of the "tables" folder, which contains tables files
 
-  Default: the working directory
+  Default: getwd()
 
 - figures_dir:
 
   Path. The location of the "figures" folder, which contains figures
   files
 
-  Default: the working directory
+  Default: getwd()
 
 - spp_image:
 
@@ -164,18 +166,18 @@ create_template(
   Path or logical. A character string of the path to a custom `.bib`
   file, or a logical (TRUE/FALSE). If a path is provided, the custom
   file is used and journal templates are skipped. If `TRUE`, default
-  journal `.bib` templates are downloaded. If `FALSE` or `NULL`
-  (default), a minimal `.bib` file containing only the `asar` package
-  citation is created.
+  journal `.bib` templates are downloaded. If `FALSE` or `NULL`, a
+  minimal `.bib` file containing only the `asar` package citation is
+  created.
 
   Default: TRUE
 
 - new_template:
 
-  Logical. TRUE/FALSE; Create a new template? If true, will pull the
-  last saved stock assessment report skeleton.
+  Logical. TRUE/FALSE; indicate whether to create a new template. If
+  `TRUE`, will pull the last saved stock assessment report skeleton.
 
-  Default: FALSE
+  Default: TRUE
 
 - custom_sections:
 
@@ -284,14 +286,15 @@ the cheatsheet, tutorial, and other resources available at
 [`add_base_section()`](nmfs-ost.github.io/asar/reference/add_base_section.md),
 [`add_child()`](nmfs-ost.github.io/asar/reference/add_child.md),
 [`add_chunk()`](nmfs-ost.github.io/asar/reference/add_chunk.md),
-[`add_base_section()`](nmfs-ost.github.io/asar/reference/add_base_section.md),
 [`add_section()`](nmfs-ost.github.io/asar/reference/add_section.md),
 [`create_citation()`](nmfs-ost.github.io/asar/reference/create_citation.md),
 [`create_figures_doc()`](nmfs-ost.github.io/asar/reference/create_figures_doc.md),
 [`create_tables_doc()`](nmfs-ost.github.io/asar/reference/create_tables_doc.md),
 [`create_title()`](nmfs-ost.github.io/asar/reference/create_title.md),
 [`create_yaml()`](nmfs-ost.github.io/asar/reference/create_yaml.md),
-[`format_quarto()`](nmfs-ost.github.io/asar/reference/format_quarto.md)
+[`format_quarto()`](nmfs-ost.github.io/asar/reference/format_quarto.md),
+[`rerender_skeleton()`](nmfs-ost.github.io/asar/reference/rerender_skeleton.md),
+[`update_report()`](nmfs-ost.github.io/asar/reference/update_report.md)
 
 ## Examples
 
