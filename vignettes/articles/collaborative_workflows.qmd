@@ -1,5 +1,5 @@
 ---
-title: "Collaborative Writing & Review with Google Docs (trackdown)"
+title: "Collaborative Writing & Review with Google Docs and {trackdown}"
 format:
   html:
     toc: true
