@@ -99,10 +99,6 @@ create_titlepage_tex <- function(office = "",
 #'
 #' Default: `r paste(deparse(formals(create_inheader_tex)[["bib_file"]]), collapse = " ")`
 #'
-#' @param type String. Report template type.
-#'
-#' Default: `r paste(deparse(formals(create_inheader_tex)[["type"]]), collapse = " ")`
-#'
 #' @returns `NULL`. Writes `in-header.tex` to `subdir`.
 #'
 #' @seealso [create_template()]

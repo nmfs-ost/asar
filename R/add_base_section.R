@@ -1,9 +1,11 @@
-#' Add selected sections to outline
+#' Add selected sections to an outline
 #'
 #' @inheritParams create_template
 #'
-#' @return Call and copy the sections in the package templates to create an
-#' outline for a stock assessment
+#' @returns A list of filenames for the selected sections in the package
+#'   templates.
+#'
+#' @seealso [add_section()], [create_template()]
 #' @export
 #'
 #' @examples add_base_section(c("executive summary", "assessment", "results"))

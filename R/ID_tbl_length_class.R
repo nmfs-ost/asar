@@ -2,7 +2,7 @@
 #'
 #' @inheritParams render_lg_table
 #'
-#' @return The length class of a table: regular or long. The result
+#' @returns The length class of a table: regular or long. The result
 #' will determine whether the table can be rendered on a page
 #' as-is, or if it needs to be split across multiple pages.
 #' @export
