@@ -31,6 +31,7 @@ NEMEF
 NMFS
 NOAA
 NWFSC
+OAuth
 ORCID
 OST
 Overleaf's
@@ -41,8 +42,11 @@ Pandoc
 Pomatomus
 POSIXct
 Preformatted
+Posit
+Posit's
 Quillback
 README
+RFMO
 RStudio
 RTF
 Rceattle
@@ -61,8 +65,11 @@ SWA
 SWFSC
 Strikethrough
 TOC
+Tidyverse
 TinyTeX
 UA
+USWC
+UTF
 Vladlena
 YYYY
 ak
@@ -71,6 +78,7 @@ assmt
 bcurrent
 blockquote
 cali
+callout
 canada
 cheatsheet
 cjfas
@@ -87,9 +95,12 @@ findability
 flextable
 flextables
 frac
+gargle
 getwd
 gls
 goa
+googledrive
+gpath
 hardcoding
 href
 is’
@@ -117,6 +128,7 @@ pfmc
 png
 pre
 prewritten
+purrr
 qmd
 rda
 rda's
@@ -146,6 +158,7 @@ tbls
 tex
 tinytex
 titlepage
+trackdown
 veraPDF
 yaml
 yml
