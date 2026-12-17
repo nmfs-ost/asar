@@ -152,14 +152,26 @@ update_isc_citation_doc <- function(subdir, citation_text) {
   ack_path <- ack_files[1]
   ack_lines <- readLines(ack_path, warn = FALSE)
   cit_idx <- grep("^#\\s+Citation\\s+\\{#sec-citation", ack_lines)
-  if (length(cit_idx) > 0) {
-    keep_end <- cit_idx[1] - 1
-    while (keep_end > 0 && !nzchar(trimws(ack_lines[keep_end]))) {
-      keep_end <- keep_end - 1
-    }
-    ack_lines <- if (keep_end > 0) ack_lines[seq_len(keep_end)] else character(0)
-  }
   cit_lines <- unlist(stringr::str_split(sub("\\n$", "", citation_text), "\n"))
-  writeLines(c(ack_lines, cit_lines), ack_path)
+
+  if (length(cit_idx) > 0) {
+    cit_start <- cit_idx[1]
+    keep_before_end <- cit_start - 1
+    while (keep_before_end > 0 && !nzchar(trimws(ack_lines[keep_before_end]))) {
+      keep_before_end <- keep_before_end - 1
+    }
+    before_lines <- if (keep_before_end > 0) ack_lines[seq_len(keep_before_end)] else character(0)
+
+    next_heading_idx <- which(seq_along(ack_lines) > cit_start & grepl("^#+\\s+", ack_lines))
+    if (length(next_heading_idx) > 0) {
+      after_start <- next_heading_idx[1]
+      after_lines <- c("", ack_lines[after_start:length(ack_lines)])
+    } else {
+      after_lines <- character(0)
+    }
+    writeLines(c(before_lines, cit_lines, after_lines), ack_path)
+  } else {
+    writeLines(c(ack_lines, cit_lines), ack_path)
+  }
   invisible(ack_path)
 }

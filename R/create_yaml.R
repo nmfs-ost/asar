@@ -134,6 +134,9 @@ create_yaml <- function(
       author_line <- grep("^author:", yaml)[1]
       top_level_after <- which(seq_along(yaml) > author_line & grepl("^[A-Za-z0-9_-]+:", yaml))
       author_end <- if (length(top_level_after) > 0) top_level_after[1] - 1 else length(yaml)
+      while (author_end > author_line && !nzchar(trimws(yaml[author_end]))) {
+        author_end <- author_end - 1
+      }
       # Replacing the empty author if template was made before adding any authors
       if (author_line < length(yaml) && grepl("- name: 'FIRST LAST'", yaml[author_line + 1])) {
         yaml <- yaml[-((author_line + 1):author_end)]

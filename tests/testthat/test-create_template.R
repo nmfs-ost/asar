@@ -670,6 +670,19 @@ test_that("ISC custom_sections, corporate rerender, update_report, ES reruns, an
   expect_equal(sum(grepl("^# Citation \\{#sec-citation", ack_custom)), 1L)
   expect_true(any(grepl("ISC Billfish Working Group, ISC Shark Working Group. (2026).", ack_custom, fixed = TRUE)))
 
+  # User-written section after # Citation survives subsequent rerender_skeleton() calls
+  writeLines(
+    c(ack_custom, "", "# Funding {#sec-funding .unnumbered}", "", "Supported by member nations."),
+    fs::path(dir_custom, "report", "06_acknowledgments.qmd")
+  )
+  rerender_skeleton(file_dir = dir_custom, year = 2027) |>
+    suppressWarnings() |>
+    suppressMessages()
+  ack_after_funding <- readLines(fs::path(dir_custom, "report", "06_acknowledgments.qmd"), warn = FALSE)
+  expect_true(any(grepl("(2027)", ack_after_funding, fixed = TRUE)))
+  expect_true(any(grepl("^# Funding \\{#sec-funding", ack_after_funding)))
+  expect_true(any(grepl("Supported by member nations.", ack_after_funding, fixed = TRUE)))
+
   # 3. update_report() copies preamble_isc.R and refreshes ISC citation
   dir_updated <- fs::path(tmp_root, "updated_isc")
   dir.create(dir_updated)
@@ -707,7 +720,8 @@ test_that("ISC custom_sections, corporate rerender, update_report, ES reruns, an
     caption = "Biomass trajectory.",
     alt_text = "Line plot of biomass."
   )
-  save(rda, file = fs::path(dir_es, "figures", "biomass_figure.rda"))
+  # Add es_biomass_figure.rda first to verify it never blocks standard biomass_figure.rda later
+  save(rda, file = fs::path(dir_es, "figures", "es_biomass_figure.rda"))
   save(rda, file = fs::path(dir_es, "figures", "es_kobe_figure.rda"))
 
   wide_df <- as.data.frame(stats::setNames(replicate(14, 1:5, simplify = FALSE), c("Year", "Quarter", paste0("Fleet", 1:12))))
@@ -716,10 +730,23 @@ test_that("ISC custom_sections, corporate rerender, update_report, ES reruns, an
     caption = "Wide Executive Summary catch table."
   )
   save(rda, file = fs::path(dir_es, "tables", "es_wide_catch_table.rda"))
+  reg_tbl <- list(
+    table = gt::gt(data.frame(Year = 2021:2023, Catch = c(100, 110, 120))),
+    caption = "Summary total catch."
+  )
+  rda <- reg_tbl
+  save(rda, file = fs::path(dir_es, "tables", "es_total_catch_table.rda"))
 
   create_figures_doc(subdir = fs::path(dir_es, "report"), figures_dir = dir_es) |>
     suppressWarnings() |>
     suppressMessages()
+  rda <- list(
+    figure = ggplot2::ggplot(mtcars, ggplot2::aes(mpg, wt)) +
+      ggplot2::geom_point(),
+    caption = "Standard biomass.",
+    alt_text = "Standard biomass alt."
+  )
+  save(rda, file = fs::path(dir_es, "figures", "biomass_figure.rda"))
   create_figures_doc(subdir = fs::path(dir_es, "report"), figures_dir = dir_es) |>
     suppressWarnings() |>
     suppressMessages()
@@ -727,6 +754,8 @@ test_that("ISC custom_sections, corporate rerender, update_report, ES reruns, an
   create_tables_doc(subdir = fs::path(dir_es, "report"), tables_dir = dir_es) |>
     suppressWarnings() |>
     suppressMessages()
+  rda <- reg_tbl
+  save(rda, file = fs::path(dir_es, "tables", "total_catch_table.rda"))
   create_tables_doc(subdir = fs::path(dir_es, "report"), tables_dir = dir_es) |>
     suppressWarnings() |>
     suppressMessages()
@@ -734,8 +763,11 @@ test_that("ISC custom_sections, corporate rerender, update_report, ES reruns, an
   es_lines <- readLines(fs::path(dir_es, "report", "01_executive_summary.qmd"), warn = FALSE)
   expect_equal(sum(grepl("label: 'set-rda-dir-figs-es'", es_lines, fixed = TRUE)), 1L)
   expect_equal(sum(grepl("label: 'set-rda-dir-tbls-es'", es_lines, fixed = TRUE)), 1L)
+  expect_equal(sum(grepl("label: 'suppfig-es_biomass'", es_lines, fixed = TRUE)), 1L)
   expect_equal(sum(grepl("label: 'suppfig-biomass'", es_lines, fixed = TRUE)), 1L)
   expect_equal(sum(grepl("label: 'suppfig-es_kobe'", es_lines, fixed = TRUE)), 1L)
+  expect_equal(sum(grepl("label: 'supptbl-es_total_catch'", es_lines, fixed = TRUE)), 1L)
+  expect_equal(sum(grepl("label: 'supptbl-total_catch'", es_lines, fixed = TRUE)), 1L)
   expect_true(any(grepl("label: 'supptbl-es_wide_catch1'", es_lines, fixed = TRUE)))
 
   main_tbl_lines <- readLines(fs::path(dir_es, "report", "09_tables.qmd"), warn = FALSE)
@@ -755,19 +787,41 @@ test_that("ISC custom_sections, corporate rerender, update_report, ES reruns, an
   expect_true(any(grepl("label: 'fig-es_kobe'", dom_es_lines, fixed = TRUE)))
   expect_false(any(grepl("suppfig-", dom_es_lines, fixed = TRUE)))
 
-  # 5. preamble_isc.R recognizes fishing_mortality_biomass_target
+  # Overwriting an existing SAR directory with ISC copies pfmc.tex and shipped ISC glossary entries
+  create_template(type = "isc", file_dir = dir_dom, species = "Striped Marlin", bib_file = FALSE) |>
+    suppressWarnings() |>
+    suppressMessages()
+  expect_true(file.exists(fs::path(dir_dom, "report", "support_files", "pfmc.tex")))
+  glossary_lines <- readLines(fs::path(dir_dom, "report", "report_glossary.tex"), warn = FALSE)
+  expect_true(any(grepl("\\\\newacronym\\{billwg\\}", glossary_lines)))
+  expect_true(any(grepl("\\\\newacronym\\{albwg\\}", glossary_lines)))
+
+  # 5. preamble_isc.R computes dynamic B0 from configured window/fraction and separates Fmsy from f_target
   isc_env <- new.env(parent = globalenv())
+  isc_env$dyn_b0_yrs <- 2
+  isc_env$btgt_frac <- 0.20
   isc_env$output <- data.frame(
-    label = c("fishing_mortality", "spawning_biomass", "catch", "fishing_mortality_biomass_target", "spawning_biomass_target"),
-    year = c(2023, 2023, 2023, NA, NA),
-    era = c("time", "time", "time", NA, NA),
-    estimate = c(0.30, 2500, 1800, 0.40, 2000),
+    label = c(
+      "fishing_mortality", "spawning_biomass", "catch",
+      "dynamic_biomass_zero", "dynamic_biomass_zero", "dynamic_biomass_zero",
+      "fishing_mortality_biomass_target", "fishing_mortality_msy", "spawning_biomass_target"
+    ),
+    year = c(2023, 2023, 2023, 2021, 2022, 2023, NA, NA, NA),
+    era = c("time", "time", "time", "time", "time", "time", NA, NA, NA),
+    estimate = c(0.30, 2500, 1800, 5000, 9000, 11000, 0.40, 0.60, 2500),
     uncertainty = NA_real_
   )
   isc_env$output2 <- isc_env$output
   isc_env$SBmsy <- 2000
-  isc_env$Ftarg <- 0.40
+  isc_env$Ftarg <- c(0.40, 0.60)
   sys.source(system.file("resources", "preamble_isc.R", package = "asar"), envir = isc_env)
+  expect_equal(isc_env$SB_dyn_b0, 10000)
+  expect_equal(isc_env$SB_dyn_btgt, 2000)
+  expect_equal(isc_env$SB_SBdyn_btgt, 1.25)
+  expect_equal(isc_env$SB_btgt, 2500)
+  expect_equal(isc_env$SB_SBbtgt, 1.0)
   expect_equal(isc_env$F_btgt, 0.40)
   expect_equal(isc_env$F_Fbtgt, 0.75)
+  expect_equal(isc_env$Fmsy, 0.60)
+  expect_equal(isc_env$F_Fmsy, 0.50)
 })

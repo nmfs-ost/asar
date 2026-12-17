@@ -116,6 +116,13 @@ update_report <- function(
     pattern = "\\.qmd$|.bib$|report_glossary\\.tex$|preamble(_isc)?\\.R$|.sty$"
   )
   file.copy(glue::glue("{previous_file_dir}/{prev_files}"), report_dir)
+  if (tolower(type) == "isc" && !file.exists(file.path(report_dir, "preamble_isc.R"))) {
+    file.copy(
+      system.file("resources", "preamble_isc.R", package = "asar"),
+      report_dir,
+      overwrite = FALSE
+    ) |> suppressWarnings()
+  }
   # Copy support files
   prev_support_files <- list.files(file.path(previous_file_dir, "support_files"), full.names = TRUE)
   # create supporting files folder

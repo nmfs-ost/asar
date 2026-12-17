@@ -616,9 +616,11 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
     existing_es_tabs <- vapply(selected_exec_sum_tab_list, function(x) {
       base_x <- gsub("_split", "", x)
       tab_short <- stringr::str_remove(base_x, "_table\\.rda$")
-      any(grepl(x, es_content, fixed = TRUE)) ||
-        any(grepl(base_x, es_content, fixed = TRUE)) ||
-        any(grepl(paste0("tab-", tab_short, "-setup"), es_content, fixed = TRUE))
+      any(grepl(paste0("'", x, "'"), es_content, fixed = TRUE)) ||
+        any(grepl(paste0('"', x, '"'), es_content, fixed = TRUE)) ||
+        any(grepl(paste0("'", base_x, "'"), es_content, fixed = TRUE)) ||
+        any(grepl(paste0('"', base_x, '"'), es_content, fixed = TRUE)) ||
+        any(grepl(paste0("^\\s*#\\|\\s*label:\\s*['\"]?tab-", tab_short, "-setup['\"]?\\s*$"), es_content))
     }, FUN.VALUE = logical(1))
     selected_exec_sum_tab_list <- selected_exec_sum_tab_list[!existing_es_tabs]
     if (length(selected_exec_sum_tab_list) == 0) {

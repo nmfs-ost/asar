@@ -281,8 +281,9 @@ rm(rda)\n
     if (!is.null(selected_exec_sum_fig_list) && length(es_content) > 0) {
       existing_es_figs <- vapply(selected_exec_sum_fig_list, function(x) {
         fig_short <- stringr::str_remove(x, "_figure\\.rda$")
-        any(grepl(x, es_content, fixed = TRUE)) ||
-          any(grepl(paste0("fig-", fig_short, "-setup"), es_content, fixed = TRUE))
+        any(grepl(paste0("'", x, "'"), es_content, fixed = TRUE)) ||
+          any(grepl(paste0('"', x, '"'), es_content, fixed = TRUE)) ||
+          any(grepl(paste0("^\\s*#\\|\\s*label:\\s*['\"]?fig-", fig_short, "-setup['\"]?\\s*$"), es_content))
       }, FUN.VALUE = logical(1))
       selected_exec_sum_fig_list <- selected_exec_sum_fig_list[!existing_es_figs]
       if (length(selected_exec_sum_fig_list) == 0) {
