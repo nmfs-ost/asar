@@ -1,6 +1,18 @@
 # Executive Summary {#sec-exec-sum}
 
-<!--- The ISC Executive Summary is designed to stand alone for inclusion in the ISC Plenary Report while also serving as the opening summary of the Stock Assessment Report Annex. Tables and figures in this section use S-prefixed numbering (Table S1.., Figure S1..). --->
+<!---
+The ISC Executive Summary is designed to stand alone for inclusion in the ISC Plenary Report while also serving as the opening summary of the Stock Assessment Report Annex.
+
+HOW TO GET "Table S1.." AND "Figure S1.." NUMBERING IN QUARTO:
+When `type = "isc"`, `asar` registers two Quarto custom cross-reference float types in your skeleton YAML (`supptbl` -> "Table S" and `suppfig` -> "Figure S"). Because Quarto tracks custom float keys on separate counters from standard `tbl-` and `fig-` floats, items labeled with `supptbl-` and `suppfig-` are numbered `Table S1, S2, ...` and `Figure S1, S2, ...` automatically, while main-body tables and figures in `09_tables.qmd` and `10_figures.qmd` start at `Table 1` and `Figure 1`.
+
+You can add S-numbered tables and figures in three ways:
+1. Automated `.rda` workflow (recommended): Save Executive Summary `.rda` files in `tables/` or `figures/` with an `es_` prefix (e.g., `es_catch_table.rda`, `es_kobe_figure.rda`)—or use standard summary outputs (`total_catch_table.rda`, `projections_table.rda`, `biomass_figure.rda`, `fishing_mortality_figure.rda`)—and run `asar::create_tables_doc()` and `asar::create_figures_doc()`. `asar` automatically inserts them into this file with `supptbl-` and `suppfig-` labels (you can cut-and-paste the generated chunks under whichever subsection you prefer).
+2. Direct R code chunks: In an R chunk inside this file, use `#| label: supptbl-your-name` (with `#| tbl-cap: "Your caption"`) for tables, or `#| label: suppfig-your-name` (with `#| fig-cap: "Your caption"`) for figures.
+3. Direct Markdown images: Use `#suppfig-` instead of `#fig-` in the image attributes: `![Your caption](figures/your_plot.png){#suppfig-your-plot}`.
+
+Cross-referencing in text: Cite them in your narrative using `@supptbl-your-name` and `@suppfig-your-name` (which render as `Table S1`, `Figure S1`, etc.).
+--->
 
 ## Stock Identification and Distribution {#sec-es-stock-id}
 
