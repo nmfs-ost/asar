@@ -1,18 +1,15 @@
 All,Acronym,Meaning,Definition
-"ALBWG Albacore Working Group, ISC",ALBWG,"Albacore Working Group, ISC",ISC working group responsible for North Pacific albacore stock assessments
+"ALBWG Albacore Working Group, ISC",ALBWG,"International Scientific Committee Albacore Working Group",ISC working group responsible for North Pacific albacore stock assessments
 ASPM age-structured production model,ASPM,age-structured production model,Diagnostic model fixing selectivity and recruitment to evaluate production function signal
-"BILLWG Billfish Working Group, ISC",BILLWG,"Billfish Working Group, ISC",ISC working group responsible for North Pacific billfish and swordfish stock assessments
-BUM Pacific blue marlin,BUM,Pacific blue marlin,Makaira nigricans
+"BILLWG Billfish Working Group, ISC",BILLWG,"International Scientific Committee Billfish Working Group",ISC working group responsible for North Pacific billfish and swordfish stock assessments
 DWLL distant-water longline,DWLL,distant-water longline,High-seas longline fleet operating beyond coastal EEZ waters
 EFL eye-fork length,EFL,eye-fork length,Standard billfish length measurement from posterior margin of orbit to fork of caudal fin
 IBBS International Billfish Biological Sampling,IBBS,International Billfish Biological Sampling,Collaborative multi-national biological sampling program for Pacific billfish
 LJFL lower-jaw fork length,LJFL,lower-jaw fork length,Length measurement from tip of lower jaw to fork of caudal fin
 MASE mean absolute scaled error,MASE,mean absolute scaled error,Hindcast cross-validation metric measuring one-step-ahead prediction skill relative to a random walk
-MLS striped marlin,MLS,striped marlin,Kajikia audax
 MVLN multivariate log-normal,MVLN,multivariate log-normal,Delta-multivariate log-normal approximation for stock status and projection uncertainty
 NRIFSF National Research Institute of Far Seas Fisheries,NRIFSF,National Research Institute of Far Seas Fisheries,Fisheries Research and Education Agency of Japan
-"PBFWG Pacific Bluefin Tuna Working Group, ISC",PBFWG,"Pacific Bluefin Tuna Working Group, ISC",ISC working group responsible for Pacific bluefin tuna assessments
+"PBFWG Pacific Bluefin Tuna Working Group, ISC",PBFWG,"International Scientific Committee Pacific Bluefin Tuna Working Group",ISC working group responsible for Pacific bluefin tuna assessments
 RMSE root-mean-square error,RMSE,root-mean-square error,Goodness-of-fit residual diagnostic for abundance indices and compositions
-SSP shortbill spearfish,SSP,shortbill spearfish,Tetrapturus angustirostris
 STLL small-scale tuna longline,STLL,small-scale tuna longline,Offshore/coastal small-scale longline fishery
 SWPO Southwest Pacific Ocean,SWPO,Southwest Pacific Ocean,Waters of the Pacific Ocean south of the equator and west of 150 degrees W
