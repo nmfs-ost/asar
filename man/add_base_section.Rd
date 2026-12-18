@@ -2,7 +2,7 @@
 % Please edit documentation in R/add_base_section.R
 \name{add_base_section}
 \alias{add_base_section}
-\title{Add selected sections to outline}
+\title{Add selected sections to an outline}
 \usage{
 add_base_section(custom_sections = NULL)
 }
@@ -19,12 +19,15 @@ The name of the section, rather than the name of the file, can be used
 (e.g., 'abstract' rather than '00_abstract.qmd').}
 }
 \value{
-Call and copy the sections in the package templates to create an
-outline for a stock assessment
+A list of filenames for the selected sections in the package
+templates.
 }
 \description{
-Add selected sections to outline
+Add selected sections to an outline
 }
 \examples{
 add_base_section(c("executive summary", "assessment", "results"))
+}
+\seealso{
+\code{\link[=add_section]{add_section()}}, \code{\link[=create_template]{create_template()}}
 }

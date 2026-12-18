@@ -2,7 +2,7 @@
 #'
 #' @inheritParams render_lg_table
 #'
-#' @return The number of split tables
+#' @returns The number of split tables
 #' @export
 #'
 #' @examples

@@ -7,11 +7,9 @@
 ID_tbl_length_class(tables_dir, plot_name)
 }
 \arguments{
-\item{tables_dir}{Path. Directory containing the \code{tables} folder.
+\item{tables_dir}{Path. Directory containing the \code{tables} folder. Required.}
 
-Default: getwd()}
-
-\item{plot_name}{String. Name of the .rda file containing the table}
+\item{plot_name}{String. Name of the RDA file containing the table.}
 }
 \value{
 The length class of a table: regular or long. The result

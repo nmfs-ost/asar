@@ -6,7 +6,7 @@
 #' width of a table that can be rendered on a portrait page before it needs to
 #' be resized, rotated, and/or split across multiple pages.
 #'
-#' @return The width class of a table: regular, wide, or extra-wide. The result
+#' @returns The width class of a table: regular, wide, or extra-wide. The result
 #' will determine whether the table can be rendered on a portrait page
 #' as-is, or if it needs to be resized, rotated, and/or split across multiple pages.
 #' @export
