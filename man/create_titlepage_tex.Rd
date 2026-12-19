@@ -4,7 +4,7 @@
 \alias{create_titlepage_tex}
 \title{Create a title-page LaTeX document}
 \usage{
-create_titlepage_tex(office = "", subdir, species = "")
+create_titlepage_tex(office = "", subdir, species = "", type = "sar")
 }
 \arguments{
 \item{office}{String. Primary science center writing the document.
@@ -16,6 +16,10 @@ Default: ""}
 \item{species}{String. Target species for the assessment.
 
 Default: ""}
+
+\item{type}{String. Report template type.
+
+Default: "sar"}
 }
 \value{
 \code{NULL}. Writes \verb{_titlepage.tex}, which contains formatting options for

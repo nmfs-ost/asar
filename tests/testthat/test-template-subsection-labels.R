@@ -1,5 +1,5 @@
 test_that("base template subsection headings have section labels", {
-  template_dirs <- c("skeleton", "nemt", "pfmc", "safe")
+  template_dirs <- c("skeleton", "nemt", "pfmc", "safe", "isc")
 
   for (template_dir in template_dirs) {
     path <- system.file("templates", template_dir, package = "asar")
@@ -21,7 +21,7 @@ test_that("base template subsection headings have section labels", {
 })
 
 test_that("base template section labels are unique within each template folder", {
-  template_dirs <- c("skeleton", "nemt", "pfmc", "safe")
+  template_dirs <- c("skeleton", "nemt", "pfmc", "safe", "isc")
 
   for (template_dir in template_dirs) {
     path <- system.file("templates", template_dir, package = "asar")

@@ -4,7 +4,12 @@
 \alias{create_tables_doc}
 \title{Create a Quarto document of tables}
 \usage{
-create_tables_doc(subdir = getwd(), tables_dir = getwd())
+create_tables_doc(
+  subdir = getwd(),
+  tables_dir = getwd(),
+  essential_columns = NULL,
+  type = NULL
+)
 }
 \arguments{
 \item{subdir}{Path. Directory containing the assessment report template.
@@ -14,6 +19,18 @@ Default: getwd()}
 \item{tables_dir}{Path. Directory containing the \code{tables} folder.
 
 Default: getwd()}
+
+\item{essential_columns}{Numeric or character vector or \code{NULL}. Columns to
+repeat across each split sub-table when an extra-wide table is split. If
+\code{NULL}, defaults to column \code{1} (or columns \code{1:2} automatically when the
+first two columns represent \code{Year} and \code{Quarter}/\code{Season}).
+
+Default: NULL}
+
+\item{type}{String or \code{NULL}. Report template type; when \code{NULL}, detected
+automatically from \code{subdir}.
+
+Default: NULL}
 }
 \value{
 \code{NULL}. Writes or updates the Tables Quarto document in \code{subdir} with chunks that load and display tables created with \code{stockplotr}.

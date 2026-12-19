@@ -1,0 +1,3 @@
+# Acknowledgments {#sec-acknowledgments .unnumbered}
+
+We thank the fishery stakeholders, national data providers, and participants in the International Scientific Committee (ISC) Working Group meetings for their contributions in preparing and reviewing this stock assessment. This report was compiled using the automated stock assessment reporting framework [@asar_2026].

@@ -19,7 +19,7 @@ create_title(
 
 Default: "sar"
 
-Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation)}
+Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation), "isc" (International Scientific Committee)}
 
 \item{office}{String. Regional Fisheries Science Center producing the report.
 

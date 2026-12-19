@@ -25,6 +25,7 @@ create_template(
   new_section = NULL,
   section_location = NULL,
   custom_params = NULL,
+  include_disclaimer = NULL,
   rerender_skeleton = lifecycle::deprecated(),
   param_names = lifecycle::deprecated(),
   param_values = lifecycle::deprecated(),
@@ -43,7 +44,7 @@ Options: "pdf", "html"}
 
 Default: "sar"
 
-Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation)}
+Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation), "isc" (International Scientific Committee)}
 
 \item{office}{String. Regional Fisheries Science Center producing the report.
 
@@ -78,7 +79,8 @@ follow the naming convention of: office acronym (ex. NWFSC), a hyphen (-),
 the first initial of the city, and then the two-letter abbreviation for
 the state the office is located in. If the city has two or more words (e.g.,
 Panama City), the first initial of each word is used in the key
-(ex. Panama City, Florida = PCFL).
+(ex. Panama City, Florida = PCFL). When \code{type = "isc"}, corporate working-group
+strings (e.g., \code{"ISC Billfish Working Group"}) are also supported.
 
 Default: NULL
 
@@ -164,6 +166,13 @@ parameter "year2" and its value "2026" would have an entry of
 \code{c("year2" = "2026")}. Parameters automatically included: office, region,
 species (each of which are listed as individual parameters for this
 function, above).
+
+Default: NULL}
+
+\item{include_disclaimer}{Logical or \code{NULL}. TRUE/FALSE; indicate whether to
+include the standard NOAA pre-decisional disclaimer section in the
+skeleton. When \code{NULL}, defaults to \code{FALSE} for \code{type = "isc"} and \code{TRUE}
+for all domestic report types.
 
 Default: NULL}
 

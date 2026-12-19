@@ -4,7 +4,13 @@
 \alias{create_inheader_tex}
 \title{Create an in-header LaTeX document}
 \usage{
-create_inheader_tex(species = NULL, year = NULL, subdir, bib_file = TRUE)
+create_inheader_tex(
+  species = NULL,
+  year = NULL,
+  subdir,
+  bib_file = TRUE,
+  type = "sar"
+)
 }
 \arguments{
 \item{species}{String or \code{NULL}. Common species name used in the page
@@ -23,6 +29,10 @@ Default: NULL}
 \code{journals} bibliography package.
 
 Default: TRUE}
+
+\item{type}{String. Report template type.
+
+Default: "sar"}
 }
 \value{
 \code{NULL}. Writes \verb{in-header.tex} to \code{subdir}.

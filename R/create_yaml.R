@@ -76,23 +76,22 @@
 #' )
 #' }
 create_yaml <- function(
-  format = "pdf",
-  office = NULL,
-  region = NULL,
-  species = "species",
-  spp_latin = NULL,
-  spp_image = NULL,
-  year = NULL,
-  bib_name = NULL,
-  author_list = NULL,
-  title = "[TITLE]",
-  rerender_skeleton = FALSE,
-  prev_skeleton = NULL,
-  prev_format = NULL,
-  parameters = TRUE,
-  custom_params = NULL,
-  type = "SAR"
-) {
+    format = "pdf",
+    office = NULL,
+    region = NULL,
+    species = "species",
+    spp_latin = NULL,
+    spp_image = NULL,
+    year = NULL,
+    bib_name = NULL,
+    author_list = NULL,
+    title = "[TITLE]",
+    rerender_skeleton = FALSE,
+    prev_skeleton = NULL,
+    prev_format = NULL,
+    parameters = TRUE,
+    custom_params = NULL,
+    type = "SAR") {
   param_names <- custom_params |> names()
   param_values <- custom_params |> unname()
 
@@ -127,17 +126,23 @@ create_yaml <- function(
     #   add_authors <- paste0(add_authors, toad) # -> add_authors
     # }
     add_authors <- unlist(stringr::str_split(author_list, "\n"))
-    # remove trailing \n from each author entry
+    # remove trailing \n and empty lines from each author entry
     add_authors <- gsub("\n", "", add_authors)
+    add_authors <- add_authors[nzchar(add_authors)]
     if (length(add_authors) > 0) {
       # check if the template was blank before
-      author_line <- grep("author:", yaml)
+      author_line <- grep("^author:", yaml)[1]
+      top_level_after <- which(seq_along(yaml) > author_line & grepl("^[A-Za-z0-9_-]+:", yaml))
+      author_end <- if (length(top_level_after) > 0) top_level_after[1] - 1 else length(yaml)
+      while (author_end > author_line && !nzchar(trimws(yaml[author_end]))) {
+        author_end <- author_end - 1
+      }
       # Replacing the empty author if template was made before adding any authors
-      if (grepl("- name: 'FIRST LAST'", yaml[author_line + 1])) {
-        yaml <- yaml[-((author_line + 1):(author_line + 8))]
-        yaml <- append(yaml, add_authors, after = utils::tail(grep("author:", yaml), n = 1))
+      if (author_line < length(yaml) && grepl("- name: 'FIRST LAST'", yaml[author_line + 1])) {
+        yaml <- yaml[-((author_line + 1):author_end)]
+        yaml <- append(yaml, add_authors, after = author_line)
       } else {
-        yaml <- append(yaml, add_authors, after = utils::tail(grep("postal-code:", yaml), n = 1))
+        yaml <- append(yaml, add_authors, after = author_end)
       }
     }
 
@@ -299,7 +304,25 @@ create_yaml <- function(
         type = type
       ),
       # Add in output file name (Rendered name of pdf)
-      "output-file: '", stringr::str_replace_all(species, " ", "_"), ifelse(is.null(species), "SAR_", "_SAR_"), year, "'", " \n"
+      "output-file: '", stringr::str_replace_all(species, " ", "_"), ifelse(is.null(species), "SAR_", "_SAR_"), year, "'", " \n",
+      if (!is.null(type) && tolower(type) == "isc") {
+        paste0(
+          "crossref:\n",
+          "  custom:\n",
+          "    - kind: float\n",
+          "      key: supptbl\n",
+          "      latex-env: supptbl\n",
+          "      reference-prefix: Table S\n",
+          "      space-before-numbering: false\n",
+          "      latex-list-of-description: Executive Summary Table\n",
+          "    - kind: float\n",
+          "      key: suppfig\n",
+          "      latex-env: suppfig\n",
+          "      reference-prefix: Figure S\n",
+          "      space-before-numbering: false\n",
+          "      latex-list-of-description: Executive Summary Figure\n"
+        )
+      }
     )
 
     # Add lua filters for compliance
@@ -314,9 +337,10 @@ create_yaml <- function(
     # Parameters
     # office, region, and species are default parameters
     if (parameters) {
+      office_val <- ifelse(is.null(office) || office == "", "", paste0("\\gls{", tolower(office), "}"))
       yaml <- paste0(
         yaml, "params:", "\n",
-        "  ", " ", "office: ", "'\\gls{", tolower(office), "}'", "\n",
+        "  ", " ", "office: ", "'", office_val, "'", "\n",
         "  ", " ", "species: ", "'", species, "'", "\n",
         "  ", " ", "spp_latin: ", "'", spp_latin, "'", "\n",
         "  ", " ", "region: ", "'", region, "'", "\n"

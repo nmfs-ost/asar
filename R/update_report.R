@@ -71,21 +71,20 @@
 #' )
 #' }
 update_report <- function(
-  file_dir = getwd(),
-  previous_file_dir, # required
-  authors = NULL,
-  model_results = NULL,
-  year = format(as.POSIXct(Sys.Date(), format = "%YYYY-%mm-%dd"), "%Y"),
-  format = "pdf",
-  region = NULL,
-  custom_sections = TRUE,
-  new_section = NULL,
-  section_location = NULL,
-  figures_dir = getwd(),
-  tables_dir = getwd(),
-  reset_tables_and_figures = FALSE,
-  reset_authors = FALSE
-) {
+    file_dir = getwd(),
+    previous_file_dir, # required
+    authors = NULL,
+    model_results = NULL,
+    year = format(as.POSIXct(Sys.Date(), format = "%YYYY-%mm-%dd"), "%Y"),
+    format = "pdf",
+    region = NULL,
+    custom_sections = TRUE,
+    new_section = NULL,
+    section_location = NULL,
+    figures_dir = getwd(),
+    tables_dir = getwd(),
+    reset_tables_and_figures = FALSE,
+    reset_authors = FALSE) {
   #### set up ----
   # Add "report" to previous report file path - user does not have to include this
   if (!grepl("report", previous_file_dir)) {
@@ -118,9 +117,16 @@ update_report <- function(
   prev_files <- list.files(
     previous_file_dir,
     # qmd, bib files, glossary, and preamble
-    pattern = "\\.qmd$|.bib$|report_glossary\\.tex$|preamble\\.R$|.sty$"
+    pattern = "\\.qmd$|.bib$|report_glossary\\.tex$|preamble(_isc)?\\.R$|.sty$"
   )
   file.copy(glue::glue("{previous_file_dir}/{prev_files}"), report_dir)
+  if (tolower(type) == "isc" && !file.exists(file.path(report_dir, "preamble_isc.R"))) {
+    file.copy(
+      system.file("resources", "preamble_isc.R", package = "asar"),
+      report_dir,
+      overwrite = FALSE
+    ) |> suppressWarnings()
+  }
   # Copy support files
   prev_support_files <- list.files(file.path(previous_file_dir, "support_files"), full.names = TRUE)
   # create supporting files folder
@@ -218,16 +224,28 @@ update_report <- function(
     # format authorship
     author_list <- add_authors(
       authors = authors,
-      rerender_skeleton = FALSE
+      rerender_skeleton = FALSE,
+      type = type
     )
     # set author_list to lines delineated by "\n"
     author_list <- unlist(stringr::str_split(author_list, "\n"))
+    author_list <- author_list[nzchar(author_list)]
     # find location in skeleton for authors
     first_line <- grep("author:", curr_skeleton) + 1
     end_line <- grep("date:", curr_skeleton) - 1
     # replace previous authors sections with author_list
     author_updated_skeleton <- unlist(append(curr_skeleton[-(first_line:end_line)], unlist(author_list), after = first_line - 1))
     writeLines(author_updated_skeleton, list.files(report_dir, pattern = "skeleton\\.qmd", full.names = TRUE))
+    if (tolower(type) == "isc") {
+      curr_title <- trimws(sub("^title:\\s*", "", curr_skeleton[grep("^title:", curr_skeleton)[1]]))
+      isc_cit <- create_citation(
+        authors = authors,
+        title = curr_title,
+        year = year,
+        type = type
+      )
+      update_isc_citation_doc(report_dir, isc_cit)
+    }
   }
 
   #### reset tables and figures docs ----
@@ -242,7 +260,8 @@ update_report <- function(
     # Create figures doc
     create_figures_doc(
       subdir = report_dir,
-      figures_dir = figures_dir
+      figures_dir = figures_dir,
+      type = type
     )
     cli::cli_alert_info("Figures document reset to default.")
 
@@ -255,7 +274,9 @@ update_report <- function(
     )
     # Create tables doc
     create_tables_doc(
-      subdir = report_dir
+      subdir = report_dir,
+      tables_dir = tables_dir,
+      type = type
     )
     cli::cli_alert_info("Tables document reset to default.")
 
@@ -268,21 +289,22 @@ update_report <- function(
     figures_doc_name <- switch(type,
       "nemt" = "05_figures.qmd",
       "safe" = "11_figures.qmd",
+      "isc" = "10_figures.qmd",
       "08_figures.qmd"
     )
     # rename figures doc
-    if (figures_doc_name != "08_figures.qmd") {
+    if (figures_doc_name != "08_figures.qmd" && file.exists(fs::path(report_dir, "08_figures.qmd"))) {
       file.rename(
-        from = fs::path(subdir, "08_figures.qmd"),
-        to = fs::path(subdir, figures_doc_name)
+        from = fs::path(report_dir, "08_figures.qmd"),
+        to = fs::path(report_dir, figures_doc_name)
       )
     }
 
     # rename tables doc
-    if (tables_doc_name != "09_tables.qmd") {
+    if (tables_doc_name != "09_tables.qmd" && file.exists(fs::path(report_dir, "09_tables.qmd"))) {
       file.rename(
-        from = fs::path(subdir, "09_tables.qmd"),
-        to = fs::path(subdir, tables_doc_name)
+        from = fs::path(report_dir, "09_tables.qmd"),
+        to = fs::path(report_dir, tables_doc_name)
       )
     } # close tables doc name if statement
   } # close reset_tables_and_figures

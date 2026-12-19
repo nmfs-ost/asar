@@ -4,7 +4,7 @@
 \alias{create_figures_doc}
 \title{Create a Quarto document of figures}
 \usage{
-create_figures_doc(subdir = getwd(), figures_dir = getwd())
+create_figures_doc(subdir = getwd(), figures_dir = getwd(), type = NULL)
 }
 \arguments{
 \item{subdir}{Path. Directory containing the assessment report template.
@@ -14,6 +14,11 @@ Default: getwd()}
 \item{figures_dir}{Path. Directory containing the \code{figures} folder.
 
 Default: getwd()}
+
+\item{type}{String or \code{NULL}. Report template type; when \code{NULL}, detected
+automatically from \code{subdir}.
+
+Default: NULL}
 }
 \value{
 \code{NULL}. Writes or updates the Figures Quarto document in \code{subdir} with chunks that load and display figures created with \code{stockplotr}.

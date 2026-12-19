@@ -21,7 +21,8 @@ rerender_skeleton(
   type = "sar",
   spp_image = NULL,
   format = "pdf",
-  authors = NULL
+  authors = NULL,
+  include_disclaimer = NULL
 )
 }
 \arguments{
@@ -113,7 +114,7 @@ Default: NULL}
 
 Default: "sar"
 
-Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation)}
+Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation), "isc" (International Scientific Committee)}
 
 \item{spp_image}{Path. Filepath to a custom species image to be used on the
 report cover. Supported file extension is .png.
@@ -136,11 +137,19 @@ follow the naming convention of: office acronym (ex. NWFSC), a hyphen (-),
 the first initial of the city, and then the two-letter abbreviation for
 the state the office is located in. If the city has two or more words (e.g.,
 Panama City), the first initial of each word is used in the key
-(ex. Panama City, Florida = PCFL).
+(ex. Panama City, Florida = PCFL). When \code{type = "isc"}, corporate working-group
+strings (e.g., \code{"ISC Billfish Working Group"}) are also supported.
 
 Default: NULL
 
 Options: See \code{asar::affiliation_info}.}
+
+\item{include_disclaimer}{Logical or \code{NULL}. TRUE/FALSE; indicate whether to
+include the standard NOAA pre-decisional disclaimer section in the
+skeleton. When \code{NULL}, defaults to \code{FALSE} for \code{type = "isc"} and \code{TRUE}
+for all domestic report types.
+
+Default: NULL}
 }
 \value{
 \code{NULL}. Updates the skeleton file in \code{file_dir} while preserving
