@@ -1,0 +1,30 @@
+# Executive Summary {#sec-exec-sum}
+
+<!--- Where possible, the executive summary should paraphrase the shared content of the body of the report to minimize redundancy.--->
+
+<!--- * **Highlight text:** `{==Highlighted text==}`
+* **Highlight with a comment:** `{==Highlighted text==}{>>First comment<<}`
+* **Stand-alone comment:** `{>>Single comment<<}`
+* **Add new text:** `{++This is added text++}`
+* **Add text & remove text:** `{++This is added text++}{--removed--}`
+* **Remove text:** `{--This is removed text--}`
+* **Remove text & add text:** `{--This is removed text--}{++added ++}`
+* **Replace/Substitute text:** `{~~This is original text~>this is the replacement~~}`--->
+
+I'll {==Highlight this text==}.
+To this text, I'll {==Highlight it and==}{>>Add this comment<<}
+I don't agree with this: I'll add a {>>single comment<<}
+This text needs more context. I'll add {++some extra text++}
+This sentence needs revision. I'll {++add this text++}{--and remove this text.--}
+{--I'll remove this sentence entirely.--}
+{--I'll remove this text--}{++and add some more here.++}
+I have a suggestion. {~~I'll remove this text~>and replace it with this clause~~}
+
+## Assessment Model {#sec-assessment-model}
+
+<!-- Include a short statement describing the assessment model used for the current management cycle and any data updates. -->
+
+## Reference Points, Stock Status, and Projections {#sec-reference-points-stock-status-and-projections}
+
+<!-- Short summary of reference points, stock status, and projections. When using `asar`, tables of reference points and projections will be automatically generated. -->
+

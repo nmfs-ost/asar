@@ -1,0 +1,88 @@
+---
+title: Status of Petrale sole stock off the U.S. West Coast in 2023
+author:
+  - name: 'Ian G. Taylor'
+    affiliations:
+      - name: 'NOAA Fisheries Northwest Fisheries Science Center'
+        address: '2725 Montlake Boulevard East'
+        city: 'Seattle, WA'
+        state: 'WA'
+        postal-code: '98112-2097'
+  - name: 'Vladlena Gertseva'
+    affiliations:
+      - name: 'NOAA Fisheries Northwest Fisheries Science Center'
+        address: '2725 Montlake Boulevard East'
+        city: 'Seattle, WA'
+        state: 'WA'
+        postal-code: '98112-2097'
+  - name: 'Nick Tolimieri'
+    affiliations:
+      - name: 'NOAA Fisheries Northwest Fisheries Science Center'
+        address: '2725 Montlake Boulevard East'
+        city: 'Seattle, WA'
+        state: 'WA'
+        postal-code: '98112-2097'
+date: today
+filters:
+  - ../_extensions/mloubout/critic-markup/critic-markup.lua
+critic-mode: markup   # edited, original, or markup
+knitr:
+  opts_chunk:
+    dev: 'cairo_pdf'
+lang: en
+keep-tex: true 
+tbl-pos: 't' 
+echo: false 
+cover: support_files/Petrale_sole.png
+format: 
+  pdf: 
+    pdf-engine: lualatex
+    # pdf-standard: ua-2
+    documentclass: article
+    papersize: letter
+    number-sections: true
+    template-partials:
+      - 'support_files/before-body.tex'
+      - 'support_files/_titlepage.tex'
+    include-in-header:
+      - 'support_files/in-header.tex'
+    toc: true
+    lof: true
+    lot: true
+    titlepage-geometry: 
+      - top=2in
+      - bottom=1in
+      - right=1in
+      - left=1in
+output-file: 'Petrale_sole_SAR_2023' 
+params:
+   office: '\gls{nwfsc}'
+   species: 'Petrale sole'
+   spp_latin: 'Eopsetta jordani'
+   region: 'U.S. West Coast'
+   nf: 'North fleet'
+   sf: 'South fleet'
+bibliography:  
+  - bibliography_files/aquaculture.bib
+  - bibliography_files/asar_citation.bib
+  - bibliography_files/canjfishaquatsci.bib
+  - bibliography_files/conservation-policy-management.bib
+  - bibliography_files/ecology.bib
+  - bibliography_files/fish.bib
+  - bibliography_files/fishres.bib
+  - bibliography_files/icesjmarsci.bib
+  - bibliography_files/jfishbiol.bib
+  - bibliography_files/oceanography-limnology.bib
+  - bibliography_files/transamfishsoc.bib
+csl: support_files/cjfas.csl
+---
+\printnoidxglossaries 
+
+```{r, results='asis'}
+#| label: 'executive_summary'
+#| eval: true
+#| echo: false
+#| warning: false
+a <- knitr::knit_child('01_executive_summary.qmd', quiet = TRUE)
+cat(a, sep = '\n')
+```

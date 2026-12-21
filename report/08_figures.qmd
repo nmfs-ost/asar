@@ -1,0 +1,9 @@
+# Figures {#sec-figures}
+ 
+```{r} 
+#| label: 'set-rda-dir-figs'
+#| warnings: false 
+#| eval: true
+figures_dir <- fs::path('c:/Users/sophie.breitbart/Documents/R_projects/asar', 'figures')
+``` 
+
