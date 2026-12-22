@@ -12,6 +12,17 @@ local function ensure_default_pos(attr_tbl, key)
   return false
 end
 
+function Meta(meta)
+  if FORMAT:match("latex") and meta.cover then
+    local cover_str = pandoc.utils.stringify(meta.cover)
+    if cover_str ~= "" then
+      meta.cover = pandoc.MetaInlines({ pandoc.RawInline("latex", cover_str) })
+      return meta
+    end
+  end
+  return nil
+end
+
 function Div(div)
   if not FORMAT:match("latex") then
     return nil

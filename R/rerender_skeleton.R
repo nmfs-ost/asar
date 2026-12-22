@@ -112,11 +112,11 @@ rerender_skeleton <- function(
 
   # extract previous format
   prev_format <- stringr::str_extract(
-    prev_skeleton[grep("format:", prev_skeleton) + 1],
+    prev_skeleton[grep("^format:", prev_skeleton)[1] + 1],
     "[a-z]+"
   )
   prev_year <- as.numeric(stringr::str_extract(
-    prev_skeleton[grep("title:", prev_skeleton)],
+    prev_skeleton[grep("^title:", prev_skeleton)[1]],
     "[0-9]+"
   ))
 
@@ -198,7 +198,7 @@ rerender_skeleton <- function(
   }
 
   #### Adjust the title ----
-  old_title <- trimws(sub("title: ", "", prev_skeleton[grep("title:", prev_skeleton)]))
+  old_title <- trimws(sub("^title:\\s*", "", prev_skeleton[grep("^title:", prev_skeleton)[1]]))
   if (title == "[TITLE]") {
     if (old_title %in% c(
       "'Stock Assessment Report Template'",

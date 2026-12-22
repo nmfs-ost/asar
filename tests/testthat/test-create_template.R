@@ -806,7 +806,7 @@ test_that("ISC custom_sections, corporate rerender, update_report, ES reruns, an
     )
     expect_true(file.exists(fs::path(dir_es, "report", "Striped_Marlin_SAR_2026.pdf")))
     isc_tex <- readLines(fs::path(dir_es, "report", "isc_Striped_Marlin_skeleton.tex"), warn = FALSE)
-    expect_true(any(grepl("isc_logo\\.png", isc_tex)))
+    expect_true(any(grepl("isc\\\\?_logo\\.png", isc_tex)))
     expect_true(any(grepl("ISC/26/ANNEX/XX", isc_tex, fixed = TRUE)))
     expect_true(any(grepl("\\\\begin\\{supptbl\\}\\[H\\]", isc_tex)))
     expect_true(any(grepl("\\\\begin\\{suppfig\\}\\[H\\]", isc_tex)))

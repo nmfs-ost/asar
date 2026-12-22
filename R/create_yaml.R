@@ -149,7 +149,7 @@ create_yaml <- function(
     # replace title
     # DOES NOT WORK when latin latex notation is in the title
     # TODO: replace {} in the latex notation
-    yaml <- stringr::str_replace(yaml, yaml[grep("title:", yaml)], paste("title: ", title, sep = ""))
+    yaml <- stringr::str_replace(yaml, yaml[grep("^title:", yaml)[1]], paste("title: ", title, sep = ""))
 
     # add accessibility-related lines
     if (!any(grepl("lang: en", yaml))) {
