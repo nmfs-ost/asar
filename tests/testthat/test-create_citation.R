@@ -58,3 +58,14 @@ test_that("duplicate author names are supported in citations", {
   expect_match(same_name_different_affiliation, "Doe, J., and Doe, J. 2024", fixed = TRUE)
   expect_match(same_last_with_middle_name, "Doe, J. A., and Doe, J. 2024", fixed = TRUE)
 })
+
+test_that("ISC working group citation generated properly", {
+  isc_cit <- create_citation(
+    authors = "ISC Billfish Working Group",
+    title = "Stock Assessment Report for Striped Marlin (Kajikia audax) in the Western and Central North Pacific Ocean through 2020",
+    year = 2023,
+    type = "isc"
+  )
+  expect_match(isc_cit, "# Citation {#sec-citation .unnumbered}", fixed = TRUE)
+  expect_match(isc_cit, "ISC Billfish Working Group. (2023).", fixed = TRUE)
+})

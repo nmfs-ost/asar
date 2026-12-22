@@ -26,24 +26,24 @@
 #' )
 #' }
 rerender_skeleton <- function(
-  file_dir,
-  species = "species",
-  spp_latin = NULL,
-  office = NULL,
-  region = NULL,
-  year = format(as.POSIXct(Sys.Date(), format = "%YYYY-%mm-%dd"), "%Y"),
-  custom_sections = NULL,
-  new_section = NULL,
-  section_location = NULL,
-  custom_params = NULL,
-  title = "[TITLE]",
-  model_results = NULL,
-  bib_file = NULL,
-  type = "sar",
-  spp_image = NULL,
-  format = "pdf",
-  authors = NULL
-) {
+    file_dir,
+    species = "species",
+    spp_latin = NULL,
+    office = NULL,
+    region = NULL,
+    year = format(as.POSIXct(Sys.Date(), format = "%YYYY-%mm-%dd"), "%Y"),
+    custom_sections = NULL,
+    new_section = NULL,
+    section_location = NULL,
+    custom_params = NULL,
+    title = "[TITLE]",
+    model_results = NULL,
+    bib_file = NULL,
+    type = "sar",
+    spp_image = NULL,
+    format = "pdf",
+    authors = NULL,
+    include_disclaimer = NULL) {
   # Add in report to file_dir
   if (!grepl("report", file_dir)) file_dir <- file.path(file_dir, "report")
   # ID other directories
@@ -106,14 +106,17 @@ rerender_skeleton <- function(
   )
   # make sure type is changed to skeleton
   if (type == "sar") type <- "skeleton"
+  if (is.null(include_disclaimer)) {
+    include_disclaimer <- tolower(type) != "isc"
+  }
 
   # extract previous format
   prev_format <- stringr::str_extract(
-    prev_skeleton[grep("format:", prev_skeleton) + 1],
+    prev_skeleton[grep("^format:", prev_skeleton)[1] + 1],
     "[a-z]+"
   )
   prev_year <- as.numeric(stringr::str_extract(
-    prev_skeleton[grep("title:", prev_skeleton)],
+    prev_skeleton[grep("^title:", prev_skeleton)[1]],
     "[0-9]+"
   ))
 
@@ -124,6 +127,10 @@ rerender_skeleton <- function(
     # Change path to spp image since finished copying for yaml
     if (file.exists(spp_image)) {
       # spp_image <- file.path("support_files", stringr::str_extract(spp_image, "(?<=/)[^/]+$"))
+    }
+  } else if (is.null(spp_image) && tolower(type) == "isc") {
+    if (!file.exists(file.path(supdir, "isc_logo.png"))) {
+      file.copy(system.file("resources", "isc_logo.png", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
     }
   } else if (is.null(spp_image) && species != "species") {
     spp_image <- find_system_spp_image(species)
@@ -161,12 +168,17 @@ rerender_skeleton <- function(
     # copy before-body tex
     if (!file.exists(file_dir, "support_files", "before-body.tex")) file.copy(before_body_file, supdir, overwrite = FALSE) |> suppressWarnings()
     # customize titlepage tex
-    if (!file.exists(file_dir, "support_files", "_titlepage.tex") | !is.null(species)) create_titlepage_tex(office = office, subdir = supdir, species = species)
+    if (!file.exists(file.path(file_dir, "support_files", "_titlepage.tex")) | !is.null(species)) {
+      create_titlepage_tex(office = office, subdir = supdir, species = species, type = type)
+    }
     # copy new spp image if updated
-    if (!is.null(species)) file.copy(spp_image, supdir, overwrite = FALSE) |> suppressWarnings()
+    if (!is.null(species) && !is.null(spp_image)) file.copy(spp_image, supdir, overwrite = FALSE) |> suppressWarnings()
   }
   # customize in-header tex -- always run to update year
-  if (tolower(format) == "pdf") create_inheader_tex(species = species, year = year, subdir = supdir)
+  if (tolower(format) == "pdf") create_inheader_tex(species = species, year = year, subdir = supdir, type = type)
+  if (tolower(type) == "isc" && !file.exists(file.path(supdir, "isc_s_floats.lua"))) {
+    file.copy(system.file("resources", "formatting_files", "isc_s_floats.lua", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
+  }
 
   #### Figs and tabs docs ----
   # extract name for tables.qmd from report folder
@@ -186,26 +198,33 @@ rerender_skeleton <- function(
   }
 
   #### Adjust the title ----
-  old_title <- sub("title: ", "", prev_skeleton[grep("title:", prev_skeleton)])
-  if (old_title == "'Stock Assessment Report Template'") {
-    title <- sub("title: ", "", prev_skeleton[grep("title:", prev_skeleton)])
-    if (title == "'Stock Assessment Report Template'" & (!is.null(office) | !is.null(species) | !is.null(region))) {
-      title <- create_title(
-        office = office,
-        species = species,
-        spp_latin = spp_latin,
-        region = region,
-        type = type,
-        year = year
-      )
+  old_title <- trimws(sub("^title:\\s*", "", prev_skeleton[grep("^title:", prev_skeleton)[1]]))
+  if (title == "[TITLE]") {
+    if (old_title %in% c(
+      "'Stock Assessment Report Template'",
+      "Stock Assessment Report Template",
+      "'International Stock Assessment Report Template'",
+      "International Stock Assessment Report Template"
+    )) {
+      title <- old_title
+      if (!is.null(office) || (!is.null(species) && species != "species") || !is.null(region)) {
+        title <- create_title(
+          office = office,
+          species = species,
+          spp_latin = spp_latin,
+          region = region,
+          type = type,
+          year = year
+        )
+      }
+    } else {
+      # replace year
+      title <- stringr::str_replace(old_title, "[0-9]+", as.character(year))
     }
-  } else {
-    # replace year
-    title <- stringr::str_replace(old_title, "[0-9]+", as.character(year))
-  }
-  # Replace species name in title if not changed
-  if (grepl(tolower(prev_species), tolower(title))) {
-    title <- glue::glue("{stringr::str_replace(title, stringr::regex(prev_species, ignore_case = TRUE), species)}")
+    # Replace species name in title if not changed
+    if (grepl(tolower(prev_species), tolower(title))) {
+      title <- glue::glue("{stringr::str_replace(title, stringr::regex(prev_species, ignore_case = TRUE), species)}")
+    }
   }
 
   #### Initialize bib name ----
@@ -225,7 +244,8 @@ rerender_skeleton <- function(
   author_list <- add_authors(
     prev_skeleton = prev_skeleton,
     authors = authors, # need to put this in case there is a rerender otherwise it would not use the correct argument
-    rerender_skeleton = TRUE
+    rerender_skeleton = TRUE,
+    type = type
   )
 
   #### Parameters for yaml ----
@@ -383,6 +403,13 @@ rerender_skeleton <- function(
       file_dir,
       overwrite = TRUE
     ) |> suppressWarnings()
+    if (tolower(type) == "isc") {
+      file.copy(
+        system.file("resources", "preamble_isc.R", package = "asar"),
+        file_dir,
+        overwrite = TRUE
+      ) |> suppressWarnings()
+    }
 
     preamble <- add_chunk(
       paste0(
@@ -393,6 +420,7 @@ rerender_skeleton <- function(
         "  ", "dplyr::mutate(estimate = as.numeric(estimate), \n",
         "  ", "  ", "uncertainty = as.numeric(uncertainty)) \n",
         "source(\"preamble.R\") \n",
+        if (tolower(type) == "isc") "source(\"preamble_isc.R\") \n" else "",
         "# Available quantities\n",
         "start_year\n",
         "end_year\n",
@@ -415,22 +443,40 @@ rerender_skeleton <- function(
   }
 
   #### disclaimer ----
-  disclaimer <- "{{< pagebreak >}}\n\n## Disclaimer {.unnumbered .unlisted}\n\nThese materials do not constitute a formal publication and are for information only. They are in a pre-review, pre-decisional state and should not be formally cited or reproduced. They are to be considered provisional and do not represent any determination or policy of NOAA or the Department of Commerce.\n"
+  disclaimer <- if (isTRUE(include_disclaimer)) {
+    "{{< pagebreak >}}\n\n## Disclaimer {.unnumbered .unlisted}\n\nThese materials do not constitute a formal publication and are for information only. They are in a pre-review, pre-decisional state and should not be formally cited or reproduced. They are to be considered provisional and do not represent any determination or policy of NOAA or the Department of Commerce.\n"
+  } else {
+    ""
+  }
 
   #### citation ----
-  if (title != "[TITLE]" | !is.null(species) | !is.null(year) | !is.null(authors)) {
+  if (tolower(type) == "isc") {
+    yaml_vec <- unlist(stringr::str_split(yaml, "\n"))
+    yaml_authors <- sub("^\\s{2}- name:\\s*'([^']+)'.*$", "\\1", grep("^\\s{2}- name:\\s*'", yaml_vec, value = TRUE))
+    yaml_authors <- trimws(yaml_authors)
+    yaml_authors <- yaml_authors[nzchar(yaml_authors) & yaml_authors != "FIRST LAST"]
+    isc_authors <- if (length(yaml_authors) > 0) yaml_authors else authors
+    isc_cit <- create_citation(
+      authors = isc_authors,
+      title = trimws(as.character(title)),
+      year = year,
+      type = type
+    )
+    update_isc_citation_doc(file_dir, isc_cit)
+    citation <- ""
+  } else if (title != "[TITLE]" | !is.null(species) | !is.null(year) | !is.null(authors)) {
     citation_line <- grep("Please cite this publication as:", prev_skeleton) + 2
-    # citation <- glue::glue("{{< pagebreak >}} \n\n Please cite this publication as: \n\n {prev_skeleton[citation_line]}\n\n")
-    # create the updated citation
     citation <- create_citation(
       authors = authors,
       title = title,
-      year = year
+      year = year,
+      type = type
     )
   } else {
     author <- grep("  - name: ", prev_skeleton)
     citation <- create_citation(
-      authors = authors
+      authors = authors,
+      type = type
     )
     cli::cli_alert_success("Added report citation.")
   }
@@ -503,7 +549,7 @@ rerender_skeleton <- function(
 
   figure_position <- which(files_to_copy == figure_name)
   table_position <- which(files_to_copy == table_name)
-  if (length(figure_position) == 1 && length(table_position) == 1 && figure_position > table_position) {
+  if (tolower(type) != "isc" && length(figure_position) == 1 && length(table_position) == 1 && figure_position > table_position) {
     files_to_copy <- files_to_copy[files_to_copy != figure_name]
     table_position <- which(files_to_copy == table_name)
     files_to_copy <- append(
@@ -554,7 +600,7 @@ rerender_skeleton <- function(
   fig_num <- as.numeric(stringr::str_extract(fig_doc, "(?<=^)[0-9]+"))
   tbl_num <- as.numeric(stringr::str_extract(tbl_doc, "(?<=^)[0-9]+"))
 
-  if (!is.na(fig_num) && !is.na(tbl_num) && fig_num > tbl_num) {
+  if (tolower(type) != "isc" && !is.na(fig_num) && !is.na(tbl_num) && fig_num > tbl_num) {
     cli::cli_alert_info("Detected legacy figure/table document order in the skeleton.")
 
     # Rename the files to match the new order

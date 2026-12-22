@@ -1,13 +1,13 @@
 # Pre-calculated quantities and output for use in a stock assessment report
 start_year <- output |> 
-  dplyr::filter(era == 'time') |> 
-  dplyr::summarise(min_year = min(year)) |> 
+  dplyr::filter(era == 'time', !is.na(year)) |> 
+  dplyr::summarise(min_year = min(year, na.rm = TRUE)) |> 
   dplyr::pull(min_year) |> 
   as.numeric() 
 
 end_year <- output |> 
-  dplyr::filter(era == 'time') |> 
-  dplyr::summarise(max_year = max(year)) |> 
+  dplyr::filter(era == 'time', !is.na(year)) |> 
+  dplyr::summarise(max_year = max(year, na.rm = TRUE)) |> 
   dplyr::pull(max_year) |> 
   as.numeric() 
 

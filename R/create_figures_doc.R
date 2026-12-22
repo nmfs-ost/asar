@@ -8,13 +8,18 @@
 #'
 #' Default: `r paste(deparse(formals(create_figures_doc)[["figures_dir"]]), collapse = " ")`
 #'
+#' @param type String or `NULL`. Report template type; when `NULL`, detected
+#'   automatically from `subdir`.
+#'
+#' Default: `r paste(deparse(formals(create_figures_doc)[["type"]]), collapse = " ")`
+#'
 #' @details
 #' In the case that the figures document has already been created, a set of figures
 #' has already been added, and then more figures were added to the figures folder:
 #' rerunning `create_figures_doc()` will append the new figures to the figures
 #' document (and will not overwrite it). If a figure already exists in the figures
-#' document, it will be skipped and a message will be printed to the console. 
-#' 
+#' document, it will be skipped and a message will be printed to the console.
+#'
 #' @returns `NULL`. Writes or updates the Figures Quarto document in `subdir` with chunks that load and display figures created with `stockplotr`.
 #'
 #' @seealso [create_template()], [create_tables_doc()]
@@ -28,7 +33,9 @@
 #' )
 #' }
 create_figures_doc <- function(subdir = getwd(),
-                               figures_dir = getwd()) {
+                               figures_dir = getwd(),
+                               type = NULL) {
+  is_isc <- is_isc_report(subdir = subdir, type = type)
   empty_doc_text <- "Please refer to the `stockplotr` package downloaded from remotes::install_github('nmfs-ost/stockplotr') to add premade figures."
 
   fig_header <- "# Figures {#sec-figures}\n \n"
@@ -38,8 +45,12 @@ create_figures_doc <- function(subdir = getwd(),
 
   # create sublist of only rda figure files
   rda_fig_list <- file_list[grepl("_figure.rda", file_list)]
-  # create list of executive summary figures
-  exec_sum_fig_list <- c("biomass_figure.rda", "fishing_mortality_figure.rda")
+  # create list of executive summary figures (including ISC `es_*_figure.rda` files)
+  exec_sum_fig_list <- unique(c(
+    "biomass_figure.rda",
+    "fishing_mortality_figure.rda",
+    rda_fig_list[grepl("^es_.*_figure\\.rda$", rda_fig_list)]
+  ))
   # create list of executive summary figures in the rda figure list
   selected_exec_sum_fig_list <- exec_sum_fig_list[exec_sum_fig_list %in% rda_fig_list]
 
@@ -89,9 +100,10 @@ create_figures_doc <- function(subdir = getwd(),
     figure_content,
     fixed = TRUE
   )))) {
+    figures_dir_tidy <- fs::path_tidy(figures_dir)
     figures_doc_setup <- paste0(
       add_chunk(
-        glue::glue("figures_dir <- fs::path('{figures_dir}', 'figures')"),
+        glue::glue("figures_dir <- fs::path('{figures_dir_tidy}', 'figures')"),
         label = "set-rda-dir-figs"
       ),
       "\n"
@@ -136,8 +148,10 @@ create_figures_doc <- function(subdir = getwd(),
 
   # create two-chunk system to plot each rda figure
   create_fig_chunks <- function(fig = NA,
-                                figures_dir = getwd()) {
+                                figures_dir = getwd(),
+                                is_exec_summary = FALSE) {
     fig_shortname <- stringr::str_remove(fig, "_figure.rda")
+    use_suppfig <- isTRUE(is_isc) && isTRUE(is_exec_summary)
 
     ## import plot, caption, alt text
     figures_doc_plot_setup1 <- paste0(
@@ -159,24 +173,43 @@ rm(rda)\n
       "\n"
     )
 
-    ## make figure chunk
-    figures_doc_plot_setup2 <- paste0(
-      add_chunk(
-        paste0(fig_shortname, "_plot"),
-        label = glue::glue("fig-{fig_shortname}"),
-        chunk_option = c(
-          "echo: false",
-          "warning: false",
-          glue::glue(
-            "fig-cap: !expr {fig_shortname}_cap"
-          ),
-          glue::glue(
-            "fig-alt: !expr {fig_shortname}_alt_text"
+    ## make figure chunk (Quarto custom floats require a fenced div rather than chunk label)
+    figures_doc_plot_setup2 <- if (use_suppfig) {
+      paste0(
+        ":::: {#suppfig-", fig_shortname, "}\n\n",
+        add_chunk(
+          paste0(fig_shortname, "_plot"),
+          label = paste0("plot-suppfig-", fig_shortname),
+          chunk_option = c(
+            "echo: false",
+            "warning: false",
+            glue::glue(
+              "fig-alt: !expr {fig_shortname}_alt_text"
+            )
           )
-        )
-      ),
-      "\n"
-    )
+        ),
+        "\n`r ", fig_shortname, "_cap`\n\n",
+        "::::\n\n"
+      )
+    } else {
+      paste0(
+        add_chunk(
+          paste0(fig_shortname, "_plot"),
+          label = paste0("fig-", fig_shortname),
+          chunk_option = c(
+            "echo: false",
+            "warning: false",
+            glue::glue(
+              "fig-cap: !expr {fig_shortname}_cap"
+            ),
+            glue::glue(
+              "fig-alt: !expr {fig_shortname}_alt_text"
+            )
+          )
+        ),
+        "\n"
+      )
+    }
 
     paste0(
       figures_doc_plot_setup1,
@@ -258,12 +291,33 @@ rm(rda)\n
       )
     }
 
+    es_path <- fs::path(subdir, "01_executive_summary.qmd")
+    es_content <- if (file.exists(es_path)) {
+      readLines(es_path, warn = FALSE)
+    } else {
+      character(0)
+    }
+
+    if (!is.null(selected_exec_sum_fig_list) && length(es_content) > 0) {
+      existing_es_figs <- vapply(selected_exec_sum_fig_list, function(x) {
+        fig_short <- stringr::str_remove(x, "_figure\\.rda$")
+        any(grepl(paste0("'", x, "'"), es_content, fixed = TRUE)) ||
+          any(grepl(paste0('"', x, '"'), es_content, fixed = TRUE)) ||
+          any(grepl(paste0("^\\s*#\\|\\s*label:\\s*['\"]?fig-", fig_short, "-setup['\"]?\\s*$"), es_content))
+      }, FUN.VALUE = logical(1))
+      selected_exec_sum_fig_list <- selected_exec_sum_fig_list[!existing_es_figs]
+      if (length(selected_exec_sum_fig_list) == 0) {
+        selected_exec_sum_fig_list <- NULL
+      }
+    }
+
     if (!is.null(selected_exec_sum_fig_list)) {
       es_figures_doc <- ""
       for (i in seq_along(selected_exec_sum_fig_list)) {
         fig_chunk <- create_fig_chunks(
           fig = selected_exec_sum_fig_list[i],
-          figures_dir = figures_dir
+          figures_dir = figures_dir,
+          is_exec_summary = TRUE
         )
 
         es_figures_doc <- paste0(
@@ -271,16 +325,20 @@ rm(rda)\n
           # ,"{{< pagebreak >}} \n\n"
         )
       }
-      es_figures_doc <- paste0(
-        # setup chunk
+      es_setup_chunk <- if (!any(grepl("#| label: 'set-rda-dir-figs-es'", es_content, fixed = TRUE))) {
+        figures_dir_tidy <- fs::path_tidy(figures_dir)
         paste0(
           add_chunk(
-            glue::glue("figures_dir <- fs::path('{figures_dir}', 'figures')"),
+            glue::glue("figures_dir <- fs::path('{figures_dir_tidy}', 'figures')"),
             label = "set-rda-dir-figs-es"
           ),
           "\n"
-        ),
-        # figure chunks
+        )
+      } else {
+        ""
+      }
+      es_figures_doc <- paste0(
+        es_setup_chunk,
         es_figures_doc
       )
     }
@@ -324,11 +382,17 @@ rm(rda)\n
   # add exec summary figures to ES qmd
   if (file.exists(fs::path(subdir, "01_executive_summary.qmd")) & !is.null(selected_exec_sum_fig_list)) {
     exec_sum <- readLines(fs::path(subdir, "01_executive_summary.qmd"))
-    placeholder_snippet <- "<!-- Multiple figures and tables designed for"
-    if (any(grepl(placeholder_snippet, exec_sum, fixed = TRUE))) {
-      exec_sum <- sub("<!-- Multiple figures and tables designed for.*", es_figures_doc, exec_sum)
+    placeholder_idx <- grep("<!-- Multiple figures and tables designed for", exec_sum, fixed = TRUE)
+    assmt_idx <- grep("## Assessment Model {#sec-assessment-model}", exec_sum, fixed = TRUE)
+    brp_idx <- grep("## Biological Reference Points {#sec-es-brp}", exec_sum, fixed = TRUE)
+    if (length(placeholder_idx) > 0) {
+      exec_sum[placeholder_idx[1]] <- es_figures_doc
+    } else if (length(assmt_idx) > 0) {
+      exec_sum[assmt_idx[1]] <- paste0(es_figures_doc, "## Assessment Model {#sec-assessment-model}")
+    } else if (length(brp_idx) > 0) {
+      exec_sum[brp_idx[1]] <- paste0(es_figures_doc, "\n## Biological Reference Points {#sec-es-brp}")
     } else {
-      exec_sum <- sub("## Assessment Model {#sec-assessment-model}", paste0(es_figures_doc, "## Assessment Model {#sec-assessment-model}"), exec_sum, fixed = TRUE)
+      exec_sum <- c(exec_sum, "", es_figures_doc)
     }
     writeLines(exec_sum, fs::path(subdir, "01_executive_summary.qmd"))
   }

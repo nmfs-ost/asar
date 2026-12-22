@@ -1,0 +1,3 @@
+# Abstract {#sec-abstract .unnumbered}
+
+<!--- Provide a concise, single-paragraph abstract summarizing the assessment timeframe, stock area, modeling framework (e.g., Stock Synthesis), historical biomass and fishing mortality trends, biological reference points (e.g., dynamic B0 or MSY), recent multi-year average stock status, and probabilities of being overfished and subject to overfishing. --->

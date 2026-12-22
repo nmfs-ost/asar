@@ -1,0 +1,23 @@
+# Data {#sec-data}
+
+<!--- Describe spatial, seasonal, and fleet resolution alongside sample sizes and data sources across member nations and RFMOs. --->
+
+## Spatial and Temporal Stratification {#sec-stratification}
+
+<!--- Define geographic stock boundaries, spatial/area or fleets-as-areas structure, assessment start/end years, and seasonal model time steps. --->
+
+## Catch {#sec-catch}
+
+<!--- Describe fishery-specific catch time series, reporting units (biomass vs. numbers), national vs. RFMO data sources, and historical catch reconstructions. --->
+
+## Abundance Indices {#sec-indices}
+
+<!--- Describe standardized CPUE or survey indices provided by member nations, standardization methods, and rationale for index selection. --->
+
+## Composition Data {#sec-composition-data}
+
+<!--- Describe length, weight, or age composition compilation, bin definitions, seasonal resolution, and sample-size filtering. --->
+
+## Biological Parameters {#sec-life-history}
+
+<!--- Describe growth, weight-length relationships, maturity/fecundity, natural mortality, and sex-ratio assumptions. --->

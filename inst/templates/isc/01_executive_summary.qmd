@@ -1,0 +1,79 @@
+# Executive Summary {#sec-exec-sum}
+
+<!---
+The ISC Executive Summary is designed to stand alone for inclusion in the ISC Plenary Report while also serving as the opening summary of the Stock Assessment Report Annex.
+
+HOW TO GET "Table S1.." AND "Figure S1.." NUMBERING IN QUARTO:
+When `type = "isc"`, `asar` registers two Quarto custom cross-reference float types in your skeleton YAML (`supptbl` -> "Table S" and `suppfig` -> "Figure S") along with `support_files/isc_s_floats.lua`. Because Quarto tracks custom float keys on separate counters from standard `tbl-` and `fig-` floats, items wrapped in `#supptbl-` and `#suppfig-` targets are numbered `Table S1, S2, ...` and `Figure S1, S2, ...` automatically, while main-body tables and figures in `09_tables.qmd` and `10_figures.qmd` start at `Table 1` and `Figure 1`.
+
+IMPORTANT QUARTO NOTE: Quarto's `knitr` engine only forwards `#| label:` chunk options that start with `fig-` or `tbl-`. Using `#| label: supptbl-...` or `#| label: suppfig-...` directly inside an R chunk will NOT register the custom float. Instead, wrap R chunks in a Quarto fenced div (`:::: {#supptbl-...}` or `:::: {#suppfig-...}`) with the caption as the last paragraph before closing `::::`.
+
+You can add S-numbered tables and figures in three ways:
+1. Automated `.rda` workflow (recommended): Save Executive Summary `.rda` files in `tables/` or `figures/` with an `es_` prefix (e.g., `es_catch_table.rda`, `es_spawning_biomass_figure.rda`), or use standard summary outputs (`total_catch_table.rda`, `projections_table.rda`, `biomass_figure.rda`, `fishing_mortality_figure.rda`), and run `asar::create_tables_doc()` and `asar::create_figures_doc()`. `asar` automatically inserts them into this file inside `:::: {#supptbl-...}` and `:::: {#suppfig-...}` fenced divs (you can move the generated blocks under whichever subsection you prefer).
+2. Direct R code chunks: Wrap the chunk in a 4-colon fenced div with `#supptbl-your-name` or `#suppfig-your-name`, omit `tbl-cap`/`fig-cap` on the inner chunk, and place the caption text (or inline R expression) as the final paragraph inside the div:
+
+    :::: {#supptbl-your-name}
+
+    ```{{r}}
+    #| label: render-supptbl-your-name
+    #| echo: false
+    #| warning: false
+    gt::gt(your_df)
+    ```
+
+    Your table caption here.
+
+    ::::
+
+    :::: {#suppfig-your-name}
+
+    ```{{r}}
+    #| label: plot-suppfig-your-name
+    #| echo: false
+    #| warning: false
+    #| fig-alt: "Alt text describing your figure."
+    your_ggplot
+    ```
+
+    Your figure caption here.
+
+    ::::
+
+3. Direct Markdown images: Use `#suppfig-` instead of `#fig-` in the image attributes: `![Your caption](figures/your_plot.png){#suppfig-your-plot fig-alt="Alt text"}`.
+
+Cross-referencing in text: Cite them in your narrative using `@supptbl-your-name` and `@suppfig-your-name` (or for multi-part split tables, `@supptbl-total_catch1`, `@supptbl-total_catch3`, etc.), which render as `Table S1`, `Figure S1`, etc.
+--->
+
+## Stock Identification and Distribution {#sec-es-stock-id}
+
+<!--- Define the spatial stock boundaries, RFMO convention area(s) (e.g., WCPFC, IATTC), and mixing assumptions used in the assessment. --->
+
+## Catches {#sec-es-catches}
+
+<!--- Summarize historical and recent catch trends by member nation, fleet/gear type, and RFMO area (referencing Figure S1). --->
+
+## Data and Assessment {#sec-es-data-assmt}
+
+<!--- Summarize catch, standardized CPUE abundance indices, size composition data, updated life-history parameters, modeling platform, likelihood framework, and sensitivity axes. --->
+
+## Status of Stock {#sec-es-status}
+
+<!--- Summarize biomass, spawning stock biomass (SSB), fishing mortality (F), and recruitment trajectories (Table S1, Figure S2), and evaluate current stock status relative to established reference points (Figure S3 Majuro/Kobe plot and Figure S6 sensitivity status plot). --->
+
+<!-- Multiple figures and tables designed for the executive summary can be automatically inserted below via create_tables_doc() and create_figures_doc() when saved with an `es_` prefix. -->
+
+## Biological Reference Points {#sec-es-brp}
+
+<!--- Report biological reference points (e.g., WCPFC dynamic B0 reference points such as 20%SSB_{F=0} and/or MSY-based reference points, equilibrium yield, and SPR) alongside recent multi-year averages (Table S2). --->
+
+## Projections {#sec-es-projections}
+
+<!--- Summarize deterministic or stochastic stock projection scenarios across harvest levels (constant F and/or constant catch) and recruitment hypotheses, highlighting projected SSB, catch, and target recovery probabilities (Tables S3-S4, Figures S4-S5). --->
+
+## Conservation Information {#sec-es-conservation}
+
+<!--- Summarize key analytical uncertainties and provide clear scientific conservation and harvest advice for RFMO consideration. --->
+
+## Special Comments {#sec-es-special-comments}
+
+<!--- Highlight major unresolved data or modeling uncertainties and priority research initiatives (e.g., biological sampling, spatial structure, sex-specific composition data). --->

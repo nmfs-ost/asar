@@ -18,18 +18,28 @@
 #'   year = 2024
 #' )
 create_title <- function(
-  type = "skeleton",
-  office = "",
-  species = "species",
-  spp_latin = NULL,
-  region = NULL,
-  year = format(Sys.Date(), "%Y"),
-  complex = NULL
-) {
+    type = "skeleton",
+    office = "",
+    species = "species",
+    spp_latin = NULL,
+    region = NULL,
+    year = format(Sys.Date(), "%Y"),
+    complex = NULL) {
   # Species latin name with italics latex fxn
   # if(!is.null(spp_latin)) spp_latin <- paste("\\textit{", spp_latin, "}", sep = "")
 
-  # Create title dependent on regional language
+  # Create title dependent on report type and regional language
+  if (!is.null(type) && tolower(type) == "isc") {
+    latin_str <- ifelse(is.null(spp_latin) || spp_latin == "", "", paste0(" (", spp_latin, ")"))
+    region_str <- ifelse(is.null(region) || region == "", "", paste0(" in the ", region))
+    if (species == "species") {
+      title <- "International Stock Assessment Report Template"
+    } else {
+      title <- paste0("Stock Assessment Report for ", species, latin_str, region_str, " through ", year)
+    }
+    return(title)
+  }
+
   if (is.null(office) || office == "") {
     if (species == "species") {
       title <- "Stock Assessment Report Template"

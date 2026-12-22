@@ -1,0 +1,48 @@
+% ISC Stock Assessment Report Cover Page Partial
+$if(titlepage-geometry)$
+\newgeometry{$for(titlepage-geometry)$$titlepage-geometry$$sep$,$endfor$}
+$endif$
+\begin{minipage}[b][\textheight][s]{\textwidth}
+
+$if(isc-status)$
+\begin{flushright}
+{\bfseries\large $isc-status$}%
+$if(isc-doc-id)$\\[0.6\baselineskip]{\bfseries $isc-doc-id$}$endif$
+\end{flushright}
+$else$
+$if(isc-doc-id)$
+\begin{flushright}
+{\bfseries $isc-doc-id$}
+\end{flushright}
+$endif$
+$endif$
+
+$if(cover)$
+\noindent\IfFileExists{$cover$}{\includegraphics[width=2.2in, alt={Logo of the International Scientific Committee for Tuna and Tuna-like Species in the North Pacific Ocean}]{$cover$}}{}
+$endif$
+
+\vspace{3\baselineskip}
+
+\begin{center}
+$if(isc-annex)$
+{\Large\bfseries $isc-annex$}\\[1\baselineskip]
+$endif$
+$if(isc-meeting)$
+{\itshape
+$for(isc-meeting)$$isc-meeting$$sep$\\
+$endfor$}\\[2.5\baselineskip]
+$endif$
+
+{\Large\bfseries\nohyphens{$title$}}\\[1.5\baselineskip]
+
+$if(subtitle)${\large $subtitle$}\\[1.5\baselineskip]$endif$
+
+\vfill
+
+{\Large\bfseries $date$}
+\end{center}
+
+\end{minipage}
+$if(titlepage-geometry)$
+\restoregeometry
+$endif$

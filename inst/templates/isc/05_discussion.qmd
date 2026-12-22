@@ -1,0 +1,13 @@
+# Discussion and Recommendations {#sec-discussion}
+
+## Key Uncertainties and Assessment Challenges {#sec-uncertainties}
+
+<!--- Discuss major sources of data, biological, spatial, or structural uncertainty affecting the assessment. --->
+
+## Research Recommendations {#sec-research-recs}
+
+<!--- Outline prioritized data collection, biological research, and modeling improvements for future ISC assessments. --->
+
+## Conclusions {#sec-conclusions}
+
+<!--- Synthesize the Working Group's main conclusions and conservation advice for the ISC Plenary and partner RFMOs. --->

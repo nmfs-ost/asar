@@ -4,7 +4,12 @@
 \alias{add_authors}
 \title{Format authors for skeleton}
 \usage{
-add_authors(authors, rerender_skeleton = FALSE, prev_skeleton = NULL)
+add_authors(
+  authors,
+  rerender_skeleton = FALSE,
+  prev_skeleton = NULL,
+  type = "sar"
+)
 }
 \arguments{
 \item{authors}{String. A character vector of author names and affiliations.
@@ -15,7 +20,8 @@ follow the naming convention of: office acronym (ex. NWFSC), a hyphen (-),
 the first initial of the city, and then the two-letter abbreviation for
 the state the office is located in. If the city has two or more words (e.g.,
 Panama City), the first initial of each word is used in the key
-(ex. Panama City, Florida = PCFL).
+(ex. Panama City, Florida = PCFL). When \code{type = "isc"}, corporate working-group
+strings (e.g., \code{"ISC Billfish Working Group"}) are also supported.
 
 Default: NULL
 
@@ -28,6 +34,12 @@ All files in your folder, such as the \code{.qmd} child docs, will remain as is.
 Default: FALSE}
 
 \item{prev_skeleton}{A character vector of the previous skeleton file read in through \code{readLines()}}
+
+\item{type}{String. Report template type.
+
+Default: "sar"
+
+Options: "sar" (Stock Assessment Report), "nemt" (Northeast Management Track), "pfmc" (Pacific Fishery Management Council), "safe" (Stock Assessment and Fishery Evaluation), "isc" (International Scientific Committee)}
 }
 \value{
 A list of authors formatted for a yaml in quarto. Viewable by running the

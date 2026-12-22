@@ -130,11 +130,10 @@ get_ncol <- function(file, skip = 0) {
 #'
 #' @export
 gt_split <- function(
-  data,
-  row_every_n = NULL,
-  row_slice_i = NULL,
-  col_slice_at = NULL
-) {
+    data,
+    row_every_n = NULL,
+    row_slice_i = NULL,
+    col_slice_at = NULL) {
   # Perform input object validation
   gt:::stop_if_not_gt_tbl(data = data)
 
@@ -504,8 +503,9 @@ migrate_legacy_docs <- function(subdir,
     ))
   }
 
-  # Fallback for standard non-legacy paths
-  existing_current <- current_docs[file.exists(fs::path(subdir, current_docs))]
+  # Fallback for standard non-legacy paths (including ISC's 10_figures.qmd)
+  candidate_docs <- if (doc_type == "figures") c(current_docs, "10_figures.qmd") else current_docs
+  existing_current <- candidate_docs[file.exists(fs::path(subdir, candidate_docs))]
   resolved_name <- if (length(existing_current) > 0) {
     existing_current[1]
   } else {
@@ -533,14 +533,13 @@ can_rename_legacy_doc <- function(doc_info) {
 #--------------------------------------------------------------
 
 custom_true <- function(
-  new_section,
-  section_location,
-  files_to_copy,
-  tables_doc_name,
-  figures_doc_name,
-  subdir,
-  rerender = FALSE
-) {
+    new_section,
+    section_location,
+    files_to_copy,
+    tables_doc_name,
+    figures_doc_name,
+    subdir,
+    rerender = FALSE) {
   # Add selected sections from base
   sec_list1 <- unique(c(files_to_copy, tables_doc_name, figures_doc_name)) # not sure what the point of the unique is
   # Create new sections as .qmd in folder
@@ -576,4 +575,29 @@ find_system_spp_image <- function(species) {
   all_spp_images <- list.files(system.file("resources", "spp_img", package = "asar"), full.names = TRUE)
   spp_pattern <- glue::glue("\\b{stringr::str_replace_all(species, ' ', '_')}")
   grep(spp_pattern, all_spp_images, value = TRUE, ignore.case = TRUE)
+}
+
+#--------------------------------------------------------------
+
+is_isc_report <- function(subdir, type = NULL) {
+  if (!is.null(type) && length(type) == 1 && !is.na(type)) {
+    return(tolower(type) == "isc")
+  }
+  if (dir.exists(subdir)) {
+    if (any(grepl("^isc_.*skeleton\\.qmd$", list.files(subdir)))) {
+      return(TRUE)
+    }
+    if (file.exists(fs::path(subdir, "preamble_isc.R")) ||
+      file.exists(fs::path(subdir, "00_abstract.qmd"))) {
+      return(TRUE)
+    }
+    es_path <- fs::path(subdir, "01_executive_summary.qmd")
+    if (file.exists(es_path)) {
+      es_lines <- readLines(es_path, warn = FALSE)
+      if (any(grepl("\\{#sec-es-brp\\}", es_lines))) {
+        return(TRUE)
+      }
+    }
+  }
+  FALSE
 }

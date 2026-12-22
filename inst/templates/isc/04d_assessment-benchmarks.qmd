@@ -1,0 +1,3 @@
+## Biological Reference Points and Stock Status {#sec-assmt-bench}
+
+<!--- Report biological reference points (e.g., dynamic B0 and/or MSY-based reference points) and evaluate current stock status using Kobe or Majuro phase plots. --->

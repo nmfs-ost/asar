@@ -11,6 +11,7 @@ Calibri
 Caltabellotta
 Canelón
 Coates
+decisional
 DocumentMetadata
 Drs
 ECOMON
@@ -21,6 +22,7 @@ Flextable
 GenSI
 Gertseva
 Hardcoding
+ISC
 LBody
 LaTex
 Langseth
@@ -38,6 +40,7 @@ Overleaf's
 PCFL
 PFMC's
 PIFSC
+POSIXct
 Pandoc
 Pomatomus
 POSIXct
@@ -45,6 +48,7 @@ Preformatted
 Posit
 Posit's
 Quillback
+RDA
 README
 RFMO
 RStudio
@@ -64,6 +68,7 @@ Sys
 SWA
 SWFSC
 Strikethrough
+Sys
 TOC
 Tidyverse
 TinyTeX
@@ -104,6 +109,7 @@ gpath
 hardcoding
 href
 is’
+isc
 jpg
 knitr
 kobe

@@ -5,7 +5,9 @@
 #' @returns A character string containing a citation for the report.
 #'
 #' @details If `authors` is `NULL` or contains an empty value, the returned
-#'   citation contains placeholders for the author and publication year.
+#'   citation contains placeholders for the author and publication year. When
+#'   `type = "isc"`, generates an International Scientific Committee (ISC)
+#'   Plenary Annex citation supporting corporate working-group authorship.
 #'
 #' @seealso [create_template()], [create_title()]
 #' @export
@@ -20,10 +22,29 @@
 #' }
 #'
 create_citation <- function(
-  authors = NULL,
-  title = "[TITLE]",
-  year = format(as.POSIXct(Sys.Date(), format = "%YYYY-%mm-%dd"), "%Y")
-) {
+    authors = NULL,
+    title = "[TITLE]",
+    year = format(as.POSIXct(Sys.Date(), format = "%YYYY-%mm-%dd"), "%Y"),
+    type = "sar") {
+  if (!is.null(type) && tolower(type) == "isc") {
+    isc_author <- if (!is.null(authors) && length(authors) > 0) {
+      if (!is.null(names(authors)) && all(nzchar(names(authors)))) {
+        paste(names(authors), collapse = ", ")
+      } else {
+        paste(authors, collapse = ", ")
+      }
+    } else {
+      "International Scientific Committee for Tuna and Tuna-Like Species in the North Pacific Ocean [ISC]"
+    }
+
+    citation <- paste0(
+      "\n# Citation {#sec-citation .unnumbered}\n\n",
+      "Please cite this document as:\n\n",
+      isc_author, ". (", year, "). ", title, ". ",
+      "Report of the Plenary Session of the International Scientific Committee for Tuna and Tuna-Like Species in the North Pacific Ocean, [ANNEX XX].\n"
+    )
+    return(citation)
+  }
   # Based on the following bib entry
   # @techreport{bredeck_2026,
   #   type           = {stockassessment}, % CSL maps 'type' in bibtex to 'genre'
@@ -114,4 +135,43 @@ create_citation <- function(
 
   # Add citation as .qmd to add into template
   citation
+}
+
+#' Insert or refresh the ISC citation section in the acknowledgments document
+#'
+#' @param subdir Path to the report directory containing `06_acknowledgments.qmd`.
+#' @param citation_text Formatted ISC citation string from [create_citation()].
+#' @returns Invisibly returns the path to the updated acknowledgments file, or `NULL`.
+#' @keywords internal
+#' @noRd
+update_isc_citation_doc <- function(subdir, citation_text) {
+  ack_files <- list.files(subdir, pattern = "acknowledgments\\.qmd$", full.names = TRUE)
+  if (length(ack_files) == 0) {
+    return(invisible(NULL))
+  }
+  ack_path <- ack_files[1]
+  ack_lines <- readLines(ack_path, warn = FALSE)
+  cit_idx <- grep("^#\\s+Citation\\s+\\{#sec-citation", ack_lines)
+  cit_lines <- unlist(stringr::str_split(sub("\\n$", "", citation_text), "\n"))
+
+  if (length(cit_idx) > 0) {
+    cit_start <- cit_idx[1]
+    keep_before_end <- cit_start - 1
+    while (keep_before_end > 0 && !nzchar(trimws(ack_lines[keep_before_end]))) {
+      keep_before_end <- keep_before_end - 1
+    }
+    before_lines <- if (keep_before_end > 0) ack_lines[seq_len(keep_before_end)] else character(0)
+
+    next_heading_idx <- which(seq_along(ack_lines) > cit_start & grepl("^#+\\s+", ack_lines))
+    if (length(next_heading_idx) > 0) {
+      after_start <- next_heading_idx[1]
+      after_lines <- c("", ack_lines[after_start:length(ack_lines)])
+    } else {
+      after_lines <- character(0)
+    }
+    writeLines(c(before_lines, cit_lines, after_lines), ack_path)
+  } else {
+    writeLines(c(ack_lines, cit_lines), ack_path)
+  }
+  invisible(ack_path)
 }

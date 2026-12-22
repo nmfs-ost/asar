@@ -1,0 +1,15 @@
+# Introduction {#sec-intro}
+
+<!--- Introduce the species, ISC Working Group history, RFMO assessment mandate, and timeline of data preparatory and stock assessment workshops leading to the current assessment. --->
+
+## Background and Management History {#sec-background}
+
+<!--- Summarize previous ISC benchmark/update assessments, relevant RFMO conservation and management measures or reference-point requests, and objectives for the current assessment cycle. --->
+
+## Biology and Stock Structure {#sec-stock-id}
+
+<!--- Summarize geographic distribution, stock structure and connectivity evidence, and key biological characteristics. --->
+
+## Fishery Descriptions {#sec-fishery-descriptions}
+
+<!--- Summarize major member-nation and RFMO fisheries, gear types, spatial fishing grounds, and historical operational trends. --->

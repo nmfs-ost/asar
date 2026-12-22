@@ -13,6 +13,10 @@
 #'
 #' Default: `r paste(deparse(formals(create_titlepage_tex)[["species"]]), collapse = " ")`
 #'
+#' @param type String. Report template type.
+#'
+#' Default: `r paste(deparse(formals(create_titlepage_tex)[["type"]]), collapse = " ")`
+#'
 #' @returns `NULL`. Writes `_titlepage.tex`, which contains formatting options for
 #'  a cover page, to `subdir`.
 #'
@@ -20,7 +24,16 @@
 #' @export
 create_titlepage_tex <- function(office = "",
                                  subdir,
-                                 species = "") {
+                                 species = "",
+                                 type = "sar") {
+  if (!is.null(type) && tolower(type) == "isc") {
+    lines <- readLines(
+      system.file("resources", "formatting_files", "_titlepage_isc.tex", package = "asar")
+    )
+    write(lines, file = paste0(subdir, "/_titlepage.tex"))
+    return(invisible(NULL))
+  }
+
   # Read basic latex file
   lines <- readLines(
     system.file("resources", "formatting_files", "_titlepage.tex", package = "asar")
@@ -83,7 +96,7 @@ create_titlepage_tex <- function(office = "",
 #'
 #' @seealso [create_template()]
 #' @export
-create_inheader_tex <- function(species = NULL, year = NULL, subdir, bib_file = TRUE) {
+create_inheader_tex <- function(species = NULL, year = NULL, subdir, bib_file = TRUE, type = "sar") {
   if (is.null(year)) {
     year <- format(as.POSIXct(Sys.Date(), format = "%YYYY-%mm-%dd"), "%Y")
   }
@@ -122,12 +135,11 @@ create_inheader_tex <- function(species = NULL, year = NULL, subdir, bib_file = 
       "\n",
       "\\ohead[]{\\headmark} \\cofoot[\\pagemark]{\\pagemark}",
       "\n",
-      "\\lohead{",
-      species,
-      " assessment ",
-      year,
-      "}",
-      "\n",
+      ifelse(
+        !is.null(type) && tolower(type) == "isc",
+        paste0("\\lohead{", species, " stock assessment (", year, ")}\n"),
+        paste0("\\lohead{", species, " assessment ", year, "}\n")
+      ),
       "\\ModifyLayer[addvoffset=-.6ex]{scrheadings.foot.above.line}",
       "\n",
       "\\ModifyLayer[addvoffset=-.6ex]{plain.scrheadings.foot.above.line}",

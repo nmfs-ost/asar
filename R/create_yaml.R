@@ -76,23 +76,22 @@
 #' )
 #' }
 create_yaml <- function(
-  format = "pdf",
-  office = NULL,
-  region = NULL,
-  species = "species",
-  spp_latin = NULL,
-  spp_image = NULL,
-  year = NULL,
-  bib_name = NULL,
-  author_list = NULL,
-  title = "[TITLE]",
-  rerender_skeleton = FALSE,
-  prev_skeleton = NULL,
-  prev_format = NULL,
-  parameters = TRUE,
-  custom_params = NULL,
-  type = "SAR"
-) {
+    format = "pdf",
+    office = NULL,
+    region = NULL,
+    species = "species",
+    spp_latin = NULL,
+    spp_image = NULL,
+    year = NULL,
+    bib_name = NULL,
+    author_list = NULL,
+    title = "[TITLE]",
+    rerender_skeleton = FALSE,
+    prev_skeleton = NULL,
+    prev_format = NULL,
+    parameters = TRUE,
+    custom_params = NULL,
+    type = "SAR") {
   param_names <- custom_params |> names()
   param_values <- custom_params |> unname()
 
@@ -127,24 +126,30 @@ create_yaml <- function(
     #   add_authors <- paste0(add_authors, toad) # -> add_authors
     # }
     add_authors <- unlist(stringr::str_split(author_list, "\n"))
-    # remove trailing \n from each author entry
+    # remove trailing \n and empty lines from each author entry
     add_authors <- gsub("\n", "", add_authors)
+    add_authors <- add_authors[nzchar(add_authors)]
     if (length(add_authors) > 0) {
       # check if the template was blank before
-      author_line <- grep("author:", yaml)
+      author_line <- grep("^author:", yaml)[1]
+      top_level_after <- which(seq_along(yaml) > author_line & grepl("^[A-Za-z0-9_-]+:", yaml))
+      author_end <- if (length(top_level_after) > 0) top_level_after[1] - 1 else length(yaml)
+      while (author_end > author_line && !nzchar(trimws(yaml[author_end]))) {
+        author_end <- author_end - 1
+      }
       # Replacing the empty author if template was made before adding any authors
-      if (grepl("- name: 'FIRST LAST'", yaml[author_line + 1])) {
-        yaml <- yaml[-((author_line + 1):(author_line + 8))]
-        yaml <- append(yaml, add_authors, after = utils::tail(grep("author:", yaml), n = 1))
+      if (author_line < length(yaml) && grepl("- name: 'FIRST LAST'", yaml[author_line + 1])) {
+        yaml <- yaml[-((author_line + 1):author_end)]
+        yaml <- append(yaml, add_authors, after = author_line)
       } else {
-        yaml <- append(yaml, add_authors, after = utils::tail(grep("postal-code:", yaml), n = 1))
+        yaml <- append(yaml, add_authors, after = author_end)
       }
     }
 
     # replace title
     # DOES NOT WORK when latin latex notation is in the title
     # TODO: replace {} in the latex notation
-    yaml <- stringr::str_replace(yaml, yaml[grep("title:", yaml)], paste("title: ", title, sep = ""))
+    yaml <- stringr::str_replace(yaml, yaml[grep("^title:", yaml)[1]], paste("title: ", title, sep = ""))
 
     # add accessibility-related lines
     if (!any(grepl("lang: en", yaml))) {
@@ -227,6 +232,16 @@ create_yaml <- function(
       yaml <- append(yaml, bib_format, after = grep("bibliography:", yaml))
     }
 
+    if (!is.null(type) && tolower(type) == "isc" && !any(grepl("isc_s_floats.lua", yaml, fixed = TRUE))) {
+      isc_filter_lines <- c(
+        "filters:",
+        "  - at: pre-ast",
+        "    path: support_files/isc_s_floats.lua"
+      )
+      insert_after <- if (any(grepl("^params:", yaml))) grep("^params:", yaml)[1] - 1 else grep("output-file:", yaml)[1]
+      yaml <- append(yaml, isc_filter_lines, after = insert_after)
+    }
+
     yaml <- paste(yaml, collapse = " \n")
   } else { # not rerendering skeleton
     # Creating YAML
@@ -253,6 +268,7 @@ create_yaml <- function(
       yaml,
       # Date
       "date: today", "\n",
+      if (!is.null(type) && tolower(type) == "isc") "date-format: 'MMMM YYYY'\n" else "",
       knitr_line, "\n",
       lang_line, "\n",
       "keep-tex: true \n",
@@ -261,8 +277,18 @@ create_yaml <- function(
       "echo: false \n"
     )
 
-    # Add species image on title page
-    if (species == "species") {
+    # Add cover image / logo on title page
+    if (!is.null(type) && tolower(type) == "isc") {
+      cover_val <- if (is.null(spp_image) || !nzchar(spp_image) || spp_image == "support_files/") {
+        "support_files/isc_logo.png"
+      } else {
+        spp_image
+      }
+      yaml <- paste0(
+        yaml,
+        "cover: ", cover_val, "\n"
+      )
+    } else if (species == "species") {
       yaml <- paste0(
         yaml,
         "cover: ", "\n"
@@ -299,7 +325,41 @@ create_yaml <- function(
         type = type
       ),
       # Add in output file name (Rendered name of pdf)
-      "output-file: '", stringr::str_replace_all(species, " ", "_"), ifelse(is.null(species), "SAR_", "_SAR_"), year, "'", " \n"
+      "output-file: '", stringr::str_replace_all(species, " ", "_"), ifelse(is.null(species), "SAR_", "_SAR_"), year, "'", " \n",
+      if (!is.null(type) && tolower(type) == "isc") {
+        yr_full <- ifelse(is.null(year) || !nzchar(as.character(year)), "YYYY", as.character(year))
+        yr_short <- ifelse(nchar(yr_full) == 4 && grepl("^[0-9]{4}$", yr_full), substr(yr_full, 3, 4), "XX")
+        paste0(
+          "isc-status: 'DRAFT'\n",
+          "isc-doc-id: 'ISC/", yr_short, "/ANNEX/XX'\n",
+          "isc-annex: 'ANNEX XX'\n",
+          "isc-meeting:\n",
+          "  - 'XXth Meeting of the'\n",
+          "  - 'International Scientific Committee for Tuna'\n",
+          "  - 'and Tuna-Like Species in the North Pacific Ocean'\n",
+          "  - 'Location, Country'\n",
+          "  - 'Month Day-Day, ", yr_full, "'\n",
+          "crossref:\n",
+          "  custom:\n",
+          "    - kind: float\n",
+          "      key: supptbl\n",
+          "      latex-env: supptbl\n",
+          "      reference-prefix: Table S\n",
+          "      space-before-numbering: false\n",
+          "      caption-location: top\n",
+          "      latex-list-of-description: Executive Summary Table\n",
+          "    - kind: float\n",
+          "      key: suppfig\n",
+          "      latex-env: suppfig\n",
+          "      reference-prefix: Figure S\n",
+          "      space-before-numbering: false\n",
+          "      caption-location: bottom\n",
+          "      latex-list-of-description: Executive Summary Figure\n",
+          "filters:\n",
+          "  - at: pre-ast\n",
+          "    path: support_files/isc_s_floats.lua\n"
+        )
+      }
     )
 
     # Add lua filters for compliance
@@ -314,9 +374,10 @@ create_yaml <- function(
     # Parameters
     # office, region, and species are default parameters
     if (parameters) {
+      office_val <- ifelse(is.null(office) || office == "", "", paste0("\\gls{", tolower(office), "}"))
       yaml <- paste0(
         yaml, "params:", "\n",
-        "  ", " ", "office: ", "'\\gls{", tolower(office), "}'", "\n",
+        "  ", " ", "office: ", "'", office_val, "'", "\n",
         "  ", " ", "species: ", "'", species, "'", "\n",
         "  ", " ", "spp_latin: ", "'", spp_latin, "'", "\n",
         "  ", " ", "region: ", "'", region, "'", "\n"
