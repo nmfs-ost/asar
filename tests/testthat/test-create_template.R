@@ -621,9 +621,19 @@ test_that("create_template() supports ISC international template (type = 'isc')"
   skeleton_lines <- readLines(skeleton_path, warn = FALSE)
   # Disclaimer omitted by default for ISC reports
   expect_false(any(grepl("## Disclaimer", skeleton_lines, fixed = TRUE)))
-  # Custom S-table and S-figure cross-references present
+  # ISC cover page logo and meeting metadata present
+  expect_true(any(grepl("cover: support_files/isc_logo.png", skeleton_lines, fixed = TRUE)))
+  expect_true(any(grepl("isc-status: 'DRAFT'", skeleton_lines, fixed = TRUE)))
+  expect_true(any(grepl("isc-doc-id: 'ISC/23/ANNEX/XX'", skeleton_lines, fixed = TRUE)))
+  expect_true(any(grepl("isc-annex: 'ANNEX XX'", skeleton_lines, fixed = TRUE)))
+  expect_true(any(grepl("isc-meeting:", skeleton_lines, fixed = TRUE)))
+  expect_true(file.exists(fs::path(report_dir, "support_files", "isc_logo.png")))
+  # Custom S-table and S-figure cross-references and Lua filter present
   expect_true(any(grepl("reference-prefix: Table S", skeleton_lines, fixed = TRUE)))
   expect_true(any(grepl("reference-prefix: Figure S", skeleton_lines, fixed = TRUE)))
+  expect_true(any(grepl("caption-location: top", skeleton_lines, fixed = TRUE)))
+  expect_true(any(grepl("support_files/isc_s_floats.lua", skeleton_lines, fixed = TRUE)))
+  expect_true(file.exists(fs::path(report_dir, "support_files", "isc_s_floats.lua")))
   # Tables precede Figures in ISC skeleton
   tbl_idx <- grep("09_tables.qmd", skeleton_lines, fixed = TRUE)
   fig_idx <- grep("10_figures.qmd", skeleton_lines, fixed = TRUE)
@@ -639,6 +649,8 @@ test_that("ISC custom_sections, corporate rerender, update_report, ES reruns, an
   create_template(
     type = "isc",
     file_dir = dir_custom,
+    figures_dir = dir_custom,
+    tables_dir = dir_custom,
     species = "Striped Marlin",
     year = 2023,
     authors = "ISC Billfish Working Group",
@@ -706,6 +718,8 @@ test_that("ISC custom_sections, corporate rerender, update_report, ES reruns, an
   create_template(
     type = "isc",
     file_dir = dir_es,
+    figures_dir = dir_es,
+    tables_dir = dir_es,
     species = "Striped Marlin",
     year = 2026,
     authors = "ISC Billfish Working Group",
@@ -754,7 +768,10 @@ test_that("ISC custom_sections, corporate rerender, update_report, ES reruns, an
   create_tables_doc(subdir = fs::path(dir_es, "report"), tables_dir = dir_es) |>
     suppressWarnings() |>
     suppressMessages()
-  rda <- reg_tbl
+  rda <- list(
+    table = gt::gt(data.frame(Year = 1935:2024, Catch = seq(100, 990, length.out = 90))),
+    caption = "Multi-page total catch."
+  )
   save(rda, file = fs::path(dir_es, "tables", "total_catch_table.rda"))
   create_tables_doc(subdir = fs::path(dir_es, "report"), tables_dir = dir_es) |>
     suppressWarnings() |>
@@ -763,12 +780,42 @@ test_that("ISC custom_sections, corporate rerender, update_report, ES reruns, an
   es_lines <- readLines(fs::path(dir_es, "report", "01_executive_summary.qmd"), warn = FALSE)
   expect_equal(sum(grepl("label: 'set-rda-dir-figs-es'", es_lines, fixed = TRUE)), 1L)
   expect_equal(sum(grepl("label: 'set-rda-dir-tbls-es'", es_lines, fixed = TRUE)), 1L)
-  expect_equal(sum(grepl("label: 'suppfig-es_biomass'", es_lines, fixed = TRUE)), 1L)
-  expect_equal(sum(grepl("label: 'suppfig-biomass'", es_lines, fixed = TRUE)), 1L)
-  expect_equal(sum(grepl("label: 'suppfig-es_kobe'", es_lines, fixed = TRUE)), 1L)
-  expect_equal(sum(grepl("label: 'supptbl-es_total_catch'", es_lines, fixed = TRUE)), 1L)
-  expect_equal(sum(grepl("label: 'supptbl-total_catch'", es_lines, fixed = TRUE)), 1L)
-  expect_true(any(grepl("label: 'supptbl-es_wide_catch1'", es_lines, fixed = TRUE)))
+  expect_equal(sum(grepl("^:::: \\{#suppfig-es_biomass\\}$", es_lines)), 1L)
+  expect_equal(sum(grepl("^:::: \\{#suppfig-biomass\\}$", es_lines)), 1L)
+  expect_equal(sum(grepl("^:::: \\{#suppfig-es_kobe\\}$", es_lines)), 1L)
+  expect_equal(sum(grepl("^:::: \\{#supptbl-es_total_catch\\}$", es_lines)), 1L)
+  expect_equal(sum(grepl("^:::: \\{#supptbl-total_catch3\\}$", es_lines)), 1L)
+  expect_true(any(grepl("^:::: \\{#supptbl-es_wide_catch1\\}$", es_lines)))
+  expect_false(any(grepl("label: 'suppfig-", es_lines, fixed = TRUE)))
+  expect_false(any(grepl("label: 'supptbl-", es_lines, fixed = TRUE)))
+
+  if (!is.null(quarto::quarto_path())) {
+    writeLines(
+      c(
+        es_lines,
+        "",
+        "Refs: @supptbl-es_total_catch, @supptbl-total_catch3, @supptbl-es_wide_catch1, @suppfig-biomass, and @suppfig-es_kobe."
+      ),
+      fs::path(dir_es, "report", "01_executive_summary.qmd")
+    )
+    expect_no_error(
+      quarto::quarto_render(
+        input = fs::path(dir_es, "report", "isc_Striped_Marlin_skeleton.qmd"),
+        quiet = TRUE
+      )
+    )
+    expect_true(file.exists(fs::path(dir_es, "report", "Striped_Marlin_SAR_2026.pdf")))
+    isc_tex <- readLines(fs::path(dir_es, "report", "isc_Striped_Marlin_skeleton.tex"), warn = FALSE)
+    expect_true(any(grepl("isc_logo\\.png", isc_tex)))
+    expect_true(any(grepl("ISC/26/ANNEX/XX", isc_tex, fixed = TRUE)))
+    expect_true(any(grepl("\\\\begin\\{supptbl\\}\\[H\\]", isc_tex)))
+    expect_true(any(grepl("\\\\begin\\{suppfig\\}\\[H\\]", isc_tex)))
+    expect_true(any(grepl("\\\\quartosupptblref\\{supptbl-total_catch3\\}", isc_tex)))
+    expect_true(any(grepl("\\\\quartosupptblref\\{supptbl-es_wide_catch1\\}", isc_tex)))
+    expect_true(any(grepl("\\\\quartosuppfigref\\{suppfig-biomass\\}", isc_tex)))
+    expect_true(any(grepl("\\\\quartosuppfigref\\{suppfig-es_kobe\\}", isc_tex)))
+    expect_false(any(grepl("\\?@supp", isc_tex)))
+  }
 
   main_tbl_lines <- readLines(fs::path(dir_es, "report", "09_tables.qmd"), warn = FALSE)
   expect_false(any(grepl("es_wide_catch", main_tbl_lines, fixed = TRUE)))
@@ -777,7 +824,12 @@ test_that("ISC custom_sections, corporate rerender, update_report, ES reruns, an
   dir_dom <- fs::path(tmp_root, "es_dom")
   dir.create(fs::path(dir_dom, "figures"), recursive = TRUE)
   file.copy(fs::path(dir_es, "figures", "es_kobe_figure.rda"), fs::path(dir_dom, "figures", "es_kobe_figure.rda"))
-  create_template(file_dir = dir_dom, bib_file = FALSE) |>
+  create_template(
+    file_dir = dir_dom,
+    figures_dir = dir_dom,
+    tables_dir = dir_dom,
+    bib_file = FALSE
+  ) |>
     suppressWarnings() |>
     suppressMessages()
   create_figures_doc(subdir = fs::path(dir_dom, "report"), figures_dir = dir_dom) |>
@@ -787,11 +839,23 @@ test_that("ISC custom_sections, corporate rerender, update_report, ES reruns, an
   expect_true(any(grepl("label: 'fig-es_kobe'", dom_es_lines, fixed = TRUE)))
   expect_false(any(grepl("suppfig-", dom_es_lines, fixed = TRUE)))
 
-  # Overwriting an existing SAR directory with ISC copies pfmc.tex and shipped ISC glossary entries
-  create_template(type = "isc", file_dir = dir_dom, species = "Striped Marlin", bib_file = FALSE) |>
+  # Overwriting an existing SAR directory with ISC copies pfmc.tex, isc_logo.png, isc_s_floats.lua, and shipped ISC glossary entries
+  create_template(
+    type = "isc",
+    file_dir = dir_dom,
+    figures_dir = dir_dom,
+    tables_dir = dir_dom,
+    species = "Opakapaka",
+    bib_file = FALSE
+  ) |>
     suppressWarnings() |>
     suppressMessages()
   expect_true(file.exists(fs::path(dir_dom, "report", "support_files", "pfmc.tex")))
+  expect_true(file.exists(fs::path(dir_dom, "report", "support_files", "isc_logo.png")))
+  expect_false(file.exists(fs::path(dir_dom, "report", "support_files", "Opakapaka.png")))
+  expect_true(file.exists(fs::path(dir_dom, "report", "support_files", "isc_s_floats.lua")))
+  dom_to_isc_skel <- readLines(fs::path(dir_dom, "report", "isc_Opakapaka_skeleton.qmd"), warn = FALSE)
+  expect_true(any(grepl("cover: support_files/isc_logo.png", dom_to_isc_skel, fixed = TRUE)))
   glossary_lines <- readLines(fs::path(dir_dom, "report", "report_glossary.tex"), warn = FALSE)
   expect_true(any(grepl("\\\\newacronym\\{billwg\\}", glossary_lines)))
   expect_true(any(grepl("\\\\newacronym\\{albwg\\}", glossary_lines)))

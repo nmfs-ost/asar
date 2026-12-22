@@ -152,11 +152,12 @@ create_tables_doc <- function(subdir = getwd(),
     table_content,
     fixed = TRUE
   )))) {
+    tables_dir_tidy <- fs::path_tidy(tables_dir)
     tables_doc_setup <- paste0(
       add_chunk(
         glue::glue(
           "library(gt)
-          tables_dir <- fs::path('{tables_dir}', 'tables')"
+          tables_dir <- fs::path('{tables_dir_tidy}', 'tables')"
         ),
         label = "set-rda-dir-tbls",
         chunk_option = c(
@@ -216,7 +217,30 @@ create_tables_doc <- function(subdir = getwd(),
       stringr::str_remove(tab, "_table_split.rda"),
       stringr::str_remove(tab, "_table.rda")
     )
-    tbl_prefix <- if (isTRUE(is_isc) && isTRUE(is_exec_summary)) "supptbl" else "tbl"
+    use_supptbl <- isTRUE(is_isc) && isTRUE(is_exec_summary)
+
+    format_supptbl_div <- function(code_str, tbl_suffix, cap_expr, landscape = FALSE) {
+      inner_chunk <- add_chunk(
+        code_str,
+        label = paste0("render-supptbl-", tbl_suffix),
+        add_option = TRUE,
+        chunk_option = c(
+          "echo: false",
+          "warning: false"
+        )
+      )
+      float_div <- paste0(
+        ":::: {#supptbl-", tbl_suffix, "}\n\n",
+        inner_chunk,
+        "\n`r ", cap_expr, "`\n\n",
+        "::::\n"
+      )
+      if (landscape) {
+        paste0("::: {.landscape}\n\n", float_div, "\n:::\n")
+      } else {
+        paste0(float_div, "\n")
+      }
+    }
 
     resolve_essential_cols <- function(tbl_path, default_cols = essential_columns) {
       if (!is.null(default_cols)) {
@@ -292,58 +316,94 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
 
     ## add table if it is intact on a portrait page
     if (tbl_class == "reg_reg") {
-      tables_doc_plot_setup2 <- paste0(
-        add_chunk(
-          glue::glue(
+      tables_doc_plot_setup2 <- if (use_supptbl) {
+        format_supptbl_div(
+          code_str = glue::glue(
             "{tab_shortname}_table |>\n",
+            "    gt::tab_options(\n",
+            "      latex.use_longtable = FALSE\n",
+            "    ) |>\n",
             "    gt::cols_width(\n",
             "      everything() ~ pct(20)\n",
             "    ) \n"
           ),
-          label = paste0(tbl_prefix, "-", tab_shortname),
-          chunk_option = c(
-            "echo: false",
-            "warnings: false",
+          tbl_suffix = tab_shortname,
+          cap_expr = paste0(tab_shortname, "_cap"),
+          landscape = FALSE
+        )
+      } else {
+        paste0(
+          add_chunk(
             glue::glue(
-              "tbl-cap: !expr {tab_shortname}_cap"
+              "{tab_shortname}_table |>\n",
+              "    gt::cols_width(\n",
+              "      everything() ~ pct(20)\n",
+              "    ) \n"
             ),
-            "tbl-pos: 't'"
-          )
-        ),
-        "\n"
-      )
+            label = paste0("tbl-", tab_shortname),
+            chunk_option = c(
+              "echo: false",
+              "warnings: false",
+              glue::glue(
+                "tbl-cap: !expr {tab_shortname}_cap"
+              ),
+              "tbl-pos: 't'"
+            )
+          ),
+          "\n"
+        )
+      }
     }
 
     ## add table if it is intact, rotated on a landscape page
     if (tbl_class == "wide_reg") {
-      tables_doc_plot_setup2 <- paste0(
-        # add landscape braces before R chunk
-        "::: {.landscape}\n\n",
-        add_chunk(
-          glue::glue(
+      tables_doc_plot_setup2 <- if (use_supptbl) {
+        format_supptbl_div(
+          code_str = glue::glue(
             "{tab_shortname}_table |>\n",
             "  gt::tab_options(\n",
             "    table.width = pct(100),\n",
-            "    table.layout = 'auto'\n",
+            "    table.layout = 'auto',\n",
+            "    latex.use_longtable = FALSE\n",
             "  ) |>\n",
             "  gt::cols_width(\n",
             "    everything() ~ pct(20)\n",
             "  ) \n"
           ),
-          label = paste0(tbl_prefix, "-", tab_shortname),
-          chunk_option = c(
-            "echo: false",
-            "warnings: false",
+          tbl_suffix = tab_shortname,
+          cap_expr = paste0(tab_shortname, "_cap"),
+          landscape = TRUE
+        )
+      } else {
+        paste0(
+          # add landscape braces before R chunk
+          "::: {.landscape}\n\n",
+          add_chunk(
             glue::glue(
-              "tbl-cap: !expr {tab_shortname}_cap"
+              "{tab_shortname}_table |>\n",
+              "  gt::tab_options(\n",
+              "    table.width = pct(100),\n",
+              "    table.layout = 'auto'\n",
+              "  ) |>\n",
+              "  gt::cols_width(\n",
+              "    everything() ~ pct(20)\n",
+              "  ) \n"
             ),
-            "tbl-pos: 't'"
-          )
-        ),
-        "\n",
-        # add landscape braces after R chunk
-        ":::\n"
-      )
+            label = paste0("tbl-", tab_shortname),
+            chunk_option = c(
+              "echo: false",
+              "warnings: false",
+              glue::glue(
+                "tbl-cap: !expr {tab_shortname}_cap"
+              ),
+              "tbl-pos: 't'"
+            )
+          ),
+          "\n",
+          # add landscape braces after R chunk
+          ":::\n"
+        )
+      }
     }
 
     ## add table if it is long enough to be shown on >1 portrait ("reg_long") OR landscape ("wide_long") page
@@ -359,43 +419,68 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
       # prepare text for chunk that will display split tables
       tables_doc_plot_setup2 <- ""
       for (i in 1:as.numeric(split_tables_rowwise)) {
-        # add a chunk for each table
-        tables_doc_plot_setup2 <- paste0(
-          tables_doc_plot_setup2,
-          # add landscape braces before R chunk if tbl_class == "wide_long"
-          ifelse(tbl_class == "wide_long",
-            "::: {.landscape}\n\n",
-            ""
-          ),
-          add_chunk(
-            paste0(
-              "# plot table ", i, "\n",
-              tab_shortname, "_table |>\n",
-              "  gt::tab_options(\n",
-              "    table.width = pct(100),\n",
-              "    table.layout = 'auto'\n",
-              "  ) |>\n",
-              "  gt::cols_width(\n",
-              "    everything() ~ pct(20)\n",
-              "  ) |> \n",
-              " asar::gt_split(row_every_n = ", max_rows, ") |>\n",
-              " gt::grp_pull(", i, ")\n"
-            ),
-            label = paste0(tbl_prefix, "-", tab_shortname, i),
-            add_option = TRUE,
-            chunk_option = c(
-              "echo: false",
-              glue::glue(
-                "tbl-cap: !expr paste0({tab_shortname}_cap, ' ({i} of {split_tables_rowwise})')"
+        if (use_supptbl) {
+          tables_doc_plot_setup2 <- paste0(
+            tables_doc_plot_setup2,
+            format_supptbl_div(
+              code_str = paste0(
+                "# plot table ", i, "\n",
+                tab_shortname, "_table |>\n",
+                "  gt::tab_options(\n",
+                "    table.width = pct(100),\n",
+                "    table.layout = 'auto',\n",
+                "    latex.use_longtable = FALSE\n",
+                "  ) |>\n",
+                "  gt::cols_width(\n",
+                "    everything() ~ pct(20)\n",
+                "  ) |> \n",
+                " asar::gt_split(row_every_n = ", max_rows, ") |>\n",
+                " gt::grp_pull(", i, ")\n"
               ),
-              "tbl-pos: 't'"
+              tbl_suffix = paste0(tab_shortname, i),
+              cap_expr = glue::glue("paste0({tab_shortname}_cap, ' ({i} of {split_tables_rowwise})')"),
+              landscape = (tbl_class == "wide_long")
             )
-          ),
-          ifelse(tbl_class == "wide_long",
-            ":::\n",
-            "\n"
           )
-        )
+        } else {
+          # add a chunk for each table
+          tables_doc_plot_setup2 <- paste0(
+            tables_doc_plot_setup2,
+            # add landscape braces before R chunk if tbl_class == "wide_long"
+            ifelse(tbl_class == "wide_long",
+              "::: {.landscape}\n\n",
+              ""
+            ),
+            add_chunk(
+              paste0(
+                "# plot table ", i, "\n",
+                tab_shortname, "_table |>\n",
+                "  gt::tab_options(\n",
+                "    table.width = pct(100),\n",
+                "    table.layout = 'auto'\n",
+                "  ) |>\n",
+                "  gt::cols_width(\n",
+                "    everything() ~ pct(20)\n",
+                "  ) |> \n",
+                " asar::gt_split(row_every_n = ", max_rows, ") |>\n",
+                " gt::grp_pull(", i, ")\n"
+              ),
+              label = paste0("tbl-", tab_shortname, i),
+              add_option = TRUE,
+              chunk_option = c(
+                "echo: false",
+                glue::glue(
+                  "tbl-cap: !expr paste0({tab_shortname}_cap, ' ({i} of {split_tables_rowwise})')"
+                ),
+                "tbl-pos: 't'"
+              )
+            ),
+            ifelse(tbl_class == "wide_long",
+              ":::\n",
+              "\n"
+            )
+          )
+        }
       }
     }
 
@@ -442,37 +527,60 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
       # prepare text for chunk that will display split tables
       tables_doc_plot_setup2_display <- ""
       for (i in 1:as.numeric(split_tables)) {
-        # add a chunk for each table
-        tables_doc_plot_setup2_display <- paste0(
-          tables_doc_plot_setup2_display,
-          # add landscape braces before R chunk
-          "::: {.landscape}\n\n",
-          add_chunk(
-            paste0(
-              "# plot split table ", i, "\n",
-              tab_shortname, "_table_split_rda[[", i, "]] |>\n",
-              "  gt::tab_options(\n",
-              "    table.width = pct(100),\n",
-              "    table.layout = 'auto'\n",
-              "  ) |>\n",
-              "  gt::cols_width(\n",
-              "    everything() ~ pct(20)\n",
-              "  ) \n"
-            ),
-            label = paste0(tbl_prefix, "-", tab_shortname, i),
-            add_option = TRUE,
-            chunk_option = c(
-              "echo: false",
-              glue::glue(
-                "tbl-cap: !expr paste0({tab_shortname}_cap, ' ({i} of {split_tables})')"
+        if (use_supptbl) {
+          tables_doc_plot_setup2_display <- paste0(
+            tables_doc_plot_setup2_display,
+            format_supptbl_div(
+              code_str = paste0(
+                "# plot split table ", i, "\n",
+                tab_shortname, "_table_split_rda[[", i, "]] |>\n",
+                "  gt::tab_options(\n",
+                "    table.width = pct(100),\n",
+                "    table.layout = 'auto',\n",
+                "    latex.use_longtable = FALSE\n",
+                "  ) |>\n",
+                "  gt::cols_width(\n",
+                "    everything() ~ pct(20)\n",
+                "  ) \n"
               ),
-              "tbl-pos: 't'"
+              tbl_suffix = paste0(tab_shortname, i),
+              cap_expr = glue::glue("paste0({tab_shortname}_cap, ' ({i} of {split_tables})')"),
+              landscape = TRUE
             )
-          ),
-          "\n",
-          # add landscape braces after R chunk
-          ":::\n"
-        )
+          )
+        } else {
+          # add a chunk for each table
+          tables_doc_plot_setup2_display <- paste0(
+            tables_doc_plot_setup2_display,
+            # add landscape braces before R chunk
+            "::: {.landscape}\n\n",
+            add_chunk(
+              paste0(
+                "# plot split table ", i, "\n",
+                tab_shortname, "_table_split_rda[[", i, "]] |>\n",
+                "  gt::tab_options(\n",
+                "    table.width = pct(100),\n",
+                "    table.layout = 'auto'\n",
+                "  ) |>\n",
+                "  gt::cols_width(\n",
+                "    everything() ~ pct(20)\n",
+                "  ) \n"
+              ),
+              label = paste0("tbl-", tab_shortname, i),
+              add_option = TRUE,
+              chunk_option = c(
+                "echo: false",
+                glue::glue(
+                  "tbl-cap: !expr paste0({tab_shortname}_cap, ' ({i} of {split_tables})')"
+                ),
+                "tbl-pos: 't'"
+              )
+            ),
+            "\n",
+            # add landscape braces after R chunk
+            ":::\n"
+          )
+        }
       }
 
       tables_doc_plot_setup2 <- paste0(
@@ -530,39 +638,64 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
       tables_doc_plot_setup2_display <- ""
       for (i in 1:as.numeric(split_tables)) {
         for (j in 1:as.numeric(split_tables_rowwise)) {
-          # add a chunk for each table
-          tables_doc_plot_setup2_display <- paste0(
-            tables_doc_plot_setup2_display,
-            # add landscape braces before R chunk
-            "::: {.landscape}\n\n",
-            add_chunk(
-              paste0(
-                "# plot split table ", i, "\n",
-                tab_shortname, "_table_split_rda[[", i, "]] |>\n",
-                "  gt::tab_options(\n",
-                "    table.width = pct(100),\n",
-                "    table.layout = 'auto'\n",
-                "  ) |>\n",
-                "  gt::cols_width(\n",
-                "    everything() ~ pct(20)\n",
-                "  ) |> \n",
-                " asar::gt_split(row_every_n = ", max_rows, ") |>\n",
-                " gt::grp_pull(", j, ")\n"
-              ),
-              label = paste0(tbl_prefix, "-", tab_shortname, i, "-", j),
-              add_option = TRUE,
-              chunk_option = c(
-                "echo: false",
-                glue::glue(
-                  "tbl-cap: !expr paste0({tab_shortname}_cap, ' ({i} of {split_tables} tables split by column, {j} of {split_tables_rowwise} tables split by rows)')"
+          if (use_supptbl) {
+            tables_doc_plot_setup2_display <- paste0(
+              tables_doc_plot_setup2_display,
+              format_supptbl_div(
+                code_str = paste0(
+                  "# plot split table ", i, "\n",
+                  tab_shortname, "_table_split_rda[[", i, "]] |>\n",
+                  "  gt::tab_options(\n",
+                  "    table.width = pct(100),\n",
+                  "    table.layout = 'auto',\n",
+                  "    latex.use_longtable = FALSE\n",
+                  "  ) |>\n",
+                  "  gt::cols_width(\n",
+                  "    everything() ~ pct(20)\n",
+                  "  ) |> \n",
+                  " asar::gt_split(row_every_n = ", max_rows, ") |>\n",
+                  " gt::grp_pull(", j, ")\n"
                 ),
-                "tbl-pos: 't'"
+                tbl_suffix = paste0(tab_shortname, i, "-", j),
+                cap_expr = glue::glue("paste0({tab_shortname}_cap, ' ({i} of {split_tables} tables split by column, {j} of {split_tables_rowwise} tables split by rows)')"),
+                landscape = TRUE
               )
-            ),
-            "\n",
-            # add landscape braces after R chunk
-            ":::\n"
-          )
+            )
+          } else {
+            # add a chunk for each table
+            tables_doc_plot_setup2_display <- paste0(
+              tables_doc_plot_setup2_display,
+              # add landscape braces before R chunk
+              "::: {.landscape}\n\n",
+              add_chunk(
+                paste0(
+                  "# plot split table ", i, "\n",
+                  tab_shortname, "_table_split_rda[[", i, "]] |>\n",
+                  "  gt::tab_options(\n",
+                  "    table.width = pct(100),\n",
+                  "    table.layout = 'auto'\n",
+                  "  ) |>\n",
+                  "  gt::cols_width(\n",
+                  "    everything() ~ pct(20)\n",
+                  "  ) |> \n",
+                  " asar::gt_split(row_every_n = ", max_rows, ") |>\n",
+                  " gt::grp_pull(", j, ")\n"
+                ),
+                label = paste0("tbl-", tab_shortname, i, "-", j),
+                add_option = TRUE,
+                chunk_option = c(
+                  "echo: false",
+                  glue::glue(
+                    "tbl-cap: !expr paste0({tab_shortname}_cap, ' ({i} of {split_tables} tables split by column, {j} of {split_tables_rowwise} tables split by rows)')"
+                  ),
+                  "tbl-pos: 't'"
+                )
+              ),
+              "\n",
+              # add landscape braces after R chunk
+              ":::\n"
+            )
+          }
         }
       }
 
@@ -643,11 +776,12 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
       )
     }
     es_setup_chunk <- if (!any(grepl("#| label: 'set-rda-dir-tbls-es'", es_content, fixed = TRUE))) {
+      tables_dir_tidy <- fs::path_tidy(tables_dir)
       paste0(
         add_chunk(
           glue::glue(
             "library(gt)
-          tables_dir <- fs::path('{tables_dir}', 'tables')"
+          tables_dir <- fs::path('{tables_dir_tidy}', 'tables')"
           ),
           label = "set-rda-dir-tbls-es",
           chunk_option = c(
@@ -687,13 +821,17 @@ load(file.path(tables_dir, '", stringr::str_remove(tab, "_split"), "'))\n
   # add exec summary tables to ES qmd
   if (file.exists(fs::path(subdir, "01_executive_summary.qmd")) & !is.null(selected_exec_sum_tab_list)) {
     exec_sum <- readLines(fs::path(subdir, "01_executive_summary.qmd"))
-    placeholder_snippet <- "<!-- Multiple figures and tables designed for"
-    if (any(grepl(placeholder_snippet, exec_sum, fixed = TRUE))) {
-      exec_sum <- sub("<!-- Multiple figures and tables designed for.*", es_tables_doc, exec_sum)
-    } else if (any(grepl("## Assessment Model {#sec-assessment-model}", exec_sum, fixed = TRUE))) {
-      exec_sum <- sub("## Assessment Model {#sec-assessment-model}", paste0(es_tables_doc, "## Assessment Model {#sec-assessment-model}"), exec_sum, fixed = TRUE)
-    } else if (any(grepl("## Biological Reference Points {#sec-es-brp}", exec_sum, fixed = TRUE))) {
-      exec_sum <- sub("## Biological Reference Points {#sec-es-brp}", paste0(es_tables_doc, "\n## Biological Reference Points {#sec-es-brp}"), exec_sum, fixed = TRUE)
+    placeholder_idx <- grep("<!-- Multiple figures and tables designed for", exec_sum, fixed = TRUE)
+    assmt_idx <- grep("## Assessment Model {#sec-assessment-model}", exec_sum, fixed = TRUE)
+    brp_idx <- grep("## Biological Reference Points {#sec-es-brp}", exec_sum, fixed = TRUE)
+    if (length(placeholder_idx) > 0) {
+      exec_sum[placeholder_idx[1]] <- es_tables_doc
+    } else if (length(assmt_idx) > 0) {
+      exec_sum[assmt_idx[1]] <- paste0(es_tables_doc, "## Assessment Model {#sec-assessment-model}")
+    } else if (length(brp_idx) > 0) {
+      exec_sum[brp_idx[1]] <- paste0(es_tables_doc, "\n## Biological Reference Points {#sec-es-brp}")
+    } else {
+      exec_sum <- c(exec_sum, "", es_tables_doc)
     }
     writeLines(exec_sum, fs::path(subdir, "01_executive_summary.qmd"))
   }

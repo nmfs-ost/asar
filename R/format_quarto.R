@@ -41,7 +41,7 @@ format_quarto <- function(format = "pdf",
       "  ", "  ", "lof: true", "\n",
       "  ", "  ", "lot: true", "\n",
       "  ", "  ", "titlepage-geometry: ", "\n",
-      "  ", "  ", "  ", "- top=2in", "\n",
+      "  ", "  ", "  ", ifelse(tolower(type) == "isc", "- top=1in", "- top=2in"), "\n",
       "  ", "  ", "  ", "- bottom=1in", "\n",
       "  ", "  ", "  ", "- right=1in", "\n",
       "  ", "  ", "  ", "- left=1in", "\n"

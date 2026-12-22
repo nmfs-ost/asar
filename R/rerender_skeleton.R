@@ -128,6 +128,10 @@ rerender_skeleton <- function(
     if (file.exists(spp_image)) {
       # spp_image <- file.path("support_files", stringr::str_extract(spp_image, "(?<=/)[^/]+$"))
     }
+  } else if (is.null(spp_image) && tolower(type) == "isc") {
+    if (!file.exists(file.path(supdir, "isc_logo.png"))) {
+      file.copy(system.file("resources", "isc_logo.png", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
+    }
   } else if (is.null(spp_image) && species != "species") {
     spp_image <- find_system_spp_image(species)
     if (length(spp_image) > 1) {
@@ -164,12 +168,17 @@ rerender_skeleton <- function(
     # copy before-body tex
     if (!file.exists(file_dir, "support_files", "before-body.tex")) file.copy(before_body_file, supdir, overwrite = FALSE) |> suppressWarnings()
     # customize titlepage tex
-    if (!file.exists(file_dir, "support_files", "_titlepage.tex") | !is.null(species)) create_titlepage_tex(office = office, subdir = supdir, species = species)
+    if (!file.exists(file.path(file_dir, "support_files", "_titlepage.tex")) | !is.null(species)) {
+      create_titlepage_tex(office = office, subdir = supdir, species = species, type = type)
+    }
     # copy new spp image if updated
-    if (!is.null(species)) file.copy(spp_image, supdir, overwrite = FALSE) |> suppressWarnings()
+    if (!is.null(species) && !is.null(spp_image)) file.copy(spp_image, supdir, overwrite = FALSE) |> suppressWarnings()
   }
   # customize in-header tex -- always run to update year
   if (tolower(format) == "pdf") create_inheader_tex(species = species, year = year, subdir = supdir, type = type)
+  if (tolower(type) == "isc" && !file.exists(file.path(supdir, "isc_s_floats.lua"))) {
+    file.copy(system.file("resources", "formatting_files", "isc_s_floats.lua", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
+  }
 
   #### Figs and tabs docs ----
   # extract name for tables.qmd from report folder

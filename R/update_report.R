@@ -139,6 +139,20 @@ update_report <- function(
     supdir,
     recursive = TRUE
   )
+  if (tolower(type) == "isc" && !file.exists(file.path(supdir, "isc_s_floats.lua"))) {
+    file.copy(
+      system.file("resources", "formatting_files", "isc_s_floats.lua", package = "asar"),
+      supdir,
+      overwrite = FALSE
+    ) |> suppressWarnings()
+  }
+  if (tolower(type) == "isc" && !file.exists(file.path(supdir, "isc_logo.png"))) {
+    file.copy(
+      system.file("resources", "isc_logo.png", package = "asar"),
+      supdir,
+      overwrite = FALSE
+    ) |> suppressWarnings()
+  }
   # Copy bib folder
   prev_bib_files <- list.files(file.path(previous_file_dir, "bibliography_files"), full.names = TRUE)
   # create new folder and copy into

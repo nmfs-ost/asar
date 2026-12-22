@@ -1,48 +1,41 @@
-% ISC / International Stock Assessment Report Title Page Partial
+% ISC Stock Assessment Report Cover Page Partial
 $if(titlepage-geometry)$
 \newgeometry{$for(titlepage-geometry)$$titlepage-geometry$$sep$,$endfor$}
 $endif$
 \begin{minipage}[b][\textheight][s]{\textwidth}
 
-$if(params.doc_status)$
+$if(isc-status)$
 \begin{flushright}
-{\bfseries\large $params.doc_status$}\\
-$if(params.isc_doc_id)${\bfseries $params.isc_doc_id$}$endif$
+{\bfseries\large $isc-status$}%
+$if(isc-doc-id)$\\[0.6\baselineskip]{\bfseries $isc-doc-id$}$endif$
+\end{flushright}
+$else$
+$if(isc-doc-id)$
+\begin{flushright}
+{\bfseries $isc-doc-id$}
 \end{flushright}
 $endif$
-
-\vspace{2\baselineskip}
-
-\begin{center}
-$if(params.isc_annex)$
-{\Large\bfseries $params.isc_annex$}\\[1\baselineskip]
 $endif$
-$if(params.isc_meeting)$
-{\itshape $params.isc_meeting$}\\[2\baselineskip]
-$endif$
-
-{\huge\bfseries\nohyphens{$title$}}\\[1.5\baselineskip]
-
-$if(subtitle)${\large{$subtitle$}}\\[1.5\baselineskip]$endif$
 
 $if(cover)$
-\vspace{1\baselineskip}
+\noindent\IfFileExists{$cover$}{\includegraphics[width=2.2in, alt={Logo of the International Scientific Committee for Tuna and Tuna-like Species in the North Pacific Ocean}]{$cover$}}{}
 $endif$
 
-\vspace{1.5\baselineskip}
+\vspace{3\baselineskip}
 
-$if(by-author)$
-$for(by-author)$
-{\Large\bfseries $by-author.name.literal$}$for(by-author.affiliations)$$if(it.name)${\textsuperscript{$it.number$}}$endif$$sep$\textsuperscript{,}$endfor$$sep$, $endfor$
+\begin{center}
+$if(isc-annex)$
+{\Large\bfseries $isc-annex$}\\[1\baselineskip]
+$endif$
+$if(isc-meeting)$
+{\itshape
+$for(isc-meeting)$$isc-meeting$$sep$\\
+$endfor$}\\[2.5\baselineskip]
 $endif$
 
-\vspace{1.5\baselineskip}
+{\Large\bfseries\nohyphens{$title$}}\\[1.5\baselineskip]
 
-$for(by-affiliation)$
-$if(it.name)$
-{\normalsize $it.number$.~$it.name$$if(it.city)$, $it.city$$endif$$if(it.postal-code)$ $it.postal-code$$endif$}\par
-$endif$
-$endfor$
+$if(subtitle)${\large $subtitle$}\\[1.5\baselineskip]$endif$
 
 \vfill
 

@@ -232,6 +232,16 @@ create_yaml <- function(
       yaml <- append(yaml, bib_format, after = grep("bibliography:", yaml))
     }
 
+    if (!is.null(type) && tolower(type) == "isc" && !any(grepl("isc_s_floats.lua", yaml, fixed = TRUE))) {
+      isc_filter_lines <- c(
+        "filters:",
+        "  - at: pre-ast",
+        "    path: support_files/isc_s_floats.lua"
+      )
+      insert_after <- if (any(grepl("^params:", yaml))) grep("^params:", yaml)[1] - 1 else grep("output-file:", yaml)[1]
+      yaml <- append(yaml, isc_filter_lines, after = insert_after)
+    }
+
     yaml <- paste(yaml, collapse = " \n")
   } else { # not rerendering skeleton
     # Creating YAML
@@ -258,6 +268,7 @@ create_yaml <- function(
       yaml,
       # Date
       "date: today", "\n",
+      if (!is.null(type) && tolower(type) == "isc") "date-format: 'MMMM YYYY'\n" else "",
       knitr_line, "\n",
       lang_line, "\n",
       "keep-tex: true \n",
@@ -266,8 +277,18 @@ create_yaml <- function(
       "echo: false \n"
     )
 
-    # Add species image on title page
-    if (species == "species") {
+    # Add cover image / logo on title page
+    if (!is.null(type) && tolower(type) == "isc") {
+      cover_val <- if (is.null(spp_image) || !nzchar(spp_image) || spp_image == "support_files/") {
+        "support_files/isc_logo.png"
+      } else {
+        spp_image
+      }
+      yaml <- paste0(
+        yaml,
+        "cover: ", cover_val, "\n"
+      )
+    } else if (species == "species") {
       yaml <- paste0(
         yaml,
         "cover: ", "\n"
@@ -306,7 +327,18 @@ create_yaml <- function(
       # Add in output file name (Rendered name of pdf)
       "output-file: '", stringr::str_replace_all(species, " ", "_"), ifelse(is.null(species), "SAR_", "_SAR_"), year, "'", " \n",
       if (!is.null(type) && tolower(type) == "isc") {
+        yr_full <- ifelse(is.null(year) || !nzchar(as.character(year)), "YYYY", as.character(year))
+        yr_short <- ifelse(nchar(yr_full) == 4 && grepl("^[0-9]{4}$", yr_full), substr(yr_full, 3, 4), "XX")
         paste0(
+          "isc-status: 'DRAFT'\n",
+          "isc-doc-id: 'ISC/", yr_short, "/ANNEX/XX'\n",
+          "isc-annex: 'ANNEX XX'\n",
+          "isc-meeting:\n",
+          "  - 'XXth Meeting of the'\n",
+          "  - 'International Scientific Committee for Tuna'\n",
+          "  - 'and Tuna-Like Species in the North Pacific Ocean'\n",
+          "  - 'Location, Country'\n",
+          "  - 'Month Day-Day, ", yr_full, "'\n",
           "crossref:\n",
           "  custom:\n",
           "    - kind: float\n",
@@ -314,13 +346,18 @@ create_yaml <- function(
           "      latex-env: supptbl\n",
           "      reference-prefix: Table S\n",
           "      space-before-numbering: false\n",
+          "      caption-location: top\n",
           "      latex-list-of-description: Executive Summary Table\n",
           "    - kind: float\n",
           "      key: suppfig\n",
           "      latex-env: suppfig\n",
           "      reference-prefix: Figure S\n",
           "      space-before-numbering: false\n",
-          "      latex-list-of-description: Executive Summary Figure\n"
+          "      caption-location: bottom\n",
+          "      latex-list-of-description: Executive Summary Figure\n",
+          "filters:\n",
+          "  - at: pre-ast\n",
+          "    path: support_files/isc_s_floats.lua\n"
         )
       }
     )

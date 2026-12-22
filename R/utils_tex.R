@@ -30,13 +30,6 @@ create_titlepage_tex <- function(office = "",
     lines <- readLines(
       system.file("resources", "formatting_files", "_titlepage_isc.tex", package = "asar")
     )
-    line_before <- grep("\\$if\\(cover\\)\\$", lines)
-    if (length(line_before) > 0) {
-      cp_alt <- paste0(
-        "\\IfFileExists{$cover$}{\\pandocbounded{\\includegraphics[width=5in, alt=An illustration of ", species, ".]{$cover$}}}{}"
-      )
-      lines <- append(lines, cp_alt, after = line_before)
-    }
     write(lines, file = paste0(subdir, "/_titlepage.tex"))
     return(invisible(NULL))
   }

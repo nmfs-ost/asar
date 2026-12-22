@@ -489,7 +489,9 @@ create_template <- function(
     # format_files <- list(before_body_file, header_file)
 
     #### Links to files for yaml ----
-    if (is.null(spp_image) && species == "species") {
+    if (is.null(spp_image) && tolower(type) == "isc") {
+      spp_image <- system.file("resources", "isc_logo.png", package = "asar")
+    } else if (is.null(spp_image) && species == "species") {
       spp_image <- ""
     } else if (is.null(spp_image) && species != "species") {
       spp_image <- find_system_spp_image(species)
@@ -566,6 +568,9 @@ create_template <- function(
       if (tolower(type) %in% c("pfmc", "isc")) {
         file.copy(system.file("resources", "formatting_files", "pfmc.tex", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
       }
+      if (tolower(type) == "isc") {
+        file.copy(system.file("resources", "formatting_files", "isc_s_floats.lua", package = "asar"), supdir, overwrite = TRUE) |> suppressWarnings()
+      }
       # copy csl file
       file.copy(system.file("resources", "cjfas.csl", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
       # copy SIS template
@@ -624,6 +629,9 @@ create_template <- function(
         # Copy over landscape tex file for pfmc and isc
         if (tolower(type) %in% c("pfmc", "isc")) {
           file.copy(system.file("resources", "formatting_files", "pfmc.tex", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
+        }
+        if (tolower(type) == "isc") {
+          file.copy(system.file("resources", "formatting_files", "isc_s_floats.lua", package = "asar"), supdir, overwrite = TRUE) |> suppressWarnings()
         }
         file.copy(system.file("resources", "cjfas.csl", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
       } else if (regexpr(question1, "n", ignore.case = TRUE) == 1) {
