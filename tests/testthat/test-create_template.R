@@ -789,7 +789,8 @@ test_that("ISC custom_sections, corporate rerender, update_report, ES reruns, an
   expect_false(any(grepl("label: 'suppfig-", es_lines, fixed = TRUE)))
   expect_false(any(grepl("label: 'supptbl-", es_lines, fixed = TRUE)))
 
-  if (!is.null(quarto::quarto_path())) {
+  if (!is.null(quarto::quarto_path()) &&
+    any(nzchar(Sys.which(c("pdflatex", "xelatex", "lualatex"))))) {
     writeLines(
       c(
         es_lines,
