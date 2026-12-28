@@ -421,7 +421,7 @@ The checklist reflects the results from a report made with a basic, exemplary `a
 | PDF tags have been added to the document (auto-tagging is acceptable, but may require touch-up work). |X| | |
 | Reading order is logical and correct based on the PDF tags. |X| | |
 
-## veraPDF accessibility testing (OPTIONAL)
+<!-- ## veraPDF accessibility testing (OPTIONAL)
 
 This section states the status of `asar` reports' accessibility features when tested with the [veraPDF](https://verapdf.org/home/) accessibility criteria. **This type of testing is for informational purposes and is purely optional; the NOAA accessibility criteria are discussed above.**
 
@@ -453,4 +453,4 @@ knitr:
 
 You can check that your document passed the veraPDF accessibility criteria by looking at the "Background Jobs" tab in RStudio. It should look something like this:
 
-`[verapdf]: Validating sar-species-skeleton.pdf against PDF/UA-2... PASSED`
+`[verapdf]: Validating sar-species-skeleton.pdf against PDF/UA-2... PASSED` -->
