@@ -52,7 +52,11 @@ Modifies the `.tex` file.
 This function adds the LaTeX packages and content needed for PDF
 tagging. It modifies the rendered `.tex` file because Quarto does not
 allow edits before `documentclass`. Flextable-based tables are not
-tagged because flextable is not compatible with `tagpdf`.
+tagged because flextable is not compatible with `tagpdf`. If the .tex
+file already contains a `\DocumentMetadata{}` block (written by Quarto
+1.8 and later when `pdf-standard` is set in the YAML), the block is kept
+and only the additional `\tagpdfsetup{}` options are inserted after it,
+since LaTeX does not allow two `\DocumentMetadata` declarations.
 
 ## See also
 

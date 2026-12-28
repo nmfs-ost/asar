@@ -225,6 +225,13 @@ l.419 \end{CSLReferences}</code></pre>
 </h2>
 <section class="level2"><h3 class="anchored" id="when-i-compile-my-report-after-adding-tagging-or-alt-text-i-get-an-error--why">When I compile my report after adding tagging or alt text, I get an error. Why?<a class="anchor" aria-label="anchor" href="#when-i-compile-my-report-after-adding-tagging-or-alt-text-i-get-an-error--why"></a>
 </h3>
+<section class="level3"><h4 class="anchored" id="pdf_pagesize-error">
+<code>pdf_pagesize</code> error<a class="anchor" aria-label="anchor" href="#pdf_pagesize-error"></a>
+</h4>
+<p><code>\pdf_pagesize_gset:nn ...f_backend_pagesize_gset:</code></p>
+<p>If you get the above error when running <code><a href="../reference/add_tagging.html">add_tagging()</a></code>, try out the fix suggested in this <a href="https://tex.stackexchange.com/questions/771463/undefined-backend-control-sequence" class="external-link">Stack Exchange post</a>. The “.def” file mentioned might be in a path like this: “Windows/Users/user.name/AppData/Roaming/TinyTex/texmf-dist/tex/latex/L3backend/L3backend-luatex.def”. Just be sure to substitute your username with “user.name” and turn on hidden folders as AppData might be hidden.</p>
+</section><section class="level3"><h4 class="anchored" id="other-errors">Other errors<a class="anchor" aria-label="anchor" href="#other-errors"></a>
+</h4>
 <p>We have experienced several seemingly random errors when developing this package. Oftentimes, these errors arise when LaTeX packages are updated and end up conflicting with one another. As a first attempt to debug, we strongly advise updating your LaTeX packages with the following command:</p>
 <p><code><a href="https://rdrr.io/pkg/tinytex/man/tlmgr.html" class="external-link">tinytex::tlmgr_update()</a></code></p>
 <p>Close RStudio and open it again. Try again to compile your report.</p>
@@ -233,7 +240,7 @@ l.419 \end{CSLReferences}</code></pre>
 <li>Reinstall your TinyTeX installation (we recommend <a href="@sec-docmetadata">bundle 2</a>, though bundle 1 may suffice). Update the packages and try compiling again.</li>
 <li>Check out our <a href="https://github.com/nmfs-ost/asar/issues" class="external-link">issues page</a> and <a href="https://github.com/nmfs-ost/asar/discussions" class="external-link">discussion board</a> to see if someone else has already asked (and maybe solved!) your question.</li>
 <li>If you’re still struggling, <a href="https://github.com/nmfs-ost/asar/issues" class="external-link">make an issue</a>.</li>
-</ol></section><section class="level2"><h3 class="anchored" id="i-think-specific-latex-package-is-causing-an-issue--how-do-i-investigate-further">I think [specific LaTeX package] is causing an issue. How do I investigate further?<a class="anchor" aria-label="anchor" href="#i-think-specific-latex-package-is-causing-an-issue--how-do-i-investigate-further"></a>
+</ol></section></section><section class="level2"><h3 class="anchored" id="i-think-specific-latex-package-is-causing-an-issue--how-do-i-investigate-further">I think [specific LaTeX package] is causing an issue. How do I investigate further?<a class="anchor" aria-label="anchor" href="#i-think-specific-latex-package-is-causing-an-issue--how-do-i-investigate-further"></a>
 </h3>
 <p>If you’ve identified a specific LaTeX package that may be causing issues (you may be tipped off by console messages), try reinstalling the package by typing the following in the console:</p>
 <p><code>tinytex::tlmgr_install("&lt;LaTeX package name&gt;")</code></p>

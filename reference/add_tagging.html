@@ -102,7 +102,11 @@ file, without the extension. If <code>NULL</code>, the original file is overwrit
     <p>This function adds the LaTeX packages and content needed for PDF
 tagging. It modifies the rendered <code>.tex</code> file because Quarto does not allow
 edits before <code>documentclass</code>. Flextable-based tables are not tagged because
-flextable is not compatible with <code>tagpdf</code>.</p>
+flextable is not compatible with <code>tagpdf</code>.
+If the .tex file already contains a <code>\DocumentMetadata{}</code> block (written
+by Quarto 1.8 and later when <code>pdf-standard</code> is set in the YAML), the block is
+kept and only the additional <code>\tagpdfsetup{}</code> options are inserted after it,
+since LaTeX does not allow two <code>\DocumentMetadata</code> declarations.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

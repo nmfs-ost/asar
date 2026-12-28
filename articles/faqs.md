@@ -322,6 +322,21 @@ store and share.
 
 ### When I compile my report after adding tagging or alt text, I get an error. Why?
 
+#### `pdf_pagesize` error
+
+`\pdf_pagesize_gset:nn ...f_backend_pagesize_gset:`
+
+If you get the above error when running
+[`add_tagging()`](nmfs-ost.github.io/asar/reference/add_tagging.md), try
+out the fix suggested in this [Stack Exchange
+post](https://tex.stackexchange.com/questions/771463/undefined-backend-control-sequence).
+The “.def” file mentioned might be in a path like this:
+“Windows/Users/user.name/AppData/Roaming/TinyTex/texmf-dist/tex/latex/L3backend/L3backend-luatex.def”.
+Just be sure to substitute your username with “user.name” and turn on
+hidden folders as AppData might be hidden.
+
+#### Other errors
+
 We have experienced several seemingly random errors when developing this
 package. Oftentimes, these errors arise when LaTeX packages are updated
 and end up conflicting with one another. As a first attempt to debug, we
