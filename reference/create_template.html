@@ -83,7 +83,7 @@ Centers. Automates authorship, bibliography, and other report components.</p>
 <span>  figures_dir <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/getwd.html" class="external-link">getwd</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  spp_image <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  bib_file <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  new_template <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  new_template <span class="op">=</span> <span class="fu">lifecycle</span><span class="fu">::</span><span class="fu"><a href="https://lifecycle.r-lib.org/reference/deprecated.html" class="external-link">deprecated</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  custom_sections <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  new_section <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  section_location <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -203,9 +203,9 @@ If <code>FALSE</code> or <code>NULL</code>, a minimal <code>.bib</code> file con
 
 
 <dt id="arg-new-template">new_template<a class="anchor" aria-label="anchor" href="#arg-new-template"></a></dt>
-<dd><p>Logical. TRUE/FALSE; indicate whether to create a new template. If <code>TRUE</code>,
-will pull the last saved stock assessment report skeleton.</p>
-<p>Default: TRUE</p></dd>
+<dd><p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" class="external-link"><img src="figures/lifecycle-deprecated.svg" alt="[Deprecated]"></a> This argument was
+deprecated in favor of a separate function <code>udpdate_report()</code> in order to
+provide more clarity and separation of functionality.</p></dd>
 
 
 <dt id="arg-custom-sections">custom_sections<a class="anchor" aria-label="anchor" href="#arg-custom-sections"></a></dt>
@@ -313,7 +313,6 @@ cheatsheet, tutorial, and other resources available at <a href="https://nmfs-ost
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">create_template</span><span class="op">(</span></span></span>
-<span class="r-in"><span>  new_template <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
 <span class="r-in"><span>  format <span class="op">=</span> <span class="st">"pdf"</span>,</span></span>
 <span class="r-in"><span>  office <span class="op">=</span> <span class="st">"NWFSC"</span>,</span></span>
 <span class="r-in"><span>  species <span class="op">=</span> <span class="st">"Dover sole"</span>,</span></span>
@@ -332,7 +331,6 @@ cheatsheet, tutorial, and other resources available at <a href="https://nmfs-ost
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">asar</span><span class="fu">::</span><span class="fu">create_template</span><span class="op">(</span></span></span>
-<span class="r-in"><span>  new_template <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
 <span class="r-in"><span>  format <span class="op">=</span> <span class="st">"pdf"</span>,</span></span>
 <span class="r-in"><span>  office <span class="op">=</span> <span class="st">"PIFSC"</span>,</span></span>
 <span class="r-in"><span>  species <span class="op">=</span> <span class="st">"Striped marlin"</span>,</span></span>
@@ -345,7 +343,6 @@ cheatsheet, tutorial, and other resources available at <a href="https://nmfs-ost
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">create_template</span><span class="op">(</span></span></span>
-<span class="r-in"><span>  new_template <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
 <span class="r-in"><span>  format <span class="op">=</span> <span class="st">"pdf"</span>,</span></span>
 <span class="r-in"><span>  office <span class="op">=</span> <span class="st">"NWFSC"</span>,</span></span>
 <span class="r-in"><span>  region <span class="op">=</span> <span class="st">"my_region"</span>,</span></span>

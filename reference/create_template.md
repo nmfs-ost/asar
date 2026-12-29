@@ -25,7 +25,7 @@ create_template(
   figures_dir = getwd(),
   spp_image = NULL,
   bib_file = TRUE,
-  new_template = TRUE,
+  new_template = lifecycle::deprecated(),
   custom_sections = NULL,
   new_section = NULL,
   section_location = NULL,
@@ -174,10 +174,9 @@ create_template(
 
 - new_template:
 
-  Logical. TRUE/FALSE; indicate whether to create a new template. If
-  `TRUE`, will pull the last saved stock assessment report skeleton.
-
-  Default: TRUE
+  **\[deprecated\]** This argument was deprecated in favor of a separate
+  function `udpdate_report()` in order to provide more clarity and
+  separation of functionality.
 
 - custom_sections:
 
@@ -306,7 +305,6 @@ create_template(
 )
 
 create_template(
-  new_template = TRUE,
   format = "pdf",
   office = "NWFSC",
   species = "Dover sole",
@@ -325,7 +323,6 @@ create_template(
 )
 
 asar::create_template(
-  new_template = TRUE,
   format = "pdf",
   office = "PIFSC",
   species = "Striped marlin",
@@ -338,7 +335,6 @@ asar::create_template(
 )
 
 create_template(
-  new_template = TRUE,
   format = "pdf",
   office = "NWFSC",
   region = "my_region",
