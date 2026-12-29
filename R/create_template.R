@@ -311,7 +311,7 @@ create_template <- function(
     ))
   }
 
-   if (lifecycle::is_present(new_template)) {
+  if (lifecycle::is_present(new_template)) {
     # 1. Trigger the deprecation warning
     lifecycle::deprecate_stop(
       when = "2.10.0",
@@ -443,51 +443,51 @@ create_template <- function(
     dir.create(supdir, recursive = FALSE)
   }
 
-    ##### Pull sections based on type ----
-    # Pull skeleton for sections
+  ##### Pull sections based on type ----
+  # Pull skeleton for sections
 
-    asar_folder <- system.file("templates", package = "asar")
-    # copy files from specific type folder
-    current_folder <- file.path(asar_folder, type)
-    new_folder <- subdir
+  asar_folder <- system.file("templates", package = "asar")
+  # copy files from specific type folder
+  current_folder <- file.path(asar_folder, type)
+  new_folder <- subdir
 
-    ##### Identify files to copy ----
-    if (!is.null(custom_sections)) {
-      files_to_copy <- unlist(list.files(current_folder))[c(unlist(sapply(custom_sections, function(x) grep(x, list.files(current_folder)))))]
-      # add acknowledgments sections if not selected manually
-      if (!any(grepl("acknowledgments", files_to_copy))) {
-        files_to_copy <- c(files_to_copy, unlist(list.files(current_folder))[10])
-        custom_sections <- c(custom_sections, "acknowledgments")
-      }
-      # add references sections if not selected manually
-      if (!any(grepl("references", files_to_copy))) {
-        files_to_copy <- c(files_to_copy, unlist(list.files(current_folder))[11])
-        custom_sections <- c(custom_sections, "references")
-      }
-    } else {
-      files_to_copy <- list.files(current_folder)
-      # files_to_copy <- unlist(add_base_section(list.files(current_folder)))
+  ##### Identify files to copy ----
+  if (!is.null(custom_sections)) {
+    files_to_copy <- unlist(list.files(current_folder))[c(unlist(sapply(custom_sections, function(x) grep(x, list.files(current_folder)))))]
+    # add acknowledgments sections if not selected manually
+    if (!any(grepl("acknowledgments", files_to_copy))) {
+      files_to_copy <- c(files_to_copy, unlist(list.files(current_folder))[10])
+      custom_sections <- c(custom_sections, "acknowledgments")
     }
-
-    before_body_file <- system.file("resources", "formatting_files", "before-body.tex", package = "asar")
-
-    #### Links to files for yaml ----
-    if (is.null(spp_image) && species == "species") {
-      spp_image <- ""
-    } else if (is.null(spp_image) && species != "species") {
-      spp_image <- find_system_spp_image(species)
+    # add references sections if not selected manually
+    if (!any(grepl("references", files_to_copy))) {
+      files_to_copy <- c(files_to_copy, unlist(list.files(current_folder))[11])
+      custom_sections <- c(custom_sections, "references")
     }
+  } else {
+    files_to_copy <- list.files(current_folder)
+    # files_to_copy <- unlist(add_base_section(list.files(current_folder)))
+  }
 
-    # Add bib file
-    bib_dir <- file.path(subdir, "bibliography_files")
-    if (!dir.exists(bib_dir)) {
-      dir.create(bib_dir, recursive = FALSE)
-    }
+  before_body_file <- system.file("resources", "formatting_files", "before-body.tex", package = "asar")
 
-    bib_name <- NULL
+  #### Links to files for yaml ----
+  if (is.null(spp_image) && species == "species") {
+    spp_image <- ""
+  } else if (is.null(spp_image) && species != "species") {
+    spp_image <- find_system_spp_image(species)
+  }
 
-    # asar citation
-    asar_citation <- "@Manual{asar_2026,
+  # Add bib file
+  bib_dir <- file.path(subdir, "bibliography_files")
+  if (!dir.exists(bib_dir)) {
+    dir.create(bib_dir, recursive = FALSE)
+  }
+
+  bib_name <- NULL
+
+  # asar citation
+  asar_citation <- "@Manual{asar_2026,
   title = {asar: Build NOAA Stock Assessment Report},
   author = {Samantha Schiano and Sophie Breitbart and Steve Saul},
   year = {2026},
@@ -495,40 +495,98 @@ create_template <- function(
   url = {https://github.com/nmfs-ost/asar},
 }"
 
-    # make asar bib in all conditions
-    asar_bib_path <- file.path(bib_dir, "asar_citation.bib")
-    write(asar_citation, file = asar_bib_path)
-    bib_name <- c("asar_citation.bib")
-    if (is.character(bib_file)) {
-      # File provided: Copy the custom bib and create the asar citation .bib
-      file.copy(bib_file, bib_dir, overwrite = TRUE) |> suppressWarnings()
-      bib_name <- c(bib_name, basename(bib_file))
-    } else if (isTRUE(bib_file)) {
-      # TRUE: Download the journal packages bib and create the asar citation .bib
-      journals::download_bibs(bib_dir)
-      bib_file_paths <- list.files(bib_dir, pattern = ".bib", full.names = TRUE)
-      base_bib_file <- bib_file_paths[!grepl(".sty", bib_file_paths)]
+  # make asar bib in all conditions
+  asar_bib_path <- file.path(bib_dir, "asar_citation.bib")
+  write(asar_citation, file = asar_bib_path)
+  bib_name <- c("asar_citation.bib")
+  if (is.character(bib_file)) {
+    # File provided: Copy the custom bib and create the asar citation .bib
+    file.copy(bib_file, bib_dir, overwrite = TRUE) |> suppressWarnings()
+    bib_name <- c(bib_name, basename(bib_file))
+  } else if (isTRUE(bib_file)) {
+    # TRUE: Download the journal packages bib and create the asar citation .bib
+    journals::download_bibs(bib_dir)
+    bib_file_paths <- list.files(bib_dir, pattern = ".bib", full.names = TRUE)
+    base_bib_file <- bib_file_paths[!grepl(".sty", bib_file_paths)]
 
-      # Move .sty file to main report folder
-      sty_files <- list.files(bib_dir, pattern = ".sty", full.names = TRUE)
-      if (length(sty_files) > 0) {
-        file.copy(sty_files, subdir, overwrite = FALSE) |> suppressWarnings()
-        file.remove(sty_files)
-      }
-
-      bib_name <- basename(base_bib_file)
+    # Move .sty file to main report folder
+    sty_files <- list.files(bib_dir, pattern = ".sty", full.names = TRUE)
+    if (length(sty_files) > 0) {
+      file.copy(sty_files, subdir, overwrite = FALSE) |> suppressWarnings()
+      file.remove(sty_files)
     }
 
-    #### Copy template files to report folder ----
-    # Check if there are already files in the folder
-    # Only files present should be:
-    # 1. bibliography_files folder
-    # 2. support_files folder
-    # 3. journals-bibnames.sty
-    # 4. ?
-    if (all(files_to_copy %notin% list.files(subdir))) { # length(list.files(subdir)) < 4
+    bib_name <- basename(base_bib_file)
+  }
+
+  #### Copy template files to report folder ----
+  # Check if there are already files in the folder
+  # Only files present should be:
+  # 1. bibliography_files folder
+  # 2. support_files folder
+  # 3. journals-bibnames.sty
+  # 4. ?
+  if (all(files_to_copy %notin% list.files(subdir))) { # length(list.files(subdir)) < 4
+    # copy quarto files
+    file.copy(file.path(current_folder, files_to_copy), new_folder, overwrite = FALSE)
+    # copy before-body tex
+    file.copy(before_body_file, supdir, overwrite = FALSE) |> suppressWarnings()
+    # customize titlepage tex
+    create_titlepage_tex(office = office, subdir = supdir, species = species)
+    # customize in-header tex
+    create_inheader_tex(species = species, year = year, subdir = supdir, bib_file = bib_file)
+    # Copy species image from package
+    file.copy(spp_image, supdir, overwrite = FALSE) |> suppressWarnings()
+    # Copy us doc logo
+    file.copy(system.file("resources", "us_doc_logo.png", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
+    # Copy glossary
+    file.copy(system.file("glossary", "report_glossary.tex", package = "asar"), subdir, overwrite = FALSE) |> suppressWarnings()
+    # Copy html format file if applicable
+    if (tolower(format) == "html") file.copy(system.file("resources", "formatting_files", "theme.scss", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
+    # Copy over glossary and associated tex file
+    if (tolower(type) == "pfmc") {
+      # file.copy(system.file("resources", "formatting_files", "sa4ss_glossaries.tex", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
+      file.copy(system.file("resources", "formatting_files", "pfmc.tex", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
+    }
+    # copy csl file
+    file.copy(system.file("resources", "cjfas.csl", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
+    # copy SIS template
+    create_blank_sis(dir = file.path(subdir))
+    # show message and make README stating model_results info
+    if (!is.null(model_results)) {
+      mod_time <- as.character(file.info(fs::path(model_results), extra_cols = FALSE)$ctime)
+      mod_msg <- paste(
+        "Report is based upon model output from", model_results,
+        "that was last modified on:", mod_time
+      )
+      cli::cli_alert_info(mod_msg)
+      writeLines(
+        mod_msg,
+        fs::path(
+          subdir,
+          paste0(
+            gsub(".rda", "", basename(model_results)),
+            "_metadata.md"
+          )
+        )
+      )
+    }
+  } else {
+    cli::cli_alert_warning("There are files in this location.")
+    question1 <- readline("The function wants to overwrite the files currently in your directory. Would you like to proceed? (Y/N)")
+
+    # answer question1 as y if session isn't interactive
+    if (!interactive()) {
+      question1 <- "y"
+    }
+
+    if (regexpr(question1, "y", ignore.case = TRUE) == 1) {
+      # remove old skeleton if present
+      if (any(grepl("_skeleton.qmd", list.files(subdir)))) {
+        file.remove(file.path(subdir, (list.files(subdir)[grep("_skeleton.qmd", list.files(subdir))])))
+      }
       # copy quarto files
-      file.copy(file.path(current_folder, files_to_copy), new_folder, overwrite = FALSE)
+      file.copy(file.path(current_folder, files_to_copy), new_folder, overwrite = TRUE) |> suppressWarnings()
       # copy before-body tex
       file.copy(before_body_file, supdir, overwrite = FALSE) |> suppressWarnings()
       # customize titlepage tex
@@ -543,309 +601,251 @@ create_template <- function(
       file.copy(system.file("glossary", "report_glossary.tex", package = "asar"), subdir, overwrite = FALSE) |> suppressWarnings()
       # Copy html format file if applicable
       if (tolower(format) == "html") file.copy(system.file("resources", "formatting_files", "theme.scss", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
-      # Copy over glossary and associated tex file
-      if (tolower(type) == "pfmc") {
-        # file.copy(system.file("resources", "formatting_files", "sa4ss_glossaries.tex", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
-        file.copy(system.file("resources", "formatting_files", "pfmc.tex", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
-      }
-      # copy csl file
       file.copy(system.file("resources", "cjfas.csl", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
-      # copy SIS template
-      create_blank_sis(dir = file.path(subdir))
-      # show message and make README stating model_results info
-      if (!is.null(model_results)) {
-        mod_time <- as.character(file.info(fs::path(model_results), extra_cols = FALSE)$ctime)
-        mod_msg <- paste(
-          "Report is based upon model output from", model_results,
-          "that was last modified on:", mod_time
-        )
-        cli::cli_alert_info(mod_msg)
-        writeLines(
-          mod_msg,
-          fs::path(
-            subdir,
-            paste0(
-              gsub(".rda", "", basename(model_results)),
-              "_metadata.md"
-            )
-          )
-        )
-      }
-    } else {
-      cli::cli_alert_warning("There are files in this location.")
-      question1 <- readline("The function wants to overwrite the files currently in your directory. Would you like to proceed? (Y/N)")
-
-      # answer question1 as y if session isn't interactive
-      if (!interactive()) {
-        question1 <- "y"
-      }
-
-      if (regexpr(question1, "y", ignore.case = TRUE) == 1) {
-        # remove old skeleton if present
-        if (any(grepl("_skeleton.qmd", list.files(subdir)))) {
-          file.remove(file.path(subdir, (list.files(subdir)[grep("_skeleton.qmd", list.files(subdir))])))
-        }
-        # copy quarto files
-        file.copy(file.path(current_folder, files_to_copy), new_folder, overwrite = TRUE) |> suppressWarnings()
-        # copy before-body tex
-        file.copy(before_body_file, supdir, overwrite = FALSE) |> suppressWarnings()
-        # customize titlepage tex
-        create_titlepage_tex(office = office, subdir = supdir, species = species)
-        # customize in-header tex
-        create_inheader_tex(species = species, year = year, subdir = supdir, bib_file = bib_file)
-        # Copy species image from package
-        file.copy(spp_image, supdir, overwrite = FALSE) |> suppressWarnings()
-        # Copy us doc logo
-        file.copy(system.file("resources", "us_doc_logo.png", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
-        # Copy glossary
-        file.copy(system.file("glossary", "report_glossary.tex", package = "asar"), subdir, overwrite = FALSE) |> suppressWarnings()
-        # Copy html format file if applicable
-        if (tolower(format) == "html") file.copy(system.file("resources", "formatting_files", "theme.scss", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
-        file.copy(system.file("resources", "cjfas.csl", package = "asar"), supdir, overwrite = FALSE) |> suppressWarnings()
-      } else if (regexpr(question1, "n", ignore.case = TRUE) == 1) {
-        cli::cli_alert_warning("Report template files were not copied into your directory.")
-        cli::cli_alert_info("If you wish to update the template with new parameters or output files, please edit the {report_name} in your local folder.",
-          wrap = TRUE
-        )
-      }
-    } # close check for previous files & respective copying
-
-    # Create tables doc
-    tables_doc_name <- switch(type,
-      "nemt" = "06_tables.qmd",
-      "safe" = "12_tables.qmd",
-      "09_tables.qmd"
-    )
-
-    create_tables_doc(
-      subdir = subdir,
-      tables_dir = tables_dir
-    )
-
-    # Create figures qmd
-    figures_doc_name <- switch(type,
-      "nemt" = "05_figures.qmd",
-      "safe" = "11_figures.qmd",
-      "08_figures.qmd"
-    )
-
-    create_figures_doc(
-      subdir = subdir,
-      figures_dir = figures_dir
-    )
-    # rename figures doc
-    if (figures_doc_name != "08_figures.qmd") {
-      file.rename(
-        from = fs::path(subdir, "08_figures.qmd"),
-        to = fs::path(subdir, figures_doc_name)
+    } else if (regexpr(question1, "n", ignore.case = TRUE) == 1) {
+      cli::cli_alert_warning("Report template files were not copied into your directory.")
+      cli::cli_alert_info("If you wish to update the template with new parameters or output files, please edit the {report_name} in your local folder.",
+        wrap = TRUE
       )
     }
+  } # close check for previous files & respective copying
 
-    # rename tables doc
-    if (tables_doc_name != "09_tables.qmd") {
-      file.rename(
-        from = fs::path(subdir, "09_tables.qmd"),
-        to = fs::path(subdir, tables_doc_name)
-      )
-    }
+  # Create tables doc
+  tables_doc_name <- switch(type,
+    "nemt" = "06_tables.qmd",
+    "safe" = "12_tables.qmd",
+    "09_tables.qmd"
+  )
 
-    # Part I
-    # Create a report template file to render for the region and species
-    # Create YAML header for document
-    # Write title based on report type and region
-    # Extract region based on param if it was previously found
-    if (title == "[TITLE]") {
-      title <- create_title(
-        office = office,
-        species = species,
-        spp_latin = spp_latin,
-        region = region,
-        type = type,
-        year = year
-      )
-    }
+  create_tables_doc(
+    subdir = subdir,
+    tables_dir = tables_dir
+  )
 
-    # Authors and affiliations
-    # Parameters to add authorship to YAML
-    author_list <- add_authors(
-      authors = authors, # need to put this in case there is a rerender otherwise it would not use the correct argument
-      rerender_skeleton = FALSE
+  # Create figures qmd
+  figures_doc_name <- switch(type,
+    "nemt" = "05_figures.qmd",
+    "safe" = "11_figures.qmd",
+    "08_figures.qmd"
+  )
+
+  create_figures_doc(
+    subdir = subdir,
+    figures_dir = figures_dir
+  )
+  # rename figures doc
+  if (figures_doc_name != "08_figures.qmd") {
+    file.rename(
+      from = fs::path(subdir, "08_figures.qmd"),
+      to = fs::path(subdir, figures_doc_name)
     )
+  }
 
-    # Parameters
-    parameters <- TRUE
-    param_names <- custom_params |> names()
-    param_values <- custom_params |> unname()
+  # rename tables doc
+  if (tables_doc_name != "09_tables.qmd") {
+    file.rename(
+      from = fs::path(subdir, "09_tables.qmd"),
+      to = fs::path(subdir, tables_doc_name)
+    )
+  }
 
-    # Create YAML
-    yaml <- create_yaml(
-      prev_format = prev_format,
-      format = format,
-      prev_skeleton = prev_skeleton,
-      author_list = author_list,
-      title = title,
-      rerender_skeleton = FALSE,
+  # Part I
+  # Create a report template file to render for the region and species
+  # Create YAML header for document
+  # Write title based on report type and region
+  # Extract region based on param if it was previously found
+  if (title == "[TITLE]") {
+    title <- create_title(
       office = office,
-      spp_image = paste0("support_files/", basename(spp_image)),
       species = species,
       spp_latin = spp_latin,
       region = region,
-      parameters = parameters,
-      custom_params = custom_params,
-      bib_name = bib_name,
-      year = year,
-      type = type
-    )
-
-    cli::cli_alert_success("Built YAML header.")
-
-    ##### Params chunk ----
-    params_chunk <- add_chunk(
-      paste0(
-        "# Parameters \n",
-        "spp <- params$species \n",
-        "SPP <- params$species \n",
-        "species <- params$species \n",
-        "spp_latin <- params$spp_latin \n",
-        "office <- params$office",
-        if (!is.null(region)) {
-          paste0("\n", "region <- params$region")
-        },
-        if (!is.null(param_names)) {
-          paste0(
-            "\n",
-            paste0(param_names, " <- ", "params$", param_names, collapse = " \n")
-          )
-        }
-      ),
-      label = "R_parameters"
-    )
-
-    params_chunk <- add_chunk(
-      paste0(
-        "# Parameters \n",
-        "spp <- params$species \n",
-        "SPP <- params$species \n",
-        "species <- params$species \n",
-        "spp_latin <- params$spp_latin \n",
-        "office <- params$office",
-        if (!is.null(region)) {
-          paste0("\n", "region <- params$region")
-        },
-        if (!is.null(param_names)) {
-          paste0(
-            "\n",
-            paste0(param_names, " <- ", "params$", param_names, collapse = " \n")
-          )
-        }
-      ),
-      label = "R_parameters"
-    )
-
-    ##### Preamble ----
-    # Add preamble
-    # add in quantities and output data R chunk
-
-    if (!is.null(model_results)) {
-      # add model results according to documentation description
-      load_method <- glue::glue("load(", "'", "{model_results}", "'", ") \n")
-    } else {
-      load_method <- ""
-    }
-
-    # Standard preamble
-    # copy preamble code into report folder
-    file.copy(
-      system.file("resources", "preamble.R", package = "asar"),
-      subdir,
-      overwrite = TRUE
-    ) |> suppressWarnings()
-
-    preamble <- add_chunk(
-      paste0(
-        "# load converted output from stockplotr::convert_output() \n",
-        load_method, "\n",
-        "# Call reference points and quantities below \n",
-        "output <- out_new |> \n", # df_name
-        "  ", "dplyr::mutate(estimate = as.numeric(estimate), \n",
-        "  ", "  ", "uncertainty = as.numeric(uncertainty)) \n",
-        "source(\"preamble.R\") \n",
-        "# Available quantities\n",
-        "start_year\n",
-        "end_year\n",
-        "Fend # terminal fishing mortality\n",
-        "Ftarg # fishing mortality at msy\n",
-        "F_Ftarg # Terminal year F respective to F target\n",
-        "Bend # terminal year biomass\n",
-        "Btarg # target biomass (msy)\n",
-        "total_catch # total catch in the last year\n",
-        "total_landings # total landings in the last year\n",
-        "SBend # spawning biomass in the last year\n",
-        "M # overall natural mortality or at age\n",
-        "Bmsy # target spawning biomass(msy)\n",
-        "h # steepness\n",
-        "R0 # recruitment\n"
-      ),
-      label = "preamble",
-      chunk_option = c("warning: false", ifelse(is.null(model_results), "eval: false", "eval: true"), "include: false")
-    )
-
-    ##### Disclaimer ----
-    disclaimer <- "{{< pagebreak >}}\n\n## Disclaimer {.unnumbered .unlisted}\n\nThese materials do not constitute a formal publication and are for information only. They are in a pre-review, pre-decisional state and should not be formally cited or reproduced. They are to be considered provisional and do not represent any determination or policy of NOAA or the Department of Commerce.\n"
-
-    ##### Citation ----
-    # Add page for citation of assessment report
-    citation <- create_citation(
-      authors = authors,
-      title = title,
+      type = type,
       year = year
     )
-    cli::cli_alert_success("Added report citation.")
+  }
 
-    ##### Create report outline ----
-    # Include tables and figures in template
-    # at this point, files_to_copy is the most updated outline
+  # Authors and affiliations
+  # Parameters to add authorship to YAML
+  author_list <- add_authors(
+    authors = authors, # need to put this in case there is a rerender otherwise it would not use the correct argument
+    rerender_skeleton = FALSE
+  )
 
-    if (!is.null(new_section) || !is.null(custom_sections)) custom <- TRUE else custom <- FALSE
-    if (custom) {
-      # atp custom sections are already done and in files_to_copy
-      sections <- custom_true(
-        new_section = new_section,
-        section_location = section_location,
-        files_to_copy = files_to_copy,
-        tables_doc_name = tables_doc_name,
-        figures_doc_name = figures_doc_name,
-        subdir = subdir
-      )
-    } else {
-      sections <- add_child(
-        sort(c(files_to_copy, tables_doc_name, figures_doc_name)),
-        label = stringr::str_extract(sort(c(files_to_copy, tables_doc_name, figures_doc_name)), "(?<=_).+(?=\\.qmd$)")
-      )
-    } # close if statement for custom
+  # Parameters
+  parameters <- TRUE
+  param_names <- custom_params |> names()
+  param_values <- custom_params |> unname()
 
-    ###### Pull together skeleton ----
-    report_template <- paste(
-      yaml,
-      "\\printnoidxglossaries \n",
-      params_chunk,
-      preamble,
-      disclaimer,
-      citation,
-      sections,
-      sep = "\n"
+  # Create YAML
+  yaml <- create_yaml(
+    prev_format = prev_format,
+    format = format,
+    prev_skeleton = prev_skeleton,
+    author_list = author_list,
+    title = title,
+    rerender_skeleton = FALSE,
+    office = office,
+    spp_image = paste0("support_files/", basename(spp_image)),
+    species = species,
+    spp_latin = spp_latin,
+    region = region,
+    parameters = parameters,
+    custom_params = custom_params,
+    bib_name = bib_name,
+    year = year,
+    type = type
+  )
+
+  cli::cli_alert_success("Built YAML header.")
+
+  ##### Params chunk ----
+  params_chunk <- add_chunk(
+    paste0(
+      "# Parameters \n",
+      "spp <- params$species \n",
+      "SPP <- params$species \n",
+      "species <- params$species \n",
+      "spp_latin <- params$spp_latin \n",
+      "office <- params$office",
+      if (!is.null(region)) {
+        paste0("\n", "region <- params$region")
+      },
+      if (!is.null(param_names)) {
+        paste0(
+          "\n",
+          paste0(param_names, " <- ", "params$", param_names, collapse = " \n")
+        )
+      }
+    ),
+    label = "R_parameters"
+  )
+
+  params_chunk <- add_chunk(
+    paste0(
+      "# Parameters \n",
+      "spp <- params$species \n",
+      "SPP <- params$species \n",
+      "species <- params$species \n",
+      "spp_latin <- params$spp_latin \n",
+      "office <- params$office",
+      if (!is.null(region)) {
+        paste0("\n", "region <- params$region")
+      },
+      if (!is.null(param_names)) {
+        paste0(
+          "\n",
+          paste0(param_names, " <- ", "params$", param_names, collapse = " \n")
+        )
+      }
+    ),
+    label = "R_parameters"
+  )
+
+  ##### Preamble ----
+  # Add preamble
+  # add in quantities and output data R chunk
+
+  if (!is.null(model_results)) {
+    # add model results according to documentation description
+    load_method <- glue::glue("load(", "'", "{model_results}", "'", ") \n")
+  } else {
+    load_method <- ""
+  }
+
+  # Standard preamble
+  # copy preamble code into report folder
+  file.copy(
+    system.file("resources", "preamble.R", package = "asar"),
+    subdir,
+    overwrite = TRUE
+  ) |> suppressWarnings()
+
+  preamble <- add_chunk(
+    paste0(
+      "# load converted output from stockplotr::convert_output() \n",
+      load_method, "\n",
+      "# Call reference points and quantities below \n",
+      "output <- out_new |> \n", # df_name
+      "  ", "dplyr::mutate(estimate = as.numeric(estimate), \n",
+      "  ", "  ", "uncertainty = as.numeric(uncertainty)) \n",
+      "source(\"preamble.R\") \n",
+      "# Available quantities\n",
+      "start_year\n",
+      "end_year\n",
+      "Fend # terminal fishing mortality\n",
+      "Ftarg # fishing mortality at msy\n",
+      "F_Ftarg # Terminal year F respective to F target\n",
+      "Bend # terminal year biomass\n",
+      "Btarg # target biomass (msy)\n",
+      "total_catch # total catch in the last year\n",
+      "total_landings # total landings in the last year\n",
+      "SBend # spawning biomass in the last year\n",
+      "M # overall natural mortality or at age\n",
+      "Bmsy # target spawning biomass(msy)\n",
+      "h # steepness\n",
+      "R0 # recruitment\n"
+    ),
+    label = "preamble",
+    chunk_option = c("warning: false", ifelse(is.null(model_results), "eval: false", "eval: true"), "include: false")
+  )
+
+  ##### Disclaimer ----
+  disclaimer <- "{{< pagebreak >}}\n\n## Disclaimer {.unnumbered .unlisted}\n\nThese materials do not constitute a formal publication and are for information only. They are in a pre-review, pre-decisional state and should not be formally cited or reproduced. They are to be considered provisional and do not represent any determination or policy of NOAA or the Department of Commerce.\n"
+
+  ##### Citation ----
+  # Add page for citation of assessment report
+  citation <- create_citation(
+    authors = authors,
+    title = title,
+    year = year
+  )
+  cli::cli_alert_success("Added report citation.")
+
+  ##### Create report outline ----
+  # Include tables and figures in template
+  # at this point, files_to_copy is the most updated outline
+
+  if (!is.null(new_section) || !is.null(custom_sections)) custom <- TRUE else custom <- FALSE
+  if (custom) {
+    # atp custom sections are already done and in files_to_copy
+    sections <- custom_true(
+      new_section = new_section,
+      section_location = section_location,
+      files_to_copy = files_to_copy,
+      tables_doc_name = tables_doc_name,
+      figures_doc_name = figures_doc_name,
+      subdir = subdir
     )
-
-    cli::cli_alert_success("Created report template.")
-
-    ##### Save skeleton ----
-    # Save template as .qmd to render
-    utils::capture.output(cat(report_template), file = file.path(subdir, report_name), append = FALSE)
-
-
-    ##### Final message ----
-    cli::cli_alert_success("Saved report template in directory {subdir}.")
-    cli::cli_alert_info("To proceed, please edit sections within the report template in order to produce a completed stock assessment report.",
-      wrap = TRUE
+  } else {
+    sections <- add_child(
+      sort(c(files_to_copy, tables_doc_name, figures_doc_name)),
+      label = stringr::str_extract(sort(c(files_to_copy, tables_doc_name, figures_doc_name)), "(?<=_).+(?=\\.qmd$)")
     )
-   }
+  } # close if statement for custom
+
+  ###### Pull together skeleton ----
+  report_template <- paste(
+    yaml,
+    "\\printnoidxglossaries \n",
+    params_chunk,
+    preamble,
+    disclaimer,
+    citation,
+    sections,
+    sep = "\n"
+  )
+
+  cli::cli_alert_success("Created report template.")
+
+  ##### Save skeleton ----
+  # Save template as .qmd to render
+  utils::capture.output(cat(report_template), file = file.path(subdir, report_name), append = FALSE)
+
+
+  ##### Final message ----
+  cli::cli_alert_success("Saved report template in directory {subdir}.")
+  cli::cli_alert_info("To proceed, please edit sections within the report template in order to produce a completed stock assessment report.",
+    wrap = TRUE
+  )
+}

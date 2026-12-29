@@ -61,11 +61,11 @@ add_tagging <- function(
 
   # Identify line where the new accessibility content should be added after
   line_after <- grep("\\PassOptionsToPackage\\{dvipsnames\\,svgnames\\,x11names\\}\\{xcolor\\}", tex_file)
-  
+
   # Quarto v1.8+ writes its own \DocumentMetadata{} block when
   # `pdf-standard` is in the YAML. LaTeX aborts on a second declaration,
   # so detect it and only add \tagpdfsetup{} options after that block instead.
-  
+
   # Find the first DocumentMetadata block, written by Quarto when pdf-standard is
   # set or provided elsewhere in the TeX file
   start <- grep("^\\s*\\\\DocumentMetadata\\s*\\{", tex_file)
@@ -93,11 +93,11 @@ add_tagging <- function(
         "Unbalanced braces in existing {.code \\DocumentMetadata} block."
       )
     }
-  }  
+  }
   has_metadata <- metadata_end > 0
   # Acessibility additions before /documentclass
   line_to_add <- "\\input{accessibility.tex}"
- # Add line into file (top of file unless a metadata block already exists)
+  # Add line into file (top of file unless a metadata block already exists)
   tex_file <- append(tex_file, line_to_add, after = metadata_end)
   # Add in . from default quarto issue
   # \hypersetup{linkcolor=}
@@ -185,4 +185,4 @@ add_tagging <- function(
     )
     cli::cli_alert_success("______Compiling finished______")
   }
-    }
+}

@@ -126,7 +126,7 @@ If \code{FALSE} or \code{NULL}, a minimal \code{.bib} file containing only the \
 Default: TRUE}
 
 \item{new_template}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} This argument was
-deprecated in favor of a separate function \code{udpdate_report()} in order to
+deprecated in favor of a separate function \code{update_report()} in order to
 provide more clarity and separation of functionality.}
 
 \item{custom_sections}{List of existing sections to include in a custom
