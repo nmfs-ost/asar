@@ -167,7 +167,6 @@ test_that("create_template() creates correct files", {
   # Test case 2: Provide multiple inputs
 
   create_template(
-    new_template = TRUE,
     format = "pdf",
     office = "NWFSC",
     species = "Dover sole",
@@ -233,7 +232,6 @@ test_that("create_template() creates correct files", {
 
   # Test case 3: custom sections
   create_template(
-    new_template = TRUE,
     format = "pdf",
     office = "SWFSC",
     species = "Rex sole",
@@ -292,7 +290,6 @@ test_that("create_template() creates correct files", {
 
 test_that("warning is triggered for existing files", {
   create_template(
-    new_template = TRUE,
     format = "pdf",
     office = "NWFSC",
     species = "Dover sole",
@@ -313,7 +310,6 @@ test_that("warning is triggered for existing files", {
   # )
   expect_message(
     create_template(
-      new_template = TRUE,
       format = "pdf",
       office = "NWFSC",
       species = "Dover sole",
