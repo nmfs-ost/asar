@@ -99,7 +99,7 @@
 #' Default: `r paste(deparse(formals(create_template)[["bib_file"]]), collapse = " ")`
 #'
 #' @param new_template `r lifecycle::badge('deprecated')` This argument was
-#'  deprecated in favor of a separate function `udpdate_report()` in order to
+#'  deprecated in favor of a separate function `update_report()` in order to
 #'  provide more clarity and separation of functionality.
 #'
 #' @param custom_sections List of existing sections to include in a custom
@@ -316,7 +316,7 @@ create_template <- function(
     lifecycle::deprecate_stop(
       when = "2.10.0",
       what = "create_template(new_template)",
-      details = "Please use `update_report()` instead"
+      details = "To create a new template, omit `new_template`. To update an existing report, use `update_report()` instead."
     )
   }
 
