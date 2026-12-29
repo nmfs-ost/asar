@@ -20,7 +20,7 @@ create_template(
   figures_dir = getwd(),
   spp_image = NULL,
   bib_file = TRUE,
-  new_template = TRUE,
+  new_template = lifecycle::deprecated(),
   custom_sections = NULL,
   new_section = NULL,
   section_location = NULL,
@@ -125,10 +125,9 @@ If \code{FALSE} or \code{NULL}, a minimal \code{.bib} file containing only the \
 
 Default: TRUE}
 
-\item{new_template}{Logical. TRUE/FALSE; indicate whether to create a new template. If \code{TRUE},
-will pull the last saved stock assessment report skeleton.
-
-Default: TRUE}
+\item{new_template}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} This argument was
+deprecated in favor of a separate function \code{udpdate_report()} in order to
+provide more clarity and separation of functionality.}
 
 \item{custom_sections}{List of existing sections to include in a custom
 template (rather than the default for stock assessments in your region).
@@ -223,7 +222,6 @@ create_template(
 )
 
 create_template(
-  new_template = TRUE,
   format = "pdf",
   office = "NWFSC",
   species = "Dover sole",
@@ -242,7 +240,6 @@ create_template(
 )
 
 asar::create_template(
-  new_template = TRUE,
   format = "pdf",
   office = "PIFSC",
   species = "Striped marlin",
@@ -255,7 +252,6 @@ asar::create_template(
 )
 
 create_template(
-  new_template = TRUE,
   format = "pdf",
   office = "NWFSC",
   region = "my_region",

@@ -98,10 +98,9 @@
 #'
 #' Default: `r paste(deparse(formals(create_template)[["bib_file"]]), collapse = " ")`
 #'
-#' @param new_template Logical. TRUE/FALSE; indicate whether to create a new template. If `TRUE`,
-#' will pull the last saved stock assessment report skeleton.
-#'
-#' Default: `r paste(deparse(formals(create_template)[["new_template"]]), collapse = " ")`
+#' @param new_template `r lifecycle::badge('deprecated')` This argument was
+#'  deprecated in favor of a separate function `udpdate_report()` in order to
+#'  provide more clarity and separation of functionality.
 #'
 #' @param custom_sections List of existing sections to include in a custom
 #' template (rather than the default for stock assessments in your region).
@@ -195,7 +194,6 @@
 #' )
 #'
 #' create_template(
-#'   new_template = TRUE,
 #'   format = "pdf",
 #'   office = "NWFSC",
 #'   species = "Dover sole",
@@ -214,7 +212,6 @@
 #' )
 #'
 #' asar::create_template(
-#'   new_template = TRUE,
 #'   format = "pdf",
 #'   office = "PIFSC",
 #'   species = "Striped marlin",
@@ -227,7 +224,6 @@
 #' )
 #'
 #' create_template(
-#'   new_template = TRUE,
 #'   format = "pdf",
 #'   office = "NWFSC",
 #'   region = "my_region",
@@ -262,7 +258,7 @@ create_template <- function(
   figures_dir = getwd(),
   spp_image = NULL,
   bib_file = TRUE,
-  new_template = TRUE,
+  new_template = lifecycle::deprecated(),
   custom_sections = NULL,
   new_section = NULL,
   section_location = NULL,
@@ -313,6 +309,15 @@ create_template <- function(
       format = format,
       authors = authors
     ))
+  }
+
+   if (lifecycle::is_present(new_template)) {
+    # 1. Trigger the deprecation warning
+    lifecycle::deprecate_stop(
+      when = "2.10.0",
+      what = "create_template(new_template)",
+      details = "Please use `update_report()` instead"
+    )
   }
 
   type_map <- c(
@@ -843,4 +848,4 @@ create_template <- function(
     cli::cli_alert_info("To proceed, please edit sections within the report template in order to produce a completed stock assessment report.",
       wrap = TRUE
     )
-}
+   }
