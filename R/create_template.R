@@ -98,10 +98,9 @@
 #'
 #' Default: `r paste(deparse(formals(create_template)[["bib_file"]]), collapse = " ")`
 #'
-#' @param new_template Logical. TRUE/FALSE; indicate whether to create a new template. If `TRUE`,
-#' will pull the last saved stock assessment report skeleton.
-#'
-#' Default: `r paste(deparse(formals(create_template)[["new_template"]]), collapse = " ")`
+#' @param new_template `r lifecycle::badge('deprecated')` This argument was
+#'  deprecated in favor of a separate function `update_report()` in order to
+#'  provide more clarity and separation of functionality.
 #'
 #' @param custom_sections List of existing sections to include in a custom
 #' template (rather than the default for stock assessments in your region).
@@ -195,7 +194,6 @@
 #' )
 #'
 #' create_template(
-#'   new_template = TRUE,
 #'   format = "pdf",
 #'   office = "NWFSC",
 #'   species = "Dover sole",
@@ -214,7 +212,6 @@
 #' )
 #'
 #' asar::create_template(
-#'   new_template = TRUE,
 #'   format = "pdf",
 #'   office = "PIFSC",
 #'   species = "Striped marlin",
@@ -227,7 +224,6 @@
 #' )
 #'
 #' create_template(
-#'   new_template = TRUE,
 #'   format = "pdf",
 #'   office = "NWFSC",
 #'   region = "my_region",
@@ -262,7 +258,7 @@ create_template <- function(
   figures_dir = getwd(),
   spp_image = NULL,
   bib_file = TRUE,
-  new_template = TRUE,
+  new_template = lifecycle::deprecated(),
   custom_sections = NULL,
   new_section = NULL,
   section_location = NULL,
@@ -313,6 +309,15 @@ create_template <- function(
       format = format,
       authors = authors
     ))
+  }
+
+   if (lifecycle::is_present(new_template)) {
+    # 1. Trigger the deprecation warning
+    lifecycle::deprecate_stop(
+      when = "2.10.0",
+      what = "create_template(new_template)",
+      details = "To create a new template, omit `new_template`. To update an existing report, use `update_report()` instead."
+    )
   }
 
   type_map <- c(
@@ -438,8 +443,6 @@ create_template <- function(
     dir.create(supdir, recursive = FALSE)
   }
 
-  #### New template ----
-  if (new_template) {
     ##### Pull sections based on type ----
     # Pull skeleton for sections
 
@@ -467,8 +470,6 @@ create_template <- function(
     }
 
     before_body_file <- system.file("resources", "formatting_files", "before-body.tex", package = "asar")
-    # header_file <- system.file("resources", "formatting_files", "in-header.tex", package = "asar")
-    # format_files <- list(before_body_file, header_file)
 
     #### Links to files for yaml ----
     if (is.null(spp_image) && species == "species") {
@@ -667,7 +668,6 @@ create_template <- function(
     # Authors and affiliations
     # Parameters to add authorship to YAML
     author_list <- add_authors(
-      # prev_skeleton = ifelse(rerender_skeleton, prev_skeleton, NULL),
       authors = authors, # need to put this in case there is a rerender otherwise it would not use the correct argument
       rerender_skeleton = FALSE
     )
@@ -677,7 +677,7 @@ create_template <- function(
     param_names <- custom_params |> names()
     param_values <- custom_params |> unname()
 
-    # Create YAML -- put elements together
+    # Create YAML
     yaml <- create_yaml(
       prev_format = prev_format,
       format = format,
@@ -745,18 +745,15 @@ create_template <- function(
     ##### Preamble ----
     # Add preamble
     # add in quantities and output data R chunk
-    # Reassign model_results as output and save into environment for user
-    # assign("output", model_results, envir = .GlobalEnv)
 
     if (!is.null(model_results)) {
       # add model results according to documentation description
       load_method <- glue::glue("load(", "'", "{model_results}", "'", ") \n")
     } else {
       load_method <- ""
-      # df_name <- "NULL"
     }
 
-    # standard preamble
+    # Standard preamble
     # copy preamble code into report folder
     file.copy(
       system.file("resources", "preamble.R", package = "asar"),
@@ -777,8 +774,6 @@ create_template <- function(
         "start_year\n",
         "end_year\n",
         "Fend # terminal fishing mortality\n",
-
-        # "# modify in source code if alternative target desired", "\n",
         "Ftarg # fishing mortality at msy\n",
         "F_Ftarg # Terminal year F respective to F target\n",
         "Bend # terminal year biomass\n",
@@ -853,25 +848,4 @@ create_template <- function(
     cli::cli_alert_info("To proceed, please edit sections within the report template in order to produce a completed stock assessment report.",
       wrap = TRUE
     )
-  } else {
-    #### Previous template call ----
-    # Copy old template and rename for new year
-    # Create copy of previous assessment
-    if (!is.null(region)) {
-      olddir <- fs::path(file_dir, "report")
-      invisible(file.copy(file.path(olddir, list.files(olddir)), subdir, recursive = FALSE))
-    } else {
-      olddir <- fs::path(file_dir, "report")
-      invisible(file.copy(file.path(olddir, list.files(olddir)), subdir, recursive = FALSE))
-    }
-
-    # Edit skeleton to update year and results file
-    skeleton <- list.files(subdir, pattern = "skeleton.qmd")
-    # Open previous skeleton
-    # file.show(file.path(subdir, report_name))
-
-    svDialogs::dlg_message("Reminder: Changes should be made when calling an old report. Please change 1) the year in the citation and 2) the location and name of the results file in the first chunk of the report.",
-      type = "ok"
-    )
-  }
-}
+   }
