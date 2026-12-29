@@ -438,8 +438,6 @@ create_template <- function(
     dir.create(supdir, recursive = FALSE)
   }
 
-  #### New template ----
-  if (new_template) {
     ##### Pull sections based on type ----
     # Pull skeleton for sections
 
@@ -845,25 +843,4 @@ create_template <- function(
     cli::cli_alert_info("To proceed, please edit sections within the report template in order to produce a completed stock assessment report.",
       wrap = TRUE
     )
-  } else {
-    #### Previous template call ----
-    # Copy old template and rename for new year
-    # Create copy of previous assessment
-    if (!is.null(region)) {
-      olddir <- fs::path(file_dir, "report")
-      invisible(file.copy(file.path(olddir, list.files(olddir)), subdir, recursive = FALSE))
-    } else {
-      olddir <- fs::path(file_dir, "report")
-      invisible(file.copy(file.path(olddir, list.files(olddir)), subdir, recursive = FALSE))
-    }
-
-    # Edit skeleton to update year and results file
-    skeleton <- list.files(subdir, pattern = "skeleton.qmd")
-    # Open previous skeleton
-    # file.show(file.path(subdir, report_name))
-
-    svDialogs::dlg_message("Reminder: Changes should be made when calling an old report. Please change 1) the year in the citation and 2) the location and name of the results file in the first chunk of the report.",
-      type = "ok"
-    )
-  }
 }
