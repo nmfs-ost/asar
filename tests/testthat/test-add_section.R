@@ -21,6 +21,29 @@ test_that("Adding new sections works.", {
   expect_equal(sections, exp_list)
 })
 
+test_that("New sections and subsections use the correct heading levels", {
+  subdir <- tempfile()
+  dir.create(subdir)
+  on.exit(unlink(subdir, recursive = TRUE))
+  writeLines("# Discussion", file.path(subdir, "05_discussion.qmd"))
+
+  sections <- add_section(
+    new_section = c("Before Section", "After Section", "New Subsection"),
+    section_location = c("before-discussion", "after-discussion", "in-discussion"),
+    custom_sections = c("02_introduction.qmd", "05_discussion.qmd"),
+    subdir = subdir
+  )
+
+  expect_equal(
+    sections,
+    c("02_introduction.qmd", "before_section.qmd", "05_discussion.qmd", "after_section.qmd")
+  )
+  expect_equal(readLines(file.path(subdir, "before_section.qmd"), n = 1), "# Before Section")
+  expect_equal(readLines(file.path(subdir, "after_section.qmd"), n = 1), "# After Section")
+  expect_equal(readLines(file.path(subdir, "new_subsection.qmd"), n = 1), "## New Subsection")
+  expect_true(any(grepl("new_subsection.qmd", readLines(file.path(subdir, "05_discussion.qmd")), fixed = TRUE)))
+})
+
 test_that("Adding new sections does not work.", {
   sec_list <- add_base_section(c("introduction", "data", "assessment", "acknowledgments", "appendix", "references"))
   sections <- add_section(
