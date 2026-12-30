@@ -179,6 +179,61 @@ test_that("office is updated in skeleton", {
   unlink(report_dir, recursive = TRUE)
 })
 
+test_that("rerender inherits the year from the existing report", {
+  report_dir <- fs::path(withr::local_tempdir(), "report")
+  year <- if (format(Sys.Date(), "%Y") == "2001") 2002 else 2001
+  create_template(file_dir = dirname(report_dir), year = year, bib_file = FALSE)
+
+  rerender_skeleton(file_dir = report_dir, species = "Red snapper")
+  rerender_skeleton(file_dir = report_dir, office = "SEFSC", authors = c("Jane Doe" = "SEFSC"))
+
+  skeleton <- readLines(fs::path(report_dir, "sar_Red_snapper_skeleton.qmd"))
+  title <- skeleton[grep("^title:", skeleton)]
+  output_file <- skeleton[grep("^output-file:", skeleton)]
+  citation <- skeleton[grep("Please cite this publication as:", skeleton) + 2]
+  in_header <- readLines(fs::path(report_dir, "support_files", "in-header.tex"))
+
+  expect_match(output_file, paste0("_", year, "\\s*$"))
+  expect_match(title, as.character(year))
+  expect_match(citation, as.character(year))
+  expect_true(any(grepl(as.character(year), in_header, fixed = TRUE)))
+})
+
+test_that("rerender preserves custom title numbers when inheriting the year", {
+  report_dir <- fs::path(withr::local_tempdir(), "report")
+  create_template(
+    file_dir = dirname(report_dir), year = 2001, bib_file = FALSE,
+    title = "Survey 42 assessment"
+  )
+
+  rerender_skeleton(file_dir = report_dir, species = "Red snapper")
+
+  skeleton <- readLines(fs::path(report_dir, "sar_Red_snapper_skeleton.qmd"))
+  expect_match(skeleton[grep("^title:", skeleton)], "Survey 42 assessment")
+  expect_match(skeleton[grep("^output-file:", skeleton)], "_2001\\s*$")
+})
+
+test_that("rerender falls back when the output filename has no year", {
+  for (title in c("Assessment 2001", "Assessment")) {
+    report_dir <- fs::path(withr::local_tempdir(), "report")
+    create_template(
+      file_dir = dirname(report_dir), year = 2001, bib_file = FALSE,
+      title = title
+    )
+    skeleton_path <- fs::path(report_dir, "sar_species_skeleton.qmd")
+    skeleton <- readLines(skeleton_path)
+    skeleton[grep("^output-file:", skeleton)] <- "output-file: custom"
+    writeLines(skeleton, skeleton_path)
+
+    rerender_skeleton(file_dir = report_dir, species = "Red snapper")
+
+    skeleton <- readLines(fs::path(report_dir, "sar_Red_snapper_skeleton.qmd"))
+    expected_year <- if (title == "Assessment") format(Sys.Date(), "%Y") else "2001"
+    expect_match(skeleton[grep("^output-file:", skeleton)], paste0("_", expected_year, "\\s*$"))
+    expect_match(skeleton[grep("^title:", skeleton)], title)
+  }
+})
+
 test_that("year is changed throughout document", {
   create_template(
     bib_file = FALSE,
