@@ -3,6 +3,9 @@
 #' @inheritParams create_template
 #' @param file_dir Required. Directory where the skeleton file is located. Can
 #' include or leave out the report folder in the path.
+#' @param year Number. Year the assessment is conducted. If omitted, the year
+#'   is inherited from the existing report, or defaults to the current year if
+#'   the previous year cannot be determined.
 #' @param bib_file Path, logical, or `NULL`. Path to a custom `.bib` file, or
 #'   TRUE/FALSE to indicate whether to use the default bibliography.
 #'
@@ -44,6 +47,7 @@ rerender_skeleton <- function(
   format = "pdf",
   authors = NULL
 ) {
+  year_missing <- missing(year)
   # Add in report to file_dir
   if (!grepl("report", file_dir)) file_dir <- file.path(file_dir, "report")
   # ID other directories
@@ -112,10 +116,19 @@ rerender_skeleton <- function(
     prev_skeleton[grep("format:", prev_skeleton) + 1],
     "[a-z]+"
   )
-  prev_year <- as.numeric(stringr::str_extract(
-    prev_skeleton[grep("title:", prev_skeleton)],
-    "[0-9]+"
-  ))
+  if (year_missing) {
+    prev_year <- stringr::str_extract(
+      prev_skeleton[grep("^output-file:", prev_skeleton)][1],
+      "(?<=_)[0-9]{4}(?=['\"]?\\s*$)"
+    )
+    if (is.na(prev_year)) {
+      prev_year <- stringr::str_extract(
+        prev_skeleton[grep("^title:", prev_skeleton)][1],
+        "[0-9]{4}"
+      )
+    }
+    if (!is.na(prev_year)) year <- prev_year
+  }
 
   # Add in species image if updated in rerender
   if (!is.null(spp_image)) {
@@ -199,6 +212,8 @@ rerender_skeleton <- function(
         year = year
       )
     }
+  } else if (year_missing) {
+    title <- old_title
   } else {
     # replace year
     title <- stringr::str_replace(old_title, "[0-9]+", as.character(year))

@@ -49,9 +49,9 @@ Example: "US West Coast".
 
 Default: NULL}
 
-\item{year}{Number. Year the assessment is conducted.
-
-Default: format(as.POSIXct(Sys.Date(), format = "\%YYYY-\%mm-\%dd"), "\%Y")}
+\item{year}{Number. Year the assessment is conducted. If omitted, the year
+is inherited from the existing report, or defaults to the current year if
+the previous year cannot be determined.}
 
 \item{custom_sections}{List of existing sections to include in a custom
 template (rather than the default for stock assessments in your region).
