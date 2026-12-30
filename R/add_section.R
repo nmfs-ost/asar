@@ -87,7 +87,7 @@ add_section <- function(
     }
 
     section_i <- paste0(
-      ifelse(locality == "in", "### ", "## "), stringr::str_to_title(sub("_", " ", tolower(new_section[i]))), "\n",
+      ifelse(locality == "in", "## ", "# "), stringr::str_to_title(sub("_", " ", tolower(new_section[i]))), "\n",
       "\n",
       "[Insert text here]", "\n",
       "\n" # ,
